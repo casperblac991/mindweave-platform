@@ -99,22 +99,23 @@
       <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
       <li><a href="store.html" class="active" data-i18n="nav.store">المتجر</a></li>
       <li><a href="library.html" data-i18n="nav.library">المكتبة</a></li>
-      <li><a href="free-starter.html">🎁 المجاني</a></li>
+      <li><a href="free-starter.html" data-i18n="nav.free">🎁 المجاني</a></li>
       <li><a href="blog.html" data-i18n="nav.blog">المدونة</a></li>
     </ul>
     <div class="nav-buttons">
       <a href="cart.html" class="cart-btn">🛒 <span id="cartCount">0</span></a>
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
       <div id="authButtons"></div>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح قائمة المتجر" aria-expanded="false">☰</button>
     </div>
   </nav>
   <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-    <a href="index.html">الرئيسية</a>
-    <a href="store.html">المتجر</a>
-    <a href="library.html">المكتبة المجانية</a>
-    <a href="free-starter.html">10 أوامر مجانية</a>
+    <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+    <a href="store.html" data-i18n="nav.store">المتجر</a>
+    <a href="library.html" data-i18n="nav.library">المكتبة المجانية</a>
+    <a href="free-starter.html" data-i18n="nav.freeMobile">10 أوامر مجانية</a>
     <a href="prompt-lab.html">Prompt Lab</a>
-    <a href="blog.html">المدونة</a>
+    <a href="blog.html" data-i18n="nav.blog">المدونة</a>
   </div>
 
   <main>
@@ -131,7 +132,7 @@
     </div>
 
     <div class="products-grid" id="productsGrid">
-      <p>جاري تحميل المنتجات...</p>
+      <p data-i18n="store.loading">جاري تحميل المنتجات...</p>
     </div>
   </main>
 
@@ -147,6 +148,54 @@
   <script>
     let currentLang = localStorage.getItem('mw_lang') || 'ar';
     let allProducts = [];
+
+    const storeTranslations = {
+      ar: { title: 'المتجر | MindWeave', desc: 'متجر MindWeave للمنتجات الرقمية وأوامر الذكاء الاصطناعي.', menu: 'فتح قائمة المتجر', toggle: 'EN',
+        nav: { home: 'الرئيسية', store: 'المتجر', library: 'المكتبة', free: '🎁 المجاني', freeMobile: '10 أوامر مجانية', blog: 'المدونة' },
+        store: { title: 'متجر المنتجات الرقمية', subtitle: 'أفضل أدوات وأوامر الذكاء الاصطناعي لتسريع عملك', loading: 'جاري تحميل المنتجات...' },
+        filter: { all: 'الكل', prompts: 'أوامر AI', design: 'تصميم', notion: 'Notion' },
+        footer: { desc: 'منصة عربية متكاملة للذكاء الاصطناعي', platform: 'المنصة', support: 'الدعم', legal: 'قانوني', contact: 'تواصل معنا', faq: 'الأسئلة الشائعة', privacy: 'الخصوصية', terms: 'الشروط' },
+        auth: { login: 'دخول', signup: 'إنشاء حساب', logout: 'تسجيل الخروج', welcome: 'مرحباً،' } },
+      en: { title: 'Store | MindWeave', desc: 'The MindWeave store for digital products and AI prompts.', menu: 'Open store menu', toggle: 'عربي',
+        nav: { home: 'Home', store: 'Store', library: 'Library', free: '🎁 Free', freeMobile: '10 Free Prompts', blog: 'Blog' },
+        store: { title: 'Digital Products Store', subtitle: 'The best AI tools and prompts to speed up your work', loading: 'Loading products...' },
+        filter: { all: 'All', prompts: 'AI Prompts', design: 'Design', notion: 'Notion' },
+        footer: { desc: 'A complete Arabic AI platform', platform: 'Platform', support: 'Support', legal: 'Legal', contact: 'Contact us', faq: 'FAQ', privacy: 'Privacy', terms: 'Terms' },
+        auth: { login: 'Login', signup: 'Sign up', logout: 'Log out', welcome: 'Welcome,' } }
+    };
+    if (!storeTranslations[currentLang]) currentLang = 'ar';
+    function translateAuthButtons() {
+      const t = storeTranslations[currentLang].auth;
+      document.querySelectorAll('#authButtons .btn-login').forEach(b => b.textContent = t.login);
+      document.querySelectorAll('#authButtons .btn-signup').forEach(b => b.textContent = t.signup);
+      document.querySelectorAll('#authButtons .btn-logout').forEach(b => b.textContent = t.logout);
+      document.querySelectorAll('#authButtons span').forEach(s => { s.textContent = s.textContent.replace(/^(مرحباً،|Welcome,)\s*/, t.welcome + ' '); });
+    }
+    function applyStoreLanguage() {
+      const t = storeTranslations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const value = el.getAttribute('data-i18n').split('.').reduce((obj, k) => obj && obj[k], t);
+        if (value) el.textContent = value;
+      });
+      document.title = t.title;
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', t.desc);
+      document.getElementById('menuToggle')?.setAttribute('aria-label', t.menu);
+      const toggle = document.getElementById('langToggle');
+      if (toggle) toggle.textContent = t.toggle;
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.body.setAttribute('data-lang', currentLang);
+      translateAuthButtons();
+    }
+    document.getElementById('langToggle')?.addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('mw_lang', currentLang);
+      applyStoreLanguage();
+      const active = document.querySelector('.filter-btn.active');
+      if (allProducts.length) renderProducts(active ? active.dataset.filter : 'all');
+    });
+    new MutationObserver(translateAuthButtons).observe(document.getElementById('authButtons'), { childList: true });
 
     async function loadProducts() {
       try {
@@ -235,6 +284,7 @@
     }));
 
     document.addEventListener('DOMContentLoaded', () => {
+      applyStoreLanguage();
       loadProducts();
       updateCartCount();
       document.body.setAttribute('data-lang', currentLang);
