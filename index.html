@@ -1156,7 +1156,7 @@ body[data-lang="en"] .notification {
   <!-- Affiliate offers from CPAGrip, personalized by visitor location -->
   <section class="cpagrip-section reveal" id="cpagrip-offers" aria-labelledby="cpagrip-offers-title">
     <div class="section-header">
-      <div class="section-tag">عروض الشركاء</div>
+      <div class="section-tag">عروض الشركاء · Partner Offers</div>
       <h2 id="cpagrip-offers-title">عروض متاحة حسب موقعك</h2>
       <p class="cpagrip-section-intro">تُحمَّل العروض بحسب موقعك بعد الضغط على الزر. قد يحصل الموقع على عمولة عند إكمال إجراء مؤهل عبر أحد الروابط.</p>
       <p class="cpagrip-disclosure">العروض مقدمة من جهات خارجية وقد تتطلب تسجيلًا أو إكمال خطوات. راجع الشروط قبل المتابعة.</p>
@@ -1191,7 +1191,7 @@ body[data-lang="en"] .notification {
         <div><div class="creator-stat-number">Free</div><div>التسجيل كمبدع · Free Creator Signup</div></div>
       </div>
       <div id="authButtons" style="display: flex; gap: 10px; align-items: center;">
-          <button onclick="showAuthModal('login')" class="btn-outline" style="padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">🔐 دخول</button>
+          <button onclick="showAuthModal('login')" class="btn-outline" style="padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">🔐 دخول · Login</button>
           <button onclick="showAuthModal('signup')" class="btn-primary" style="padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">🚀 ابدأ مجاناً</button>
       </div>
     </div>
@@ -1365,6 +1365,11 @@ function updateLanguage() {
     const key = el.getAttribute('data-i18n');
     const value = key.split('.').reduce((obj, k) => obj?.[k], t);
     if (value) el.textContent = value;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    const value = key.split('.').reduce((obj, k) => obj?.[k], t);
+    if (value) el.placeholder = value;
   });
   
   const flags = { ar: '🇸🇦', en: '🇬🇧', es: '🇪🇸', fr: '🇫🇷' };
