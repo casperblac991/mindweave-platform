@@ -23,10 +23,6 @@ Crawl-delay: 1
 
 # خريطة الموقع
 Sitemap: https://mindweave.store/sitemap.xml
-Sitemap: https://mindweave.store/sitemap-ar.xml
-Sitemap: https://mindweave.store/sitemap-en.xml
-Sitemap: https://mindweave.store/sitemap-es.xml
-Sitemap: https://mindweave.store/sitemap-fr.xml
 
 # الصفحات المهمة
 # يجب أن تكون مرئية لمحركات البحث
