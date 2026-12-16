@@ -1034,7 +1034,7 @@ body[data-lang="en"] .notification {
     <li><a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a></li>
     <li><a href="store.html" data-i18n="nav.store">المتجر</a></li>
     <li><a href="library.html" data-i18n="nav.library">المكتبة المجانية</a></li>
-    <li><a href="campaign-free-prompts.html">🎁 10 أوامر مجانية</a></li>
+    <li><a href="campaign-free-prompts.html" data-i18n="nav.free">🎁 10 أوامر مجانية</a></li>
     <li><a href="prompt-lab.html" data-i18n="nav.promptlab">Prompt Lab ✨</a></li>
     <li><a href="creators.html" data-i18n="nav.creators">برنامج المبدعين</a></li>
     <li><a href="blog.html" data-i18n="nav.blog">المدونة</a></li>
@@ -1062,8 +1062,8 @@ body[data-lang="en"] .notification {
       🛒 <span data-i18n="nav.cart">السلة</span>
       <span class="cart-count" id="cartCount">0</span>
     </a>
-    <a href="signup.html" class="btn-primary">🚀 سجّل حساب مجاناً</a>
-    <a href="login.html" class="btn-outline">🔐 دخول</a>
+    <a href="signup.html" class="btn-primary" data-i18n="nav.signup">🚀 سجّل حساب مجاناً</a>
+    <a href="login.html" class="btn-outline" data-i18n="nav.login">🔐 دخول</a>
   </div>
 </nav>
 
@@ -1263,7 +1263,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') document.
 // ========== TRANSLATIONS (4 Languages) ==========
 const translations = {
   ar: {
-    nav: { home: "الرئيسية", store: "المتجر", library: "المكتبة المجانية", promptlab: "Prompt Lab ✨", creators: "برنامج المبدعين", blog: "المدونة", cart: "السلة", start: "ابدأ مجاناً →" },
+    nav: { home: "الرئيسية", store: "المتجر", library: "المكتبة المجانية", promptlab: "Prompt Lab ✨", creators: "برنامج المبدعين", blog: "المدونة", cart: "السلة", start: "ابدأ مجاناً →", free: "🎁 10 أوامر مجانية", signup: "🚀 سجّل حساب مجاناً", login: "🔐 دخول", search: "بحث..." },
     hero: { badge: "🌍 المنصة العربية الأولى للذكاء الاصطناعي", title1: "نَسِج العقول", title2: "بالذكاء الاصطناعي", subtitle: "منصة عربية متكاملة لأوامر AI، القوالب الرقمية، والكتب الإلكترونية — مع Prompt Lab مجاني لاختبار أوامرك قبل الشراء", cta1: "🛒 استكشف المتجر", cta2: "⚗️ جرّب Prompt Lab مجاناً", cta3: "🎁 احصل على 10 أوامر مجانية" },
     stats: { products: "منتج رقمي", sales: "عملية بيع", rating: "تقييم المنصة", support: "دعم AI فوري" },
     trust: { security: "دفع آمن 100%", delivery: "تسليم فوري", updates: "تحديثات مجانية", refund: "ضمان استرداد 30 يوماً" },
@@ -1277,7 +1277,7 @@ const translations = {
     footer: { desc: "منصة عربية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، والكتب الإلكترونية.", platform: "المنصة", support: "الدعم", legal: "قانوني", about: "من نحن", contact: "تواصل معنا", faq: "الأسئلة الشائعة", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", copyright: "© 2026 MindWeave — منصة عربية للذكاء الاصطناعي 🧠" }
   },
   en: {
-    nav: { home: "Home", store: "Store", library: "Free Library", promptlab: "Prompt Lab ✨", creators: "Creator Program", blog: "Blog", cart: "Cart", start: "Start Free →" },
+    nav: { home: "Home", store: "Store", library: "Free Library", promptlab: "Prompt Lab ✨", creators: "Creator Program", blog: "Blog", cart: "Cart", start: "Start Free →", free: "🎁 10 Free Prompts", signup: "🚀 Sign Up Free", login: "🔐 Login", search: "Search..." },
     hero: { badge: "🌍 The First Arabic AI Platform", title1: "Weave Minds", title2: "With AI", subtitle: "A comprehensive Arabic platform for AI prompts, digital templates, and e-books — with free Prompt Lab to test your prompts before buying", cta1: "🛒 Explore Store", cta2: "⚗️ Try Prompt Lab Free", cta3: "🎁 Get 10 Free Prompts" },
     stats: { products: "Digital Products", sales: "Sales", rating: "Platform Rating", support: "Instant AI Support" },
     trust: { security: "100% Secure Payment", delivery: "Instant Delivery", updates: "Free Updates", refund: "30-Day Guarantee" },
@@ -1291,7 +1291,7 @@ const translations = {
     footer: { desc: "A comprehensive Arabic platform for AI prompts, digital templates, and e-books.", platform: "Platform", support: "Support", legal: "Legal", about: "About", contact: "Contact", faq: "FAQ", privacy: "Privacy Policy", terms: "Terms of Service", copyright: "© 2026 MindWeave — Arabic AI Platform 🧠" }
   },
   es: {
-    nav: { home: "Inicio", store: "Tienda", library: "Biblioteca Gratis", promptlab: "Prompt Lab ✨", creators: "Programa de Creadores", blog: "Blog", cart: "Carrito", start: "Empezar Gratis →" },
+    nav: { home: "Inicio", store: "Tienda", library: "Biblioteca Gratis", promptlab: "Prompt Lab ✨", creators: "Programa de Creadores", blog: "Blog", cart: "Carrito", start: "Empezar Gratis →", free: "🎁 10 Prompts Gratis", signup: "🚀 Registro Gratis", login: "🔐 Entrar", search: "Buscar..." },
     hero: { badge: "🌍 La Primera Plataforma Árabe de IA", title1: "Tejer Mentes", title2: "Con IA", subtitle: "Plataforma árabe integral para prompts de IA, plantillas digitales y libros electrónicos — con Prompt Lab gratuito para probar tus prompts antes de comprar", cta1: "🛒 Explorar Tienda", cta2: "⚗️ Probar Prompt Lab Gratis", cta3: "🎁 Obtén 10 Prompts Gratis" },
     stats: { products: "Productos Digitales", sales: "Ventas", rating: "Calificación", support: "Soporte IA" },
     trust: { security: "Pago 100% Seguro", delivery: "Entrega Instantánea", updates: "Actualizaciones Gratuitas", refund: "Garantía de 30 Días" },
@@ -1305,7 +1305,7 @@ const translations = {
     footer: { desc: "Plataforma árabe integral para prompts de IA, plantillas digitales y libros electrónicos.", platform: "Plataforma", support: "Soporte", legal: "Legal", about: "Nosotros", contact: "Contacto", faq: "FAQ", privacy: "Política de Privacidad", terms: "Términos de Servicio", copyright: "© 2026 MindWeave — Plataforma Árabe de IA 🧠" }
   },
   fr: {
-    nav: { home: "Accueil", store: "Boutique", library: "Bibliothèque Gratuite", promptlab: "Prompt Lab ✨", creators: "Programme Créateurs", blog: "Blog", cart: "Panier", start: "Commencer Gratuitement →" },
+    nav: { home: "Accueil", store: "Boutique", library: "Bibliothèque Gratuite", promptlab: "Prompt Lab ✨", creators: "Programme Créateurs", blog: "Blog", cart: "Panier", start: "Commencer Gratuitement →", free: "🎁 10 Prompts Gratuits", signup: "🚀 Inscription Gratuite", login: "🔐 Connexion", search: "Rechercher..." },
     hero: { badge: "🌍 La Première Plateforme Arabe d'IA", title1: "Tisser des Esprits", title2: "Avec l'IA", subtitle: "Plateforme arabe complète pour les prompts IA, templates numériques et livres électroniques — avec Prompt Lab gratuit pour tester vos prompts avant achat", cta1: "🛒 Explorer la Boutique", cta2: "⚗️ Essayer Prompt Lab Gratuit", cta3: "🎁 Obtenez 10 Prompts Gratuits" },
     stats: { products: "Produits Numériques", sales: "Ventes", rating: "Note", support: "Support IA" },
     trust: { security: "Paiement 100% Sécurisé", delivery: "Livraison Instantanée", updates: "Mises à Jour Gratuites", refund: "Garantie 30 Jours" },
@@ -1772,6 +1772,12 @@ document.addEventListener('DOMContentLoaded', () => {
   <script src="ai-assistant.js?v=20260812-1"></script>
   <script src="analytics.js?v=20261113"></script>
   <script src="scripts/cpagrip-offers.js" defer></script>
+<section class="faq-best-practice" style="text-align:center;padding:2.5rem 1rem">
+<h2 style="margin-bottom:1rem">أسئلة شائعة · Frequently Asked Questions</h2><details style="text-align:start;margin:.6rem auto;max-width:720px;border:1px solid rgba(140,140,255,.35);border-radius:12px;padding:.9rem 1.1rem"><summary style="cursor:pointer;font-weight:700">إزاي أستلم المنتج؟ · How do I receive my product?</summary><p style="margin-top:.6rem;opacity:.85">تحميل فوري بعد الشراء عبر Gumroad. · Instant download after purchase via Gumroad.</p></details><details style="text-align:start;margin:.6rem auto;max-width:720px;border:1px solid rgba(140,140,255,.35);border-radius:12px;padding:.9rem 1.1rem"><summary style="cursor:pointer;font-weight:700">أقدر أجرّب قبل الشراء؟ · Can I try before buying?</summary><p style="margin-top:.6rem;opacity:.85">أيوه، Prompt Lab مجاني لاختبار أوامرك قبل الشراء. · Yes, the free Prompt Lab lets you test prompts before buying.</p></details><details style="text-align:start;margin:.6rem auto;max-width:720px;border:1px solid rgba(140,140,255,.35);border-radius:12px;padding:.9rem 1.1rem"><summary style="cursor:pointer;font-weight:700">فيه ضمان استرداد؟ · Money-back guarantee?</summary><p style="margin-top:.6rem;opacity:.85">أيوه، ضمان استرداد 30 يوماً. · Yes, a 30-day money-back guarantee.</p></details>
+<p style="margin-top:1.2rem;opacity:.85">🔒 دفع آمن · Secure payment &nbsp;·&nbsp; ⚡ تسليم فوري · Instant delivery &nbsp;·&nbsp; ↩️ ضمان استرداد · Money-back guarantee</p>
+</section>
+<a href="https://www.mindweave.store/store.html" class="sticky-mobile-cta" style="display:none;position:fixed;bottom:14px;inset-inline:14px;z-index:9999;text-align:center;padding:1rem;border-radius:999px;background:#6d28d9;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">🛒 استكشف المتجر · Explore the Store</a>
+<style>@media (max-width:768px){.sticky-mobile-cta{display:block !important} body{padding-bottom:84px}}</style>
 <section class="cross-promo" style="text-align:center;padding:2.5rem 1rem;font-family:inherit">
 <h2 style="margin-bottom:1rem">اكتشف منصاتنا الأخرى · Explore our other platforms</h2>
 <p><a href="https://www.aidreamweaver.store" target="_blank" rel="noopener" style="display:inline-block;margin:.4rem;padding:.8rem 1.4rem;border:1px solid rgba(140,140,255,.5);border-radius:999px;text-decoration:none">🌙 Weaver — تفسير الأحلام بالذكاء الاصطناعي · AI Dream Interpretation</a>
