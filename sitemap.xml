@@ -6,7 +6,7 @@
   <!-- الصفحة الرئيسية -->
   <url>
     <loc>https://mindweave.store/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,7 +14,7 @@
   <!-- المتجر -->
   <url>
     <loc>https://mindweave.store/store.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -22,7 +22,7 @@
   <!-- المكتبة المجانية -->
   <url>
     <loc>https://mindweave.store/library.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -30,7 +30,7 @@
   <!-- Prompt Lab -->
   <url>
     <loc>https://mindweave.store/prompt-lab.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -38,7 +38,7 @@
   <!-- برنامج المبدعين -->
   <url>
     <loc>https://mindweave.store/creators.html</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -46,7 +46,7 @@
   <!-- المدونة -->
   <url>
     <loc>https://mindweave.store/blog.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -54,7 +54,7 @@
   <!-- المقال الجديد -->
   <url>
     <loc>https://mindweave.store/article.html?id=ai-30</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -62,7 +62,7 @@
   <!-- من نحن -->
   <url>
     <loc>https://mindweave.store/about.html</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -70,7 +70,7 @@
   <!-- تواصل معنا -->
   <url>
     <loc>https://mindweave.store/contact.html</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -78,7 +78,7 @@
   <!-- الأسئلة الشائعة -->
   <url>
     <loc>https://mindweave.store/faq.html</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -86,7 +86,7 @@
   <!-- سياسة الخصوصية -->
   <url>
     <loc>https://mindweave.store/privacy.html</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -94,7 +94,7 @@
   <!-- شروط الاستخدام -->
   <url>
     <loc>https://mindweave.store/terms.html</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
