@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MEASUREMENT_ID = 'G-DZ4WQDX31M';
+  const MEASUREMENT_ID = 'G-JPL2X4S8LJ';
   const TIKTOK_PIXEL_ID = window.MW_TIKTOK_PIXEL_ID || '';
   const MAX_VALUE_LENGTH = 120;
   const ALLOWED_EVENTS = new Set([
