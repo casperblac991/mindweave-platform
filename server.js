@@ -208,7 +208,7 @@ async function callAi(messages, language, knowledge) {
         Authorization: `Bearer ${config.openaiApiKey}`,
         'Content-Type': 'application/json',
       },
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
         model,
         temperature: 0.35,
@@ -251,7 +251,7 @@ async function callPromptEnhancer(prompt, language, model) {
     const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${config.openaiApiKey}`, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
         model: providerModel,
         temperature: 0.25,
@@ -281,6 +281,10 @@ function localAssistantAnswer(question, language, knowledge) {
   const q = String(question || '').toLowerCase();
   const ar = language === 'ar';
   const pick = (a, e) => (ar ? a : e);
+  if (/سلام|مرحب|hello|hi\b|hey/.test(q)) {
+    return pick('مرحباً بك في MindWeave. اسألني عن المنتجات والأسعار، التحميلات المجانية، أو تحسين الأوامر في Prompt Lab.',
+      'Welcome to MindWeave. Ask me about products and prices, free downloads, or improving prompts in Prompt Lab.');
+  }
   if (/سعر|أسعار|شراء|منتج|متجر|price|buy|product|store/.test(q)) {
     return pick(
       'المنتجات الحالية في المتجر (store.html): حزمة أوامر ChatGPT بسعر $19.99، قالب Notion لإدارة المشاريع بسعر $29.99، ودليل هندسة الأوامر بسعر $14.99. افتح صفحة أي منتج للتفاصيل قبل الشراء.',
@@ -644,7 +648,7 @@ app.post('/api/paypal/orders', rateLimitPayment, async (req, res) => {
         Prefer: 'return=representation',
         'PayPal-Request-Id': crypto.randomUUID(),
       },
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
         intent: 'CAPTURE',
         purchase_units: [{

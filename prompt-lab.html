@@ -267,7 +267,7 @@
       resultArea.style.display = 'none';
       try {
         const response = await fetch('/api/prompt/enhance', {
-          method: 'POST', headers: {'Content-Type': 'application/json'},
+          method: 'POST', headers: {'Content-Type': 'application/json'}, signal: AbortSignal.timeout(20000),
           body: JSON.stringify({ prompt, language: document.documentElement.lang || 'ar', targetModel: document.getElementById('modelSelect').value })
         });
         const data = await response.json();

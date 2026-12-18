@@ -88,6 +88,7 @@
     try {
       const response = await fetch((window.ENV && window.ENV.ASSISTANT_ENDPOINT) || '/api/assistant', {
         method: 'POST',
+        signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: question, language, history: priorHistory }),
       });

@@ -1553,6 +1553,7 @@ async function generatePrompt() {
     const response = await fetch((window.ENV && window.ENV.PROMPT_ENDPOINT) || '/api/prompt/enhance', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(20000),
       body: JSON.stringify({ prompt: input, language: currentLang, targetModel: 'gpt4' })
     });
     
