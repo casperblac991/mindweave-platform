@@ -15,6 +15,7 @@
       SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU"
     };
   </script>
+  <script src="config.js?v=20261218"></script>
   <script src="supabase-auth.js?v=20260812-5"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
@@ -67,7 +68,7 @@
   <main>
     <div class="hero">
       <h1 data-i18n="library.title">المكتبة المجانية</h1>
-      <p data-i18n="library.subtitle">موارد وأدوات مجانية لمساعدتك في رحلتك مع الذكاء الاصطناعي</p>
+      <p data-i18n="library.subtitle">موارد مجانية قابلة للتحميل مباشرة بصيغتي PDF ونص</p>
     </div>
 
     <div class="resource-grid" id="resourceGrid">
@@ -89,17 +90,17 @@
 
     const resources = [
       {
-        icon: "📚",
+        icon: "📚", file: "downloads/chatgpt-beginner-guide",
         title: { ar: "دليل المبتدئين في ChatGPT", en: "ChatGPT Beginner's Guide", es: "Guía de ChatGPT para principiantes", fr: "Guide ChatGPT pour débutants" },
         desc: { ar: "كل ما تحتاجه للبدء في استخدام ChatGPT بفعالية.", en: "Everything you need to start using ChatGPT effectively.", es: "Todo lo que necesitas para empezar a usar ChatGPT con eficacia.", fr: "Tout ce dont vous avez besoin pour commencer à utiliser ChatGPT efficacement." }
       },
       {
-        icon: "🎨",
-        title: { ar: "قوالب Midjourney مذهلة", en: "Amazing Midjourney Prompts", es: "Prompts increíbles de Midjourney", fr: "Prompts Midjourney incroyables" },
+        icon: "🎨", file: "downloads/midjourney-prompts",
+        title: { ar: "أوامر Midjourney عملية", en: "Practical Midjourney Prompts", es: "Prompts prácticos de Midjourney", fr: "Prompts Midjourney pratiques" },
         desc: { ar: "مجموعة من الأوامر الجاهزة لتوليد صور احترافية.", en: "A collection of ready-made prompts for professional image generation.", es: "Una colección de prompts listos para la generación de imágenes profesionales.", fr: "Une collection de prompts prêts à l'emploi pour la génération d'images professionnelles." }
       },
       {
-        icon: "📊",
+        icon: "📊", file: "downloads/notion-workflow-template",
         title: { ar: "قالب Notion لتنظيم العمل", en: "Notion Workflow Template", es: "Plantilla de flujo de trabajo de Notion", fr: "Template de flux de travail Notion" },
         desc: { ar: "نظم مشاريعك وأفكارك باستخدام هذا القالب المجاني.", en: "Organize your projects and ideas with this free template.", es: "Organiza tus proyectos e ideas con esta plantilla gratuita.", fr: "Organisez vos projets et vos idées avec ce template gratuit." }
       }
@@ -110,9 +111,12 @@
       grid.innerHTML = resources.map(r => `
         <div class="resource-card">
           <div class="resource-icon">${r.icon}</div>
-          <h3>${r.title[currentLang]}</h3>
-          <p>${r.desc[currentLang]}</p>
-          <a href="#" class="btn-download">${currentLang === 'ar' ? 'تحميل مجاني' : 'Free Download'}</a>
+          <h3>${r.title[currentLang] || r.title.en}</h3>
+          <p>${r.desc[currentLang] || r.desc.en}</p>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <a href="${r.file}.pdf" class="btn-download" download>${currentLang === 'ar' ? 'تحميل PDF مجاناً' : 'Free PDF Download'}</a>
+            <a href="${r.file}.txt" class="btn-download" style="background:transparent;color:var(--primary);border:1px solid var(--border)" download>${currentLang === 'ar' ? 'نسخة نصية' : 'Text version'}</a>
+          </div>
         </div>
       `).join('');
     }
@@ -129,7 +133,7 @@
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     });
   </script>
-  <script src="ai-assistant.js?v=20260812-1"></script>
-  <script src="analytics.js?v=20261113"></script>
+  <script src="ai-assistant.js?v=20261218"></script>
+  <script src="analytics.js?v=20261218"></script>
 </body>
 </html>

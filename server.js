@@ -650,7 +650,7 @@ app.post('/api/paypal/orders/:id/capture', rateLimitPayment, async (req, res) =>
 
 // Never serve server code, config, reports or data files publicly.
 app.use((req, res, next) => {
-  const blocked = /^\/(server\.js|config\.json|package(-lock)?\.json|.*\.(md|sql|py|db|log)|scripts\/|migrations\/|reports\/)/i;
+  const blocked = /^\/(server\.js|config\.json|old-content-data\.json|package(-lock)?\.json|.*\.(md|sql|py|db|log)|scripts\/|migrations\/|reports\/)/i;
   if (blocked.test(req.path)) return res.status(404).end();
   return next();
 });

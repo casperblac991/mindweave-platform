@@ -1,7 +1,7 @@
 {
   "platform": {
     "name": "MindWeave",
-    "tagline": "منصة الذكاء الاصطناعي العربية الأولى",
+    "tagline": "منصة عربية لأوامر ومنتجات الذكاء الاصطناعي",
     "description": "A comprehensive Arabic platform for AI prompts, digital templates, and e-books",
     "version": "2.0.0",
     "launchDate": "2026-06-01",
@@ -82,21 +82,17 @@
     "darkMode": true
   },
   "stats": {
-    "products": 20,
-    "sales": 2097,
-    "rating": 4.85,
-    "creators": 50,
-    "support": "24/7"
+    "products": 3,
+    "sales": 0,
+    "rating": null,
+    "creators": 0,
+    "support": "on-site assistant"
   },
   "social": {
-    "twitter": "https://twitter.com/mindweave",
-    "instagram": "https://instagram.com/mindweave",
-    "facebook": "https://facebook.com/mindweave",
-    "linkedin": "https://linkedin.com/company/mindweave"
+    "instagram": "https://www.instagram.com/saidchaik2/",
+    "facebook": "https://www.facebook.com/profile.php?id=100029434160376"
   },
   "contact": {
-    "email": "info@mindweave.store",
-    "phone": "+966-XX-XXXX-XXXX",
-    "address": "Saudi Arabia"
+    "page": "https://mindweave.store/contact.html"
   }
 }

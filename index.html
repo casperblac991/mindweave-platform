@@ -73,7 +73,8 @@
   };
 </script>
 <!-- MindWeave Auth Guard -->
-<script src="supabase-auth.js" defer></script>
+<script src="config.js?v=20261218"></script>
+  <script src="supabase-auth.js" defer></script>
 <script>
     // Initialize Auth UI and handle navigation gating
     document.addEventListener('DOMContentLoaded', async () => {
@@ -156,6 +157,9 @@ nav {
 }
 
 .logo {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1029,6 +1033,17 @@ body[data-lang="en"] .notification {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+@media (max-width: 860px) {
+  nav { padding: 0 0.75rem; gap: 0.5rem; height: 64px; }
+  .nav-links, .search-container { display: none; }
+  .logo { font-size: 1.12rem; min-width: 0; }
+  .logo-icon { width: 34px; height: 34px; font-size: 1rem; flex: 0 0 auto; }
+  .nav-buttons { gap: 0.4rem; flex-wrap: nowrap; min-width: 0; }
+  .nav-buttons .btn-primary, .nav-buttons .btn-outline { display: none; }
+  .lang-btn, .cart-btn { padding: 0.45rem 0.6rem; white-space: nowrap; }
+  #currentLangLabel { display: none; }
+  main { padding: 84px 1rem 2rem; }
+}
 </style>
 </head>
 <body data-lang="ar">
@@ -1079,7 +1094,7 @@ body[data-lang="en"] .notification {
 <main>
   <!-- Hero -->
   <div class="hero reveal visible">
-    <div class="hero-badge" data-i18n="hero.badge">🌍 المنصة العربية الأولى للذكاء الاصطناعي</div>
+    <div class="hero-badge" data-i18n="hero.badge">🌍 منصة عربية لأوامر ومنتجات الذكاء الاصطناعي</div>
     <h1><span data-i18n="hero.title1">نَسِج العقول</span> <span class="gradient" data-i18n="hero.title2">بالذكاء الاصطناعي</span></h1>
     <p class="hero-sub" data-i18n="hero.subtitle">منصة عربية متكاملة لأوامر AI، القوالب الرقمية، والكتب الإلكترونية — مع Prompt Lab مجاني لاختبار أوامرك قبل الشراء</p>
     <div class="hero-actions">
@@ -1092,17 +1107,17 @@ body[data-lang="en"] .notification {
   <!-- Stats (تحديث الإحصائيات الحقيقية) -->
   <div class="stats reveal">
     <div class="stat-item"><div class="stat-number" id="statProducts">3</div><div class="stat-label" data-i18n="stats.products">منتج رقمي</div></div>
-    <div class="stat-item"><div class="stat-number" id="statSales">Instant</div><div class="stat-label">تحميل فوري بعد الشراء · Instant Download</div></div>
-    <div class="stat-item"><div class="stat-number" id="statRating">30d</div><div class="stat-label">ضمان استرداد · Money-Back Guarantee</div></div>
-    <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label" data-i18n="stats.support">دعم AI فوري</div></div>
+    <div class="stat-item"><div class="stat-number" id="statSales">Free</div><div class="stat-label">موارد مجانية للتحميل · Free Downloads</div></div>
+    <div class="stat-item"><div class="stat-number" id="statRating">30</div><div class="stat-label">مقال عملي في المدونة · Blog Articles</div></div>
+    <div class="stat-item"><div class="stat-number">AI</div><div class="stat-label" data-i18n="stats.support">مساعد داخل الموقع</div></div>
   </div>
 
   <!-- Trust Bar -->
   <div class="trust-bar reveal">
-    <div class="trust-item">🔒 <span data-i18n="trust.security">دفع آمن 100%</span></div>
-    <div class="trust-item">⚡ <span data-i18n="trust.delivery">تسليم فوري</span></div>
+    <div class="trust-item">🔒 <span data-i18n="trust.security">دفع إلكتروني</span></div>
+    <div class="trust-item">⚡ <span data-i18n="trust.delivery">منتجات رقمية</span></div>
     <div class="trust-item">♻️ <span data-i18n="trust.updates">تحديثات مجانية</span></div>
-    <div class="trust-item">🛡️ <span data-i18n="trust.refund">ضمان استرداد 30 يوماً</span></div>
+    <div class="trust-item">🛡️ <span data-i18n="trust.refund">سياسة استرداد وفق الشروط</span></div>
   </div>
 
   <!-- Prompt Lab Section -->
@@ -1184,8 +1199,8 @@ body[data-lang="en"] .notification {
     </div>
     <div class="features-grid">
       <div class="feature-card"><div class="feature-icon">⚗️</div><h3><span class="feature-new" data-i18n="features.new">جديد</span> <span data-i18n="features.feature1">Prompt Lab</span></h3><p data-i18n="features.desc1">اختبر وولّد أوامر احترافية مجاناً قبل الشراء</p></div>
-      <div class="feature-card"><div class="feature-icon">🛒</div><h3><span data-i18n="features.feature5">منتجات حقيقية</span></h3><p data-i18n="features.desc5">منتجات رقمية احترافية جاهزة للتحميل الفوري عبر Gumroad</p></div>
-      <div class="feature-card"><div class="feature-icon">💰</div><h3><span class="feature-new" data-i18n="features.new">جديد</span> <span data-i18n="features.feature3">برنامج المبدعين</span></h3><p data-i18n="features.desc3">بيع أوامرك وقوالبك واكسب 70% من كل عملية بيع</p></div>
+      <div class="feature-card"><div class="feature-icon">🛒</div><h3><span data-i18n="features.feature5">منتجات حقيقية</span></h3><p data-i18n="features.desc5">منتجات رقمية تُسلَّم بعد إتمام الشراء وفق تفاصيل كل منتج</p></div>
+      <div class="feature-card"><div class="feature-icon">💰</div><h3><span class="feature-new" data-i18n="features.new">جديد</span> <span data-i18n="features.feature3">برنامج المبدعين</span></h3><p data-i18n="features.desc3">بيع أوامرك وقوالبك واكسب حتى 70% من كل عملية بيع وفق شروط البرنامج</p></div>
     </div>
   </div>
 
@@ -1260,7 +1275,7 @@ body[data-lang="en"] .notification {
       </div>
       <button type="submit" id="authSubmitBtn" class="btn-primary" style="width: 100%; padding: 14px; font-weight: bold;">دخول</button>
     </form>
-    <p id="toggleAuthMode" style="text-align: center; margin-top: 20px; color: var(--text-muted);">ليس لديك حساب؟ <a href="#" onclick="showAuthModal('signup'); return false;" style="color: var(--primary); text-decoration: none;">إنشاء حساب</a></p>
+    <p id="toggleAuthMode" style="text-align: center; margin-top: 20px; color: var(--text-muted);">ليس لديك حساب؟ <a href="signup.html" onclick="showAuthModal('signup'); return false;" style="color: var(--primary); text-decoration: none;">إنشاء حساب</a></p>
   </div>
 </div>
 
@@ -1273,28 +1288,28 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') document.
 const translations = {
   ar: {
     nav: { home: "الرئيسية", store: "المتجر", library: "المكتبة المجانية", promptlab: "Prompt Lab ✨", creators: "برنامج المبدعين", blog: "المدونة", cart: "السلة", start: "ابدأ مجاناً →", free: "🎁 10 أوامر مجانية", signup: "🚀 سجّل حساب مجاناً", login: "🔐 دخول", search: "بحث..." },
-    hero: { badge: "🌍 المنصة العربية الأولى للذكاء الاصطناعي", title1: "نَسِج العقول", title2: "بالذكاء الاصطناعي", subtitle: "منصة عربية متكاملة لأوامر AI، القوالب الرقمية، والكتب الإلكترونية — مع Prompt Lab مجاني لاختبار أوامرك قبل الشراء", cta1: "🛒 استكشف المتجر", cta2: "⚗️ جرّب Prompt Lab مجاناً", cta3: "🎁 احصل على 10 أوامر مجانية" },
-    stats: { products: "منتج رقمي", sales: "عملية بيع", rating: "تقييم المنصة", support: "دعم AI فوري" },
-    trust: { security: "دفع آمن 100%", delivery: "تسليم فوري", updates: "تحديثات مجانية", refund: "ضمان استرداد 30 يوماً" },
+    hero: { badge: "🌍 منصة عربية لأوامر ومنتجات الذكاء الاصطناعي", title1: "نَسِج العقول", title2: "بالذكاء الاصطناعي", subtitle: "منصة عربية متكاملة لأوامر AI، القوالب الرقمية، والكتب الإلكترونية — مع Prompt Lab مجاني لاختبار أوامرك قبل الشراء", cta1: "🛒 استكشف المتجر", cta2: "⚗️ جرّب Prompt Lab مجاناً", cta3: "🎁 احصل على 10 أوامر مجانية" },
+    stats: { products: "منتج رقمي", sales: "عملية بيع", rating: "تقييم المنصة", support: "مساعد داخل الموقع" },
+    trust: { security: "دفع إلكتروني", delivery: "منتجات رقمية", updates: "تحديثات مجانية", refund: "سياسة استرداد وفق الشروط" },
     lab: { tab1: "توليد أمر", tab2: "تحسين أمر", tab3: "ترجمة", inputTitle: "📝 وصف احتياجك", generate: "⚡ توليد أمر احترافي", outputTitle: "🤖 الأمر المُولَّد", copy: "📋 نسخ", save: "💾 حفظ", sell: "💰 بيع في المتجر" },
     cat: { general: "عام", marketing: "تسويق", design: "تصميم", coding: "برمجة", content: "محتوى", business: "أعمال" },
     store: { badge: "🛒 المتجر", title: "منتجات مميزة", subtitle: "منتجات رقمية احترافية — تحميل فوري", viewAll: "عرض جميع المنتجات →" },
     filter: { all: "الكل", prompts: "🧠 أوامر AI", design: "🎨 تصميم", notion: "📊 Notion", ebooks: "📚 كتب", coding: "💻 برمجة" },
-    features: { badge: "✨ لماذا MindWeave؟", title: "ميزات لا تجدها في أي مكان آخر", new: "جديد", feature1: "Prompt Lab", feature3: "برنامج المبدعين", feature5: "منتجات حقيقية", desc1: "اختبر وولّد أوامر احترافية مجاناً قبل الشراء", desc3: "بيع أوامرك وقوالبك واكسب 70% من كل عملية بيع", desc5: "منتجات رقمية احترافية جاهزة للتحميل الفوري عبر Gumroad" },
+    features: { badge: "✨ لماذا MindWeave؟", title: "ميزات عملية في مكان واحد", new: "جديد", feature1: "Prompt Lab", feature3: "برنامج المبدعين", feature5: "منتجات حقيقية", desc1: "اختبر وولّد أوامر احترافية مجاناً قبل الشراء", desc3: "بيع أوامرك وقوالبك واكسب حتى 70% من كل عملية بيع وفق شروط البرنامج", desc5: "منتجات رقمية تُسلَّم بعد إتمام الشراء وفق تفاصيل كل منتج" },
     creator: { badge: "💰 برنامج المبدعين", title1: "حوّل إبداعك", title2: "إلى دخل", desc: "انضم إلى مجتمع المبدعين في MindWeave — بيع أوامرك، قوالبك، وأدواتك الرقمية واكسب 70% من كل عملية بيع.", stat1: "عمولة المبدع", stat2: "مبدع نشط", cta: "انضم كمبدع →", step1: "سجّل حساب مجاناً", step1Desc: "أنشئ حساب مبدع في أقل من دقيقة", step2: "ارفع منتجك الرقمي", step2Desc: "أوامر AI، قوالب، كتب إلكترونية", step3: "ابدأ الكسب", step3Desc: "احصل على 70% من كل عملية بيع" },
     cta: { title: "احصل على 10 أوامر مجانية", desc: "اشترك في النشرة البريدية واحصل فوراً على مجموعة أوامر ChatGPT المختارة مجاناً", button: "احصل عليها →", consent: "أوافق على استلام رسائل النشرة والتحديثات من MindWeave." },
     footer: { desc: "منصة عربية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، والكتب الإلكترونية.", platform: "المنصة", support: "الدعم", legal: "قانوني", about: "من نحن", contact: "تواصل معنا", faq: "الأسئلة الشائعة", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", copyright: "© 2026 MindWeave — منصة عربية للذكاء الاصطناعي 🧠" }
   },
   en: {
     nav: { home: "Home", store: "Store", library: "Free Library", promptlab: "Prompt Lab ✨", creators: "Creator Program", blog: "Blog", cart: "Cart", start: "Start Free →", free: "🎁 10 Free Prompts", signup: "🚀 Sign Up Free", login: "🔐 Login", search: "Search..." },
-    hero: { badge: "🌍 The First Arabic AI Platform", title1: "Weave Minds", title2: "With AI", subtitle: "A comprehensive Arabic platform for AI prompts, digital templates, and e-books — with free Prompt Lab to test your prompts before buying", cta1: "🛒 Explore Store", cta2: "⚗️ Try Prompt Lab Free", cta3: "🎁 Get 10 Free Prompts" },
-    stats: { products: "Digital Products", sales: "Sales", rating: "Platform Rating", support: "Instant AI Support" },
-    trust: { security: "100% Secure Payment", delivery: "Instant Delivery", updates: "Free Updates", refund: "30-Day Guarantee" },
+    hero: { badge: "🌍 An Arabic Platform for AI Prompts and Products", title1: "Weave Minds", title2: "With AI", subtitle: "A comprehensive Arabic platform for AI prompts, digital templates, and e-books — with free Prompt Lab to test your prompts before buying", cta1: "🛒 Explore Store", cta2: "⚗️ Try Prompt Lab Free", cta3: "🎁 Get 10 Free Prompts" },
+    stats: { products: "Digital Products", sales: "Sales", rating: "Platform Rating", support: "On-site Assistant" },
+    trust: { security: "Online Payment", delivery: "Digital Products", updates: "Free Updates", refund: "Refund Policy in Terms" },
     lab: { tab1: "Generate", tab2: "Improve", tab3: "Translate", inputTitle: "📝 Describe Your Need", generate: "⚡ Generate Prompt", outputTitle: "🤖 Generated Prompt", copy: "📋 Copy", save: "💾 Save", sell: "💰 Sell in Store" },
     cat: { general: "General", marketing: "Marketing", design: "Design", coding: "Coding", content: "Content", business: "Business" },
     store: { badge: "🛒 Store", title: "Featured Products", subtitle: "Professional digital products — Instant Download", viewAll: "View All Products →" },
     filter: { all: "All", prompts: "🧠 AI Prompts", design: "🎨 Design", notion: "📊 Notion", ebooks: "📚 Books", coding: "💻 Coding" },
-    features: { badge: "✨ Why MindWeave?", title: "Features You Won't Find Anywhere Else", new: "New", feature1: "Prompt Lab", feature3: "Creator Program", feature5: "Real Products", desc1: "Test and generate professional prompts for free before buying", desc3: "Sell your prompts and templates, earn 70% commission", desc5: "Professional digital products ready for instant download via Gumroad" },
+    features: { badge: "✨ Why MindWeave?", title: "Practical Features in One Place", new: "New", feature1: "Prompt Lab", feature3: "Creator Program", feature5: "Real Products", desc1: "Test and generate professional prompts for free before buying", desc3: "Sell your prompts and templates, earn up to 70% commission under the program terms", desc5: "Digital products delivered after checkout, as described on each product page" },
     creator: { badge: "💰 Creator Program", title1: "Turn Creativity", title2: "Into Income", desc: "Join the MindWeave creator community — sell your prompts, templates, and digital tools, and earn 70% commission on every sale.", stat1: "Creator Commission", stat2: "Active Creators", cta: "Join as Creator →", step1: "Create Free Account", step1Desc: "Sign up as a creator in under a minute", step2: "Upload Your Product", step2Desc: "AI prompts, templates, e-books", step3: "Start Earning", step3Desc: "Get 70% from every sale" },
     cta: { title: "Get 10 Free Prompts", desc: "Subscribe to our newsletter and instantly get curated ChatGPT prompts for free", button: "Get It →", consent: "I agree to receive newsletter messages and updates from MindWeave." },
     footer: { desc: "A comprehensive Arabic platform for AI prompts, digital templates, and e-books.", platform: "Platform", support: "Support", legal: "Legal", about: "About", contact: "Contact", faq: "FAQ", privacy: "Privacy Policy", terms: "Terms of Service", copyright: "© 2026 MindWeave — Arabic AI Platform 🧠" }
@@ -1302,13 +1317,13 @@ const translations = {
   es: {
     nav: { home: "Inicio", store: "Tienda", library: "Biblioteca Gratis", promptlab: "Prompt Lab ✨", creators: "Programa de Creadores", blog: "Blog", cart: "Carrito", start: "Empezar Gratis →", free: "🎁 10 Prompts Gratis", signup: "🚀 Registro Gratis", login: "🔐 Entrar", search: "Buscar..." },
     hero: { badge: "🌍 La Primera Plataforma Árabe de IA", title1: "Tejer Mentes", title2: "Con IA", subtitle: "Plataforma árabe integral para prompts de IA, plantillas digitales y libros electrónicos — con Prompt Lab gratuito para probar tus prompts antes de comprar", cta1: "🛒 Explorar Tienda", cta2: "⚗️ Probar Prompt Lab Gratis", cta3: "🎁 Obtén 10 Prompts Gratis" },
-    stats: { products: "Productos Digitales", sales: "Ventas", rating: "Calificación", support: "Soporte IA" },
-    trust: { security: "Pago 100% Seguro", delivery: "Entrega Instantánea", updates: "Actualizaciones Gratuitas", refund: "Garantía de 30 Días" },
+    stats: { products: "Productos Digitales", sales: "Ventas", rating: "Calificación", support: "Asistente en el sitio" },
+    trust: { security: "Pago en Línea", delivery: "Entrega Instantánea", updates: "Actualizaciones Gratuitas", refund: "Reembolso según Términos" },
     lab: { tab1: "Generar", tab2: "Mejorar", tab3: "Traducir", inputTitle: "📝 Describe tu Necesidad", generate: "⚡ Generar Prompt", outputTitle: "🤖 Prompt Generado", copy: "📋 Copiar", save: "💾 Guardar", sell: "💰 Vender en Tienda" },
     cat: { general: "General", marketing: "Marketing", design: "Diseño", coding: "Programación", content: "Contenido", business: "Negocios" },
     store: { badge: "🛒 Tienda", title: "Productos Destacados", subtitle: "Productos digitales profesionales — Descarga Instantánea", viewAll: "Ver Todos los Productos →" },
     filter: { all: "Todos", prompts: "🧠 Prompts IA", design: "🎨 Diseño", notion: "📊 Notion", ebooks: "📚 Libros", coding: "💻 Programación" },
-    features: { badge: "✨ ¿Por qué MindWeave?", title: "Características Únicas", new: "Nuevo", feature1: "Prompt Lab", feature3: "Programa de Creadores", feature5: "Productos Reales", desc1: "Prueba y genera prompts profesionales gratis", desc3: "Vende tus prompts y gana 70% de comisión", desc5: "Productos digitales profesionales listos para descarga instantánea vía Gumroad" },
+    features: { badge: "✨ ¿Por qué MindWeave?", title: "Características Prácticas", new: "Nuevo", feature1: "Prompt Lab", feature3: "Programa de Creadores", feature5: "Productos Reales", desc1: "Prueba y genera prompts profesionales gratis", desc3: "Vende tus prompts y gana hasta 70% de comisión según los términos", desc5: "Productos digitales entregados tras la compra, según cada página de producto" },
     creator: { badge: "💰 Programa de Creadores", title1: "Convierte Creatividad", title2: "en Ingresos", desc: "Únete a la comunidad de creadores de MindWeave — vende tus prompts, plantillas y herramientas digitales, y gana 70% de comisión.", stat1: "Comisión", stat2: "Creadores Activos", cta: "Únete como Creador →", step1: "Crea Cuenta Gratis", step1Desc: "Regístrate como creador en menos de un minuto", step2: "Sube tu Producto", step2Desc: "Prompts IA, plantillas, libros", step3: "Comienza a Ganar", step3Desc: "Obtén 70% de cada venta" },
     cta: { title: "Obtén 10 Prompts Gratis", desc: "Suscríbete a nuestro boletín y obtén instantáneamente prompts ChatGPT seleccionados gratis", button: "Obtener →", consent: "Acepto recibir mensajes y novedades del boletín de MindWeave." },
     footer: { desc: "Plataforma árabe integral para prompts de IA, plantillas digitales y libros electrónicos.", platform: "Plataforma", support: "Soporte", legal: "Legal", about: "Nosotros", contact: "Contacto", faq: "FAQ", privacy: "Política de Privacidad", terms: "Términos de Servicio", copyright: "© 2026 MindWeave — Plataforma Árabe de IA 🧠" }
@@ -1316,13 +1331,13 @@ const translations = {
   fr: {
     nav: { home: "Accueil", store: "Boutique", library: "Bibliothèque Gratuite", promptlab: "Prompt Lab ✨", creators: "Programme Créateurs", blog: "Blog", cart: "Panier", start: "Commencer Gratuitement →", free: "🎁 10 Prompts Gratuits", signup: "🚀 Inscription Gratuite", login: "🔐 Connexion", search: "Rechercher..." },
     hero: { badge: "🌍 La Première Plateforme Arabe d'IA", title1: "Tisser des Esprits", title2: "Avec l'IA", subtitle: "Plateforme arabe complète pour les prompts IA, templates numériques et livres électroniques — avec Prompt Lab gratuit pour tester vos prompts avant achat", cta1: "🛒 Explorer la Boutique", cta2: "⚗️ Essayer Prompt Lab Gratuit", cta3: "🎁 Obtenez 10 Prompts Gratuits" },
-    stats: { products: "Produits Numériques", sales: "Ventes", rating: "Note", support: "Support IA" },
-    trust: { security: "Paiement 100% Sécurisé", delivery: "Livraison Instantanée", updates: "Mises à Jour Gratuites", refund: "Garantie 30 Jours" },
+    stats: { products: "Produits Numériques", sales: "Ventes", rating: "Note", support: "Assistant sur le site" },
+    trust: { security: "Paiement en Ligne", delivery: "Livraison Instantanée", updates: "Mises à Jour Gratuites", refund: "Remboursement selon Conditions" },
     lab: { tab1: "Générer", tab2: "Améliorer", tab3: "Traduire", inputTitle: "📝 Décrivez Votre Besoin", generate: "⚡ Générer Prompt", outputTitle: "🤖 Prompt Généré", copy: "📋 Copier", save: "💾 Sauvegarder", sell: "💰 Vendre en Boutique" },
     cat: { general: "Général", marketing: "Marketing", design: "Design", coding: "Programmation", content: "Contenu", business: "Affaires" },
     store: { badge: "🛒 Boutique", title: "Produits Vedettes", subtitle: "Produits numériques professionnels — Téléchargement Instantané", viewAll: "Voir Tous les Produits →" },
     filter: { all: "Tous", prompts: "🧠 Prompts IA", design: "🎨 Design", notion: "📊 Notion", ebooks: "📚 Livres", coding: "💻 Programmation" },
-    features: { badge: "✨ Pourquoi MindWeave?", title: "Fonctionnalités Uniques", new: "Nouveau", feature1: "Prompt Lab", feature3: "Programme Créateurs", feature5: "Produits Réels", desc1: "Testez et générez des prompts professionnels gratuitement", desc3: "Vendez vos prompts et gagnez 70% de commission", desc5: "Produits numériques professionnels prêts pour téléchargement instantané via Gumroad" },
+    features: { badge: "✨ Pourquoi MindWeave?", title: "Fonctionnalités Pratiques", new: "Nouveau", feature1: "Prompt Lab", feature3: "Programme Créateurs", feature5: "Produits Réels", desc1: "Testez et générez des prompts professionnels gratuitement", desc3: "Vendez vos prompts et gagnez jusqu'à 70% de commission selon les conditions", desc5: "Produits numériques livrés après l'achat, selon chaque page produit" },
     creator: { badge: "💰 Programme Créateurs", title1: "Transformez la Créativité", title2: "en Revenus", desc: "Rejoignez la communauté de créateurs MindWeave — vendez vos prompts, templates et outils numériques, et gagnez 70% de commission.", stat1: "Commission", stat2: "Créateurs Actifs", cta: "Rejoindre comme Créateur →", step1: "Créez un Compte Gratuit", step1Desc: "Inscrivez-vous comme créateur en moins d'une minute", step2: "Téléchargez Votre Produit", step2Desc: "Prompts IA, templates, livres", step3: "Commencez à Gagner", step3Desc: "Obtenez 70% de chaque vente" },
     cta: { title: "Obtenez 10 Prompts Gratuits", desc: "Abonnez-vous à notre newsletter et obtenez instantanément des prompts ChatGPT sélectionnés gratuitement", button: "Obtenir →", consent: "J’accepte de recevoir la newsletter et les actualités de MindWeave." },
     footer: { desc: "Plateforme arabe complète pour les prompts IA, templates numériques et livres électroniques.", platform: "Plateforme", support: "Support", legal: "Juridique", about: "À propos", contact: "Contact", faq: "FAQ", privacy: "Politique de Confidentialité", terms: "Conditions d'Utilisation", copyright: "© 2026 MindWeave — Plateforme Arabe d'IA 🧠" }
@@ -1350,8 +1365,6 @@ async function loadProducts() {
     if (data.stats) {
       const stats = data.stats;
       const prodVal = stats.products?.[currentLang] || stats.totalProducts || 0;
-      const salesVal = stats.sales?.[currentLang] || stats.totalSales || 0;
-      const ratingVal = stats.rating?.[currentLang] || '4.85★';
       
       const prodEl = document.getElementById('statProducts');
       if (prodEl && prodVal) prodEl.textContent = prodVal;
@@ -1435,11 +1448,17 @@ function getCategoryLabel(category) {
 
 function renderProducts() {
   const filtered = currentFilter === 'all' ? products : products.filter(p => {
-    const cat = typeof p.category === 'object' ? p.category[currentLang] : p.category;
-    return cat.toLowerCase().includes(currentFilter.toLowerCase());
+    const cats = typeof p.category === 'object' ? Object.values(p.category) : [p.category];
+    return cats.some(c => String(c).toLowerCase().includes(currentFilter.toLowerCase()))
+      || (currentFilter === 'prompts' && cats.some(c => String(c).includes('أوامر')))
+      || (currentFilter === 'ebooks' && cats.some(c => String(c).includes('كتب')));
   });
   const grid = document.getElementById('productsGrid');
   if (!grid) return;
+  if (products.length && !filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--text-muted)"><p style="font-size:1.05rem;margin-bottom:1rem">${currentLang === 'ar' ? 'لا توجد منتجات في هذا التصنيف حالياً.' : 'No products in this category yet.'}</p><button class="btn-outline" type="button" onclick="document.querySelector('.filter-btn[data-filter=\'all\']')?.click()">${currentLang === 'ar' ? 'عرض كل المنتجات' : 'Show all products'}</button></div>`;
+    return;
+  }
   
   grid.innerHTML = filtered.slice(0, 8).map(p => {
     const name = typeof p.name === 'object' ? p.name[currentLang] : p.name;
@@ -1490,13 +1509,13 @@ function renderBlogPosts() {
     const cat = typeof post.category === 'object' ? post.category[currentLang] : post.category;
 
     return `
-      <div class="blog-card" onclick="window.location.href='article.html?id=${post.id}'">
+      <div class="blog-card" onclick="window.location.href='article.html?id=ai-${post.id}'">
         <div class="blog-image">${post.icon || '📰'}</div>
         <div class="blog-body">
           <div class="blog-category">${cat}</div>
           <h3 class="blog-title">${title}</h3>
           <p class="blog-desc">${excerpt}</p>
-          <a href="article.html?id=${post.id}" class="blog-link">${currentLang === 'ar' ? 'اقرأ المزيد →' : 'Read More →'}</a>
+          <a href="article.html?id=ai-${post.id}" class="blog-link">${currentLang === 'ar' ? 'اقرأ المزيد →' : 'Read More →'}</a>
         </div>
       </div>
     `;
@@ -1531,23 +1550,10 @@ async function generatePrompt() {
   output.innerHTML = currentLang === 'ar' ? '⏳ جاري توليد أمر احترافي...' : 'Generating professional prompt...';
   
   try {
-    // استدعاء الخادم المحلي /api/groq
-    const response = await fetch('/api/groq', {
+    const response = await fetch((window.ENV && window.ENV.PROMPT_ENDPOINT) || '/api/prompt/enhance', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: `أنت خبير في هندسة الأوامر (Prompt Engineering). المستخدم يريد ${currentMode === 'generate' ? 'توليد أمر جديد' : currentMode === 'improve' ? 'تحسين أمر موجود' : 'ترجمة أمر'} في مجال "${selectedCategory}". 
-
-الطلب: ${input}
-
-${currentMode === 'generate' ? 'قم بتوليد أمر احترافي ومفصل' : currentMode === 'improve' ? 'قم بتحسين الأمر وجعله أكثر فعالية' : 'قم بترجمة الأمر إلى العربية والإنجليزية'} باستخدام أفضل الممارسات:
-1. واضح ومحدد
-2. يتضمن السياق والتفاصيل
-3. يحدد النتيجة المتوقعة
-4. يستخدم لغة دقيقة
-
-اكتب الأمر مباشرة دون مقدمات.`
-      })
+      body: JSON.stringify({ prompt: input, language: currentLang, targetModel: 'gpt4' })
     });
     
     if (!response.ok) {
@@ -1555,19 +1561,22 @@ ${currentMode === 'generate' ? 'قم بتوليد أمر احترافي ومفص
     }
     
     const data = await response.json();
-    const promptText = data.reply;
+    const promptText = data.answer || data.reply;
+    if (!promptText) throw new Error('empty answer');
     
-    output.innerHTML = promptText;
+    output.textContent = promptText;
     actions.style.display = 'flex';
     
   } catch (error) {
     console.error('خطأ في توليد الأمر:', error);
     // Fallback: توليد محلي بسيط
-    const promptText = currentLang === 'ar' 
+    const promptText = (window.MW_CONFIG && window.MW_CONFIG.localPromptEnhance)
+      ? window.MW_CONFIG.localPromptEnhance(input, currentLang, { task: selectedCategory })
+      : currentLang === 'ar'
       ? `✨ أمر احترافي مُولَّد:\n\n"قم بإنشاء محتوى ${selectedCategory === 'marketing' ? 'تسويقي' : selectedCategory === 'design' ? 'تصميمي' : selectedCategory === 'coding' ? 'برمجي' : selectedCategory === 'content' ? 'إبداعي' : selectedCategory === 'business' ? 'تجاري' : 'احترافي'} حول "${input}" مع مراعاة:\n- استخدام لغة واضحة ومباشرة\n- تضمين أمثلة عملية\n- التركيز على القيمة المضافة\n- الحفاظ على النبرة ${selectedCategory === 'marketing' ? 'التسويقية الجذابة' : selectedCategory === 'business' ? 'الرسمية' : 'الاحترافية'}"`
       : `Professional Prompt:\n\n"Create ${selectedCategory} content about "${input}" considering:\n- Clear and direct language\n- Practical examples\n- Focus on added value\n- Maintain ${selectedCategory === 'marketing' ? 'engaging marketing' : selectedCategory === 'business' ? 'formal' : 'professional'} tone"`;
     
-    output.innerHTML = promptText;
+    output.textContent = promptText;
     actions.style.display = 'flex';
   } finally {
     btn.disabled = false;
@@ -1783,12 +1792,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 </script>
-  <script src="ai-assistant.js?v=20260812-1"></script>
-  <script src="analytics.js?v=20261113"></script>
+  <script src="ai-assistant.js?v=20261218"></script>
+  <script src="analytics.js?v=20261218"></script>
   <script src="scripts/cpagrip-offers.js" defer></script>
 <section class="faq-best-practice" style="text-align:center;padding:2.5rem 1rem">
-<h2 style="margin-bottom:1rem">أسئلة شائعة · Frequently Asked Questions</h2><details style="text-align:start;margin:.6rem auto;max-width:720px;border:1px solid rgba(140,140,255,.35);border-radius:12px;padding:.9rem 1.1rem"><summary style="cursor:pointer;font-weight:700">إزاي أستلم المنتج؟ · How do I receive my product?</summary><p style="margin-top:.6rem;opacity:.85">تحميل فوري بعد الشراء عبر Gumroad. · Instant download after purchase via Gumroad.</p></details><details style="text-align:start;margin:.6rem auto;max-width:720px;border:1px solid rgba(140,140,255,.35);border-radius:12px;padding:.9rem 1.1rem"><summary style="cursor:pointer;font-weight:700">أقدر أجرّب قبل الشراء؟ · Can I try before buying?</summary><p style="margin-top:.6rem;opacity:.85">أيوه، Prompt Lab مجاني لاختبار أوامرك قبل الشراء. · Yes, the free Prompt Lab lets you test prompts before buying.</p></details><details style="text-align:start;margin:.6rem auto;max-width:720px;border:1px solid rgba(140,140,255,.35);border-radius:12px;padding:.9rem 1.1rem"><summary style="cursor:pointer;font-weight:700">فيه ضمان استرداد؟ · Money-back guarantee?</summary><p style="margin-top:.6rem;opacity:.85">أيوه، ضمان استرداد 30 يوماً. · Yes, a 30-day money-back guarantee.</p></details>
-<p style="margin-top:1.2rem;opacity:.85">🔒 دفع آمن · Secure payment &nbsp;·&nbsp; ⚡ تسليم فوري · Instant delivery &nbsp;·&nbsp; ↩️ ضمان استرداد · Money-back guarantee</p>
+<h2 style="margin-bottom:1rem">أسئلة شائعة · Frequently Asked Questions</h2><details style="text-align:start;margin:.6rem auto;max-width:720px;border:1px solid rgba(140,140,255,.35);border-radius:12px;padding:.9rem 1.1rem"><summary style="cursor:pointer;font-weight:700">إزاي أستلم المنتج؟ · How do I receive my product?</summary><p style="margin-top:.6rem;opacity:.85">تُسلَّم المنتجات الرقمية بعد إتمام الشراء وفق تفاصيل صفحة المنتج، وتواصل معنا من صفحة التواصل إن واجهت مشكلة في الاستلام. · Digital products are delivered after checkout as described on the product page; contact us if delivery fails.</p></details><details style="text-align:start;margin:.6rem auto;max-width:720px;border:1px solid rgba(140,140,255,.35);border-radius:12px;padding:.9rem 1.1rem"><summary style="cursor:pointer;font-weight:700">أقدر أجرّب قبل الشراء؟ · Can I try before buying?</summary><p style="margin-top:.6rem;opacity:.85">أيوه، Prompt Lab مجاني لاختبار أوامرك قبل الشراء. · Yes, the free Prompt Lab lets you test prompts before buying.</p></details><details style="text-align:start;margin:.6rem auto;max-width:720px;border:1px solid rgba(140,140,255,.35);border-radius:12px;padding:.9rem 1.1rem"><summary style="cursor:pointer;font-weight:700">فيه ضمان استرداد؟ · Money-back guarantee?</summary><p style="margin-top:.6rem;opacity:.85">أيوه، سياسة استرداد وفق الشروط. · Yes, a 30-day money-back guarantee.</p></details>
+<p style="margin-top:1.2rem;opacity:.85">🔒 دفع إلكتروني · Online payment &nbsp;·&nbsp; ⚡ منتجات رقمية · Digital products &nbsp;·&nbsp; ↩️ استرداد وفق الشروط · Refunds per terms</p>
 </section>
 <a href="https://www.mindweave.store/store.html" class="sticky-mobile-cta" style="display:none;position:fixed;bottom:14px;inset-inline:14px;z-index:9999;text-align:center;padding:1rem;border-radius:999px;background:#6d28d9;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">🛒 استكشف المتجر · Explore the Store</a>
 <style>@media (max-width:768px){.sticky-mobile-cta{display:block !important} body{padding-bottom:84px}}</style>

@@ -1,0 +1,35 @@
+أوامر Midjourney عملية — MindWeave
+=================================
+
+قاعدة عامة: صف الموضوع + الأسلوب + الإضاءة + الألوان + التكوين + نسبة العرض. جرّب نسخاً متعددة وعدّل عنصراً واحداً في كل مرة لتعرف أثره.
+
+شعارات وهوية
+1. minimalist logo for a coffee brand, clean geometric lines, vector style, white background --ar 1:1
+2. gradient logo for a tech startup, blue to purple, abstract wave, flat design --ar 1:1
+3. hand-drawn logo for an organic food brand, leaf element, earthy colors --ar 1:1
+4. luxury monogram logo, gold foil on dark background, elegant serif --ar 1:1
+
+صور منتجات
+5. product photo of a perfume bottle on wet stone, soft morning light, water droplets, advertising style --ar 4:5
+6. wireless headphones floating over a gradient studio background, dramatic rim light --ar 4:5
+7. handmade soap bars with lavender flowers, natural light, rustic wooden table --ar 4:5
+8. smart watch on a runner's wrist at sunrise, shallow depth of field --ar 16:9
+
+محتوى وسوشيال ميديا
+9. cozy workspace with laptop and plants, warm afternoon light, illustration style --ar 16:9
+10. flat illustration of a small team planning on a whiteboard, blue and orange palette --ar 16:9
+11. portrait of a smiling shop owner in a colorful market, documentary photography --ar 4:5
+12. abstract background of flowing digital waves, cyan and violet, dark theme --ar 16:9
+
+أغلفة وقصص
+13. book cover illustration, a lighthouse under a starry sky, painterly style, space for title at top --ar 2:3
+14. children's story illustration, a small fox with a lantern in a friendly forest --ar 4:3
+15. sci-fi city at dusk with flying vehicles, cinematic lighting --ar 21:9
+
+نصائح
+- أضف كلمات مثل vector, flat, clean لنتائج أبسط قابلة للاستخدام كشعار.
+- حدد نسبة العرض --ar حسب مكان الاستخدام قبل التوليد.
+- راجع حقوق استخدام الصور تجارياً وفق خطة اشتراكك وشروط الخدمة.
+- لا تستخدم شعارات أو وجوهاً حقيقية دون حق قانوني.
+
+المزيد من الموارد المجانية: mindweave.store/library.html

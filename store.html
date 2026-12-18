@@ -15,6 +15,7 @@
       SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU"
     };
   </script>
+  <script src="config.js?v=20261218"></script>
   <script src="supabase-auth.js?v=20260812-5"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
@@ -121,7 +122,7 @@
   <main>
     <div class="section-header">
       <h1 id="pageTitle" data-i18n="store.title">متجر المنتجات الرقمية</h1>
-      <p id="pageSubtitle" data-i18n="store.subtitle">أفضل أدوات وأوامر الذكاء الاصطناعي لتسريع عملك</p>
+      <p id="pageSubtitle" data-i18n="store.subtitle">أدوات وأوامر ذكاء اصطناعي عملية لتسريع عملك</p>
     </div>
 
     <div class="store-filters">
@@ -129,6 +130,7 @@
       <button class="filter-btn" data-filter="prompts" data-i18n="filter.prompts">أوامر AI</button>
       <button class="filter-btn" data-filter="design" data-i18n="filter.design">تصميم</button>
       <button class="filter-btn" data-filter="notion" data-i18n="filter.notion">Notion</button>
+      <button class="filter-btn" data-filter="ebooks" data-i18n="filter.ebooks">كتب إلكترونية</button>
     </div>
 
     <div class="products-grid" id="productsGrid">
@@ -152,14 +154,14 @@
     const storeTranslations = {
       ar: { title: 'المتجر | MindWeave', desc: 'متجر MindWeave للمنتجات الرقمية وأوامر الذكاء الاصطناعي.', menu: 'فتح قائمة المتجر', toggle: 'EN',
         nav: { home: 'الرئيسية', store: 'المتجر', library: 'المكتبة', free: '🎁 المجاني', freeMobile: '10 أوامر مجانية', blog: 'المدونة' },
-        store: { title: 'متجر المنتجات الرقمية', subtitle: 'أفضل أدوات وأوامر الذكاء الاصطناعي لتسريع عملك', loading: 'جاري تحميل المنتجات...' },
-        filter: { all: 'الكل', prompts: 'أوامر AI', design: 'تصميم', notion: 'Notion' },
+        store: { title: 'متجر المنتجات الرقمية', subtitle: 'أدوات وأوامر ذكاء اصطناعي عملية لتسريع عملك', loading: 'جاري تحميل المنتجات...' },
+        filter: { all: 'الكل', prompts: 'أوامر AI', design: 'تصميم', notion: 'Notion', ebooks: 'كتب إلكترونية' },
         footer: { desc: 'منصة عربية متكاملة للذكاء الاصطناعي', platform: 'المنصة', support: 'الدعم', legal: 'قانوني', contact: 'تواصل معنا', faq: 'الأسئلة الشائعة', privacy: 'الخصوصية', terms: 'الشروط' },
         auth: { login: 'دخول', signup: 'إنشاء حساب', logout: 'تسجيل الخروج', welcome: 'مرحباً،' } },
       en: { title: 'Store | MindWeave', desc: 'The MindWeave store for digital products and AI prompts.', menu: 'Open store menu', toggle: 'عربي',
         nav: { home: 'Home', store: 'Store', library: 'Library', free: '🎁 Free', freeMobile: '10 Free Prompts', blog: 'Blog' },
-        store: { title: 'Digital Products Store', subtitle: 'The best AI tools and prompts to speed up your work', loading: 'Loading products...' },
-        filter: { all: 'All', prompts: 'AI Prompts', design: 'Design', notion: 'Notion' },
+        store: { title: 'Digital Products Store', subtitle: 'Practical AI tools and prompts to speed up your work', loading: 'Loading products...' },
+        filter: { all: 'All', prompts: 'AI Prompts', design: 'Design', notion: 'Notion', ebooks: 'E-books' },
         footer: { desc: 'A complete Arabic AI platform', platform: 'Platform', support: 'Support', legal: 'Legal', contact: 'Contact us', faq: 'FAQ', privacy: 'Privacy', terms: 'Terms' },
         auth: { login: 'Login', signup: 'Sign up', logout: 'Log out', welcome: 'Welcome,' } }
     };
@@ -205,15 +207,23 @@
         renderProducts('all');
       } catch (e) {
         console.error(e);
+        document.getElementById('productsGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--text-muted)">${currentLang === 'ar' ? 'تعذر تحميل المنتجات حالياً. حدّث الصفحة وحاول مرة أخرى.' : 'Products could not be loaded right now. Refresh and try again.'}</div>`;
       }
     }
 
     function renderProducts(filter) {
       const grid = document.getElementById('productsGrid');
       const filtered = filter === 'all' ? allProducts : allProducts.filter(p => {
-        const cat = typeof p.category === 'object' ? p.category[currentLang] : p.category;
-        return cat.toLowerCase().includes(filter.toLowerCase());
+        const cats = typeof p.category === 'object' ? Object.values(p.category) : [p.category];
+        return cats.some(c => String(c).toLowerCase().includes(filter.toLowerCase()))
+          || (filter === 'prompts' && cats.some(c => String(c).includes('أوامر')))
+          || (filter === 'ebooks' && cats.some(c => String(c).includes('كتب')));
       });
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--text-muted)"><div style="font-size:2.5rem;margin-bottom:.75rem">🗂️</div><p style="font-size:1.05rem;margin-bottom:1rem">${currentLang === 'ar' ? 'لا توجد منتجات في هذا التصنيف حالياً.' : 'No products in this category yet.'}</p><button class="btn-buy" type="button" id="resetFilterBtn">${currentLang === 'ar' ? 'عرض كل المنتجات' : 'Show all products'}</button></div>`;
+        document.getElementById('resetFilterBtn')?.addEventListener('click', () => document.querySelector('.filter-btn[data-filter="all"]')?.click());
+        return;
+      }
 
       grid.innerHTML = filtered.map(p => {
         const name = typeof p.name === 'object' ? p.name[currentLang] : p.name;
@@ -291,7 +301,7 @@
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     });
   </script>
-  <script src="ai-assistant.js?v=20260812-1"></script>
-  <script src="analytics.js?v=20261113"></script>
+  <script src="ai-assistant.js?v=20261218"></script>
+  <script src="analytics.js?v=20261218"></script>
 </body>
 </html>

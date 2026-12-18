@@ -540,6 +540,7 @@ footer {
   transform: translateY(0);
 }
 </style>
+  <script src="config.js?v=20261218"></script>
 </head>
 <body data-lang="ar">
 
@@ -712,7 +713,7 @@ const blogPosts = [
     date: { ar: "10 مارس 2026", en: "March 10, 2026", es: "10 de marzo de 2026", fr: "10 mars 2026" },
     readTime: { ar: "8 دقائق", en: "8 min read", es: "8 min de lectura", fr: "8 min de lecture" },
     content: {
-      ar: `<p>في هذا الدليل الشامل، نقدم لك أفضل 50 أمراً لاستخدامها في Midjourney لتصميم شعارات احترافية ومميزة. سواء كنت مصمماً محترفاً أو مبتدئاً، ستجد هنا أوامر تناسب احتياجاتك.</p>
+      ar: `<p>في هذا الدليل الشامل، نقدم لك مجموعة أوامر عملية لاستخدامها في Midjourney لتصميم شعارات احترافية ومميزة. سواء كنت مصمماً محترفاً أو مبتدئاً، ستجد هنا أوامر تناسب احتياجاتك.</p>
       <h2>أساسيات تصميم الشعارات بـ Midjourney</h2>
       <p>قبل البدء، من المهم فهم كيفية عمل Midjourney. النموذج يولد صوراً بناءً على الأوامر النصية التي تقدمها. كلما كان أمرك أكثر تفصيلاً، كانت النتائج أكثر دقة.</p>
       <h2>أمثلة على أوامر تصميم الشعارات</h2>
@@ -722,7 +723,7 @@ const blogPosts = [
       <h2>نصائح للحصول على أفضل النتائج</h2>
       <p>• استخدم إصدار Midjourney v6 للحصول على أفضل جودة<br>• أضف كلمات مثل "vector" و"clean" و"professional" للحصول على نتائج احترافية<br>• حدد الألوان بدقة<br>• جرب نسب عرض مختلفة باستخدام --ar</p>
       <blockquote>نصيحة: لا تتردد في تعديل الأوامر وتجربة أشكال مختلفة. أفضل الشعارات تأتي من التجربة والخطأ.</blockquote>`,
-      en: `<p>In this comprehensive guide, we present the best 50 prompts to use in Midjourney for professional and distinctive logo design. Whether you're a professional designer or a beginner, you'll find prompts that suit your needs.</p>
+      en: `<p>In this comprehensive guide, we present practical prompts to use in Midjourney for professional and distinctive logo design. Whether you're a professional designer or a beginner, you'll find prompts that suit your needs.</p>
       <h2>Basics of Logo Design with Midjourney</h2>
       <p>Before starting, it's important to understand how Midjourney works. The model generates images based on the text prompts you provide. The more detailed your prompt, the more accurate the results.</p>
       <h2>Examples of Logo Design Prompts</h2>
@@ -742,7 +743,7 @@ const blogPosts = [
     date: { ar: "5 مارس 2026", en: "March 5, 2026", es: "5 de marzo de 2026", fr: "5 mars 2026" },
     readTime: { ar: "10 دقائق", en: "10 min read", es: "10 min de lectura", fr: "10 min de lecture" },
     content: {
-      ar: `<p>في هذا الدليل الشامل، نستعرض أكثر من 50 أداة ذكاء اصطناعي مجانية يمكنك استخدامها لتعزيز إنتاجيتك وتوفير الوقت والمال. تم اختيار هذه الأدوات بعناية لتغطي مختلف المجالات.</p>
+      ar: `<p>في هذا الدليل الشامل، نستعرض مجموعة أدوات ذكاء اصطناعي لها نسخ مجانية يمكنك استخدامها لتعزيز إنتاجيتك وتوفير الوقت والمال. تم اختيار هذه الأدوات بعناية لتغطي مختلف المجالات.</p>
       <h2>أدوات كتابة المحتوى</h2>
       <p>• ChatGPT - مساعد كتابة ذكي<br>• Copy.ai - لتوليد نصوص تسويقية<br>• Jasper - لكتابة محتوى طويل<br>• Writesonic - لتوليد محتوى SEO</p>
       <h2>أدوات توليد الصور</h2>
@@ -750,7 +751,7 @@ const blogPosts = [
       <h2>أدوات الإنتاجية</h2>
       <p>• Notion AI - مساعد ذكي داخل Notion<br>• Otter.ai - لتحويل الصوت إلى نص<br>• Grammarly - لتدقيق النصوص<br>• Fireflies.ai - لتسجيل وتلخيص الاجتماعات</p>
       <blockquote>نصيحة: جرب الأدوات المختلفة واختر التي تناسب احتياجاتك. معظم هذه الأدوات تقدم نسخاً مجانية مع ميزات أساسية.</blockquote>`,
-      en: `<p>In this comprehensive guide, we review over 50 free AI tools you can use to boost your productivity and save time and money. These tools have been carefully selected to cover various fields.</p>
+      en: `<p>In this comprehensive guide, we review AI tools that offer free tiers you can use to boost your productivity and save time and money. These tools have been carefully selected to cover various fields.</p>
       <h2>Content Writing Tools</h2>
       <p>• ChatGPT - Smart writing assistant<br>• Copy.ai - For generating marketing copy<br>• Jasper - For long-form content<br>• Writesonic - For SEO content</p>
       <h2>Image Generation Tools</h2>
@@ -1094,7 +1095,8 @@ async function renderArticle() {
               if (line.trim() === '') return '';
               if (line.startsWith('###')) return `<h3>${line.replace('###', '').trim()}</h3>`;
               if (line.startsWith('##')) return `<h2>${line.replace('##', '').trim()}</h2>`;
-              if (line.startsWith('#')) return `<h1>${line.replace('#', '').trim()}</h1>`;
+              if (line.startsWith('#')) return `<h2>${line.replace(/^#+/, '').trim()}</h2>`;
+              if (line.trim().startsWith('- ')) return `<p style="margin-inline-start:1.2rem">• ${line.trim().slice(2)}</p>`;
               return `<p>${line.trim()}</p>`;
             }).join('');
           };
@@ -1110,7 +1112,8 @@ async function renderArticle() {
             icon: aiPost.icon || "🤖",
             title: title,
             date: { ar: aiPost.date, en: aiPost.date, es: aiPost.date, fr: aiPost.date },
-            readTime: { ar: "5 دقائق", en: "5 min read", es: "5 min", fr: "5 min" },
+            readTime: (() => { const words = String((typeof rawContent === 'object' ? (rawContent.ar || '') : rawContent)).split(/\s+/).length; const mins = Math.max(2, Math.round(words / 160)); return { ar: mins + " دقائق قراءة", en: mins + " min read", es: mins + " min", fr: mins + " min" }; })(),
+            excerpt: typeof aiPost.excerpt === 'object' ? aiPost.excerpt : { ar: aiPost.excerpt, en: aiPost.excerpt },
             content: {
               ar: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.ar) : getHtml(rawContent)),
               en: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.en || rawContent.ar) : getHtml(rawContent)),
@@ -1130,18 +1133,19 @@ async function renderArticle() {
   
   if (!post) return;
   
-  document.getElementById('articleCategory').textContent = post.category[currentLang];
-  document.getElementById('articleTitle').textContent = post.title[currentLang];
-  document.getElementById('articleDate').textContent = `📅 ${post.date[currentLang]}`;
-  document.getElementById('articleReadTime').textContent = `⏱️ ${post.readTime[currentLang]}`;
+  const pick = (obj) => (obj && typeof obj === 'object') ? (obj[currentLang] || obj.en || obj.ar || '') : (obj || '');
+  document.getElementById('articleCategory').textContent = pick(post.category);
+  document.getElementById('articleTitle').textContent = pick(post.title);
+  document.getElementById('articleDate').textContent = `📅 ${pick(post.date)}`;
+  document.getElementById('articleReadTime').textContent = `⏱️ ${pick(post.readTime)}`;
   document.getElementById('articleIcon').textContent = post.icon;
-  document.getElementById('articleContent').innerHTML = post.content[currentLang];
+  document.getElementById('articleContent').innerHTML = pick(post.content);
   
-  document.title = `${post.title[currentLang]} | MindWeave`;
+  document.title = `${pick(post.title)} | MindWeave`;
   
   // Update Meta Tags for Social Sharing
-  const metaTitle = post.title[currentLang];
-  const metaDesc = post.excerpt ? post.excerpt[currentLang] : post.title[currentLang];
+  const metaTitle = pick(post.title);
+  const metaDesc = post.excerpt ? pick(post.excerpt) : pick(post.title);
   document.getElementById('metaOgTitle').setAttribute('content', metaTitle);
   document.getElementById('metaOgDesc').setAttribute('content', metaDesc);
   document.getElementById('metaTwTitle').setAttribute('content', metaTitle);
@@ -1152,8 +1156,8 @@ async function renderArticle() {
   relatedGrid.innerHTML = related.map(p => `
     <div class="related-card" onclick="window.location.href='article.html?id=${p.id}'">
       <div class="related-card-icon">${p.icon}</div>
-      <h4>${p.title[currentLang]}</h4>
-      <p>📅 ${p.date[currentLang]}</p>
+      <h4>${p.title[currentLang] || p.title.en}</h4>
+      <p>📅 ${p.date[currentLang] || p.date.en}</p>
     </div>
   `).join('');
 }
@@ -1203,7 +1207,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 });
 </script>
-  <script src="ai-assistant.js?v=20260812-1"></script>
-  <script src="analytics.js?v=20261113"></script>
+  <script src="ai-assistant.js?v=20261218"></script>
+  <script src="analytics.js?v=20261218"></script>
 </body>
 </html>

@@ -1,993 +1,1101 @@
 {
-  "lastUpdate": "2026-11-13T00:02:00Z",
-  "dataSources": {
-    "sales": {
-      "source": "Supabase public.purchases and public.user_purchases",
-      "verifiedAt": "2026-11-10T23:43:57Z",
-      "status": "verified_zero_records"
-    },
-    "ratings": {
-      "source": "No ratings table or verified review source found in the connected Supabase project",
-      "verifiedAt": "2026-11-10T23:43:39Z",
-      "status": "unavailable"
-    }
+ "lastUpdate": "2026-12-18T00:00:00Z",
+ "dataSources": {
+  "sales": {
+   "source": "Supabase public.purchases and public.user_purchases",
+   "verifiedAt": "2026-11-10T23:43:57Z",
+   "status": "verified_zero_records"
   },
-  "stats": {
-    "products": {
-      "ar": 3,
-      "en": 3,
-      "es": 3,
-      "fr": 3
-    },
-    "sales": {
-      "ar": 0,
-      "en": 0,
-      "es": 0,
-      "fr": 0
-    },
-    "rating": {
-      "ar": "—",
-      "en": "—",
-      "es": "—",
-      "fr": "—"
-    },
-    "activeCreators": {
-      "ar": 0,
-      "en": 0,
-      "es": 0,
-      "fr": 0
-    }
+  "ratings": {
+   "source": "No ratings table or verified review source found in the connected Supabase project",
+   "verifiedAt": "2026-11-10T23:43:39Z",
+   "status": "unavailable"
+  }
+ },
+ "stats": {
+  "products": {
+   "ar": 3,
+   "en": 3,
+   "es": 3,
+   "fr": 3
   },
-  "products": [
-    {
-      "id": 1,
-      "name": {
-        "ar": "حزمة أوامر ChatGPT الاحترافية",
-        "en": "Professional ChatGPT Prompt Bundle",
-        "es": "Paquete Profesional de Prompts para ChatGPT",
-        "fr": "Pack Professionnel de Prompts ChatGPT"
-      },
-      "description": {
-        "ar": "أكثر من 500 أمر مصمم بدقة لزيادة إنتاجيتك في العمل والتعلم.",
-        "en": "Over 500 precision-crafted prompts to boost your work and learning productivity.",
-        "es": "Más de 500 prompts diseñados con precisión para aumentar tu productividad laboral y educativa.",
-        "fr": "Plus de 500 prompts conçus avec précision pour booster votre productivité au travail et dans vos études."
-      },
-      "price": "$19.99",
-      "category": {
-        "ar": "أوامر AI",
-        "en": "AI Prompts",
-        "es": "Prompts de IA",
-        "fr": "Prompts IA"
-      },
-      "emoji": "🧠",
-      "badge": {
-        "ar": "متاح الآن",
-        "en": "Available now",
-        "es": "Disponible ahora",
-        "fr": "Disponible maintenant"
-      },
-      "rating": null,
-      "sales": {
-        "ar": "لا توجد مبيعات مسجلة بعد",
-        "en": "No recorded sales yet",
-        "es": "Aún no hay ventas registradas",
-        "fr": "Aucune vente enregistrée pour le moment"
-      },
-      "audience": {
-        "ar": "لصناع المحتوى وأصحاب المشاريع والطلاب",
-        "en": "For creators, founders, and students",
-        "es": "Para creadores, fundadores y estudiantes",
-        "fr": "Pour les créateurs, fondateurs et étudiants"
-      },
-      "benefits": {
-        "ar": [
-          "تسريع الكتابة والتخطيط والتعلم",
-          "أمثلة قابلة للتعديل لأكثر من مجال",
-          "منهج عملي لتحويل الفكرة إلى أمر واضح"
-        ],
-        "en": [
-          "Speed up writing, planning, and learning",
-          "Adaptable examples for many fields",
-          "A practical method for clearer prompts"
-        ],
-        "es": [
-          "Acelera la escritura, la planificación y el aprendizaje",
-          "Ejemplos adaptables para distintos campos",
-          "Un método práctico para crear prompts claros"
-        ],
-        "fr": [
-          "Accélérez l’écriture, la planification et l’apprentissage",
-          "Exemples adaptables à plusieurs domaines",
-          "Une méthode pratique pour créer des prompts clairs"
-        ]
-      },
-      "sample": {
-        "ar": "اكتب خطة عمل عملية لمشروع رقمي جديد، مع تحليل الجمهور، عرض القيمة، خطة تسويق لمدة 30 يوماً، ومؤشرات قياس واضحة.",
-        "en": "Create a practical business plan for a new digital project, including audience analysis, value proposition, a 30-day marketing plan, and measurable KPIs.",
-        "es": "Crea un plan de negocio práctico para un nuevo proyecto digital, con análisis de audiencia, propuesta de valor, plan de marketing de 30 días e indicadores.",
-        "fr": "Créez un plan d’affaires pratique pour un nouveau projet numérique, avec analyse de l’audience, proposition de valeur, plan marketing de 30 jours et indicateurs."
-      }
-    },
-    {
-      "id": 2,
-      "name": {
-        "ar": "قالب Notion لإدارة المشاريع بالذكاء الاصطناعي",
-        "en": "AI Project Management Notion Template",
-        "es": "Plantilla de Notion para Gestión de Proyectos con IA",
-        "fr": "Template Notion de Gestion de Projet IA"
-      },
-      "description": {
-        "ar": "نظام متكامل لإدارة مهامك ومشاريعك مع دمج أدوات AI.",
-        "en": "Integrated system to manage your tasks and projects with AI tool integration.",
-        "es": "Sistema integrado para gestionar tus tareas y proyectos con integración de herramientas de IA.",
-        "fr": "Système intégré pour gérer vos tâches et projets avec intégration d'outils IA."
-      },
-      "price": "$29.99",
-      "category": {
-        "ar": "Notion",
-        "en": "Notion",
-        "es": "Notion",
-        "fr": "Notion"
-      },
-      "emoji": "📊",
-      "badge": {
-        "ar": "جديد",
-        "en": "New",
-        "es": "Nuevo",
-        "fr": "Nouveau"
-      },
-      "rating": null,
-      "sales": {
-        "ar": "لا توجد مبيعات مسجلة بعد",
-        "en": "No recorded sales yet",
-        "es": "Aún no hay ventas registradas",
-        "fr": "Aucune vente enregistrée pour le moment"
-      },
-      "audience": {
-        "ar": "للفرق الصغيرة وأصحاب المشاريع الحرة",
-        "en": "For small teams and freelancers",
-        "es": "Para equipos pequeños y autónomos",
-        "fr": "Pour les petites équipes et freelances"
-      },
-      "benefits": {
-        "ar": [
-          "تنظيم المشاريع والمهام في مساحة واحدة",
-          "تقليل وقت المتابعة والتحديثات",
-          "قالب جاهز للتعديل حسب فريقك"
-        ],
-        "en": [
-          "Organize projects and tasks in one space",
-          "Reduce follow-up and status-update time",
-          "A template adaptable to your team"
-        ],
-        "es": [
-          "Organiza proyectos y tareas en un solo espacio",
-          "Reduce el tiempo de seguimiento",
-          "Una plantilla adaptable a tu equipo"
-        ],
-        "fr": [
-          "Organisez projets et tâches au même endroit",
-          "Réduisez le temps de suivi",
-          "Un modèle adaptable à votre équipe"
-        ]
-      },
-      "sample": {
-        "ar": "لوحة مشاريع أسبوعية تحتوي على الأهداف، المهام ذات الأولوية، المخاطر، ومراجعة نهاية الأسبوع.",
-        "en": "A weekly project board with goals, priorities, risks, and an end-of-week review.",
-        "es": "Un tablero semanal con objetivos, prioridades, riesgos y revisión de fin de semana.",
-        "fr": "Un tableau hebdomadaire avec objectifs, priorités, risques et revue de fin de semaine."
-      }
-    },
-    {
-      "id": 3,
-      "name": {
-        "ar": "دليل هندسة الأوامر (Prompt Engineering)",
-        "en": "Prompt Engineering Guide",
-        "es": "Guía de Ingeniería de Prompts",
-        "fr": "Guide d'Ingénierie des Prompts"
-      },
-      "description": {
-        "ar": "كتاب إلكتروني شامل لتعلم فن كتابة الأوامر الفعالة.",
-        "en": "Comprehensive ebook to learn the art of writing effective prompts.",
-        "es": "Ebook completo para aprender el arte de escribir prompts efectivos.",
-        "fr": "Ebook complet pour apprendre l'art d'écrire des prompts efficaces."
-      },
-      "price": "$14.99",
-      "category": {
-        "ar": "كتب إلكترونية",
-        "en": "E-books",
-        "es": "Libros electrónicos",
-        "fr": "E-books"
-      },
-      "emoji": "📚",
-      "badge": {
-        "ar": "مميز",
-        "en": "Featured",
-        "es": "Destacado",
-        "fr": "En Vedette"
-      },
-      "rating": null,
-      "sales": {
-        "ar": "لا توجد مبيعات مسجلة بعد",
-        "en": "No recorded sales yet",
-        "es": "Aún no hay ventas registradas",
-        "fr": "Aucune vente enregistrée pour le moment"
-      },
-      "audience": {
-        "ar": "لكل من يريد نتائج أفضل من أدوات الذكاء الاصطناعي",
-        "en": "For anyone who wants better AI results",
-        "es": "Para quienes quieren mejores resultados de IA",
-        "fr": "Pour ceux qui veulent de meilleurs résultats IA"
-      },
-      "benefits": {
-        "ar": [
-          "فهم بنية الأمر الاحترافي",
-          "أمثلة قبل/بعد للتحسين",
-          "خطوات عملية لاختبار جودة النتائج"
-        ],
-        "en": [
-          "Understand professional prompt structure",
-          "Before-and-after improvement examples",
-          "Practical steps to test output quality"
-        ],
-        "es": [
-          "Comprende la estructura de un prompt profesional",
-          "Ejemplos de mejora antes y después",
-          "Pasos prácticos para evaluar resultados"
-        ],
-        "fr": [
-          "Comprenez la structure d’un prompt professionnel",
-          "Exemples avant/après",
-          "Étapes pratiques pour tester la qualité"
-        ]
-      },
-      "sample": {
-        "ar": "ابدأ بتحديد النتيجة المطلوبة، ثم أضف السياق والقيود ومعايير الجودة قبل صياغة الأمر النهائي.",
-        "en": "Start by defining the desired outcome, then add context, constraints, and quality criteria before writing the final prompt.",
-        "es": "Define primero el resultado deseado, añade contexto, límites y criterios de calidad antes de redactar el prompt.",
-        "fr": "Définissez le résultat souhaité, puis ajoutez contexte, contraintes et critères de qualité avant le prompt final."
-      }
-    }
-  ],
-  "blog": [
-    {
-      "id": 1,
-      "category": {
-        "ar": "كتابة إبداعية",
-        "en": "Creative Writing",
-        "es": "Escritura Creativa",
-        "fr": "Ériture Créative"
-      },
-      "icon": "✍️",
-      "title": {
-        "ar": "أفضل 10 أدوات ذكاء اصطناعي للكتابة الإبداعية",
-        "en": "Top 10 AI Tools for Creative Writing",
-        "es": "Las 10 mejores herramientas de IA para escritura creativa",
-        "fr": "Les 10 meilleurs outils d'IA pour l'écriture créative"
-      },
-      "excerpt": {
-        "ar": "اكتشف أفضل أدوات الذكاء الاصطناعي لمساعدتك في الكتابة الإبداعية والروائية.",
-        "en": "Discover the best AI tools to help you with creative and novel writing.",
-        "es": "Descubre las mejores herramientas de IA para ayudarte con la escritura creativa.",
-        "fr": "Découvrez les meilleurs outils d'IA pour vous aider dans l'écriture créative."
-      },
-      "date": "15 مارس 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 2,
-      "category": {
-        "ar": "كتابة إبداعية",
-        "en": "Creative Writing",
-        "es": "Escritura Creativa",
-        "fr": "Ériture Créative"
-      },
-      "icon": "📚",
-      "title": {
-        "ar": "كيف تكتب كتاباً إلكترونياً باستخدام الذكاء الاصطناعي",
-        "en": "How to Write an E-book Using AI",
-        "es": "Cómo escribir un libro electrónico usando IA",
-        "fr": "Comment écrire un livre électronique en utilisant l'IA"
-      },
-      "excerpt": {
-        "ar": "دليل شامل لكتابة وتصميم ونشر كتابك الإلكتروني باستخدام أدوات الذكاء الاصطناعي.",
-        "en": "A complete guide to writing, designing, and publishing your e-book using AI tools.",
-        "es": "Una guía completa para escribir, diseñar y publicar su libro electrónico usando herramientas de IA.",
-        "fr": "Un guide complet pour écrire, concevoir et publier votre livre électronique en utilisant des outils d'IA."
-      },
-      "date": "10 مارس 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 3,
-      "category": {
-        "ar": "أعمال",
-        "en": "Business",
-        "es": "Negocios",
-        "fr": "Affaires"
-      },
-      "icon": "🚀",
-      "title": {
-        "ar": "دليل رائد الأعمال: كيف تستخدم الذكاء الاصطناعي",
-        "en": "Entrepreneur's Guide: How to Use AI",
-        "es": "Guía del emprendedor: cómo usar la IA",
-        "fr": "Guide de l'entrepreneur: comment utiliser l'IA"
-      },
-      "excerpt": {
-        "ar": "كيف يمكن لرواد الأعمال الاستفادة من الذكاء الاصطناعي لتنمية أعمالهم.",
-        "en": "How entrepreneurs can leverage AI to grow their businesses.",
-        "es": "Cómo los emprendedores pueden aprovechar la IA para hacer crecer sus negocios.",
-        "fr": "Comment les entrepreneurs peuvent tirer parti de l'IA pour développer leurs entreprises."
-      },
-      "date": "5 مارس 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 4,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "🔮",
-      "title": {
-        "ar": "مستقبل الذكاء الاصطناعي: ماذا نتوقع في 2030؟",
-        "en": "The Future of AI: What to Expect in 2030?",
-        "es": "El futuro de la IA: ¿Qué esperar en 2030?",
-        "fr": "L'avenir de l'IA: à quoi s'attendre en 2030?"
-      },
-      "excerpt": {
-        "ar": "توقعات الخبراء حول مستقبل الذكاء الاصطناعي وتأثيره على مختلف المجالات.",
-        "en": "Expert predictions about the future of AI and its impact on various fields.",
-        "es": "Predicciones de expertos sobre el futuro de la IA y su impacto en diversos campos.",
-        "fr": "Prédictions d'experts sur l'avenir de l'IA et son impact sur divers domaines."
-      },
-      "date": "28 فبراير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 5,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "🎨",
-      "title": {
-        "ar": "أفضل أدوات توليد الصور بالذكاء الاصطناعي",
-        "en": "Best AI Image Generation Tools",
-        "es": "Las mejores herramientas de generación de imágenes con IA",
-        "fr": "Les meilleurs outils de génération d'images IA"
-      },
-      "excerpt": {
-        "ar": "مقارنة شاملة بين أفضل أدوات توليد الصور مثل Midjourney و DALL-E.",
-        "en": "A comprehensive comparison of the best image generation tools like Midjourney and DALL-E.",
-        "es": "Una comparación completa de las mejores herramientas de generación de imágenes como Midjourney y DALL-E.",
-        "fr": "Une comparaison complète des meilleurs outils de génération d'images comme Midjourney et DALL-E."
-      },
-      "date": "20 فبراير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 6,
-      "category": {
-        "ar": "تسويق",
-        "en": "Marketing",
-        "es": "Marketing",
-        "fr": "Marketing"
-      },
-      "icon": "📈",
-      "title": {
-        "ar": "الذكاء الاصطناعي في التسويق: استراتيجيات حديثة",
-        "en": "AI in Marketing: Modern Strategies",
-        "es": "IA en marketing: estrategias modernas",
-        "fr": "IA dans le marketing: stratégies modernes"
-      },
-      "excerpt": {
-        "ar": "كيف تستخدم الذكاء الاصطناعي لتحسين حملاتك التسويقية وزيادة المبيعات.",
-        "en": "How to use AI to improve your marketing campaigns and increase sales.",
-        "es": "Cómo utilizar la IA para mejorar tus campañas de marketing y aumentar las ventas.",
-        "fr": "Comment utiliser l'IA pour améliorer vos campagnes marketing et augmenter les ventes."
-      },
-      "date": "15 فبراير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 7,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "📊",
-      "title": {
-        "ar": "أدوات الذكاء الاصطناعي لإنشاء عروض تقديمية احترافية",
-        "en": "AI Tools for Creating Professional Presentations",
-        "es": "Herramientas de IA para crear presentaciones profesionales",
-        "fr": "Outils d'IA pour créer des présentations professionnelles"
-      },
-      "excerpt": {
-        "ar": "أفضل الأدوات لإنشاء عروض تقديمية مذهلة في دقائق.",
-        "en": "The best tools for creating stunning presentations in minutes.",
-        "es": "Las mejores herramientas para crear presentaciones impresionantes en minutos.",
-        "fr": "Les meilleurs outils pour créer des présentations époustouflantes en quelques minutes."
-      },
-      "date": "10 فبراير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 8,
-      "category": {
-        "ar": "برمجة",
-        "en": "Coding",
-        "es": "Programación",
-        "fr": "Programmation"
-      },
-      "icon": "💻",
-      "title": {
-        "ar": "أفضل 50 أمر برمجي باستخدام الذكاء الاصطناعي",
-        "en": "Best 50 Coding Prompts Using AI",
-        "es": "Los 50 mejores prompts de programación con IA",
-        "fr": "Les 50 meilleurs prompts de programmation avec l'IA"
-      },
-      "excerpt": {
-        "ar": "قائمة شاملة بالأوامر التي تساعد المطورين على زيادة إنتاجيتكم.",
-        "en": "A comprehensive list of prompts that help developers increase their productivity.",
-        "es": "Una lista completa de prompts que ayudan a los desarrolladores a aumentar su productividad.",
-        "fr": "Une liste complète de prompts qui aident les développeurs à augmenter leur productivité."
-      },
-      "date": "5 فبراير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 9,
-      "category": {
-        "ar": "تسويق",
-        "en": "Marketing",
-        "es": "Marketing",
-        "fr": "Marketing"
-      },
-      "icon": "🔍",
-      "title": {
-        "ar": "تحسين محركات البحث بالذكاء الاصطناعي: دليل 2026",
-        "en": "AI SEO: 2026 Guide",
-        "es": "SEO con IA: Guía 2026",
-        "fr": "SEO avec IA: Guide 2026"
-      },
-      "excerpt": {
-        "ar": "كيف تستخدم الذكاء الاصطناعي لتحسين ترتيب موقعك في محركات البحث.",
-        "en": "How to use AI to improve your website's search engine ranking.",
-        "es": "Cómo utilizar la IA para mejorar el posicionamiento de su sitio web en los motores de búsqueda.",
-        "fr": "Comment utiliser l'IA pour améliorer le classement de votre site Web dans les moteurs de recherche."
-      },
-      "date": "28 يناير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 10,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "🎓",
-      "title": {
-        "ar": "أدوات الذكاء الاصطناعي للطلاب: دليل شامل",
-        "en": "AI Tools for Students: Complete Guide",
-        "es": "Herramientas de IA para estudiantes: Guía completa",
-        "fr": "Outils d'IA pour les étudiants: Guide complet"
-      },
-      "excerpt": {
-        "ar": "أفضل أدوات الذكاء الاصطناعي التي تساعد الطلاب في الدراسة والبحث.",
-        "en": "The best AI tools to help students with studying and research.",
-        "es": "Las mejores herramientas de IA para ayudar a los estudiantes con el estudio y la investigación.",
-        "fr": "Les meilleurs outils d'IA pour aider les étudiants dans leurs études et leurs recherches."
-      },
-      "date": "20 يناير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 11,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "🛠️",
-      "title": {
-        "ar": "دليل شامل لأدوات الذكاء الاصطناعي 2026",
-        "en": "Complete Guide to AI Tools 2026",
-        "es": "Guía completa de herramientas de IA 2026",
-        "fr": "Guide complet des outils d'IA 2026"
-      },
-      "excerpt": {
-        "ar": "أكثر من 50 أداة ذكاء اصطناعي مجانية ومدفوعة لجميع المجالات.",
-        "en": "Over 50 free and paid AI tools for all fields.",
-        "es": "Más de 50 herramientas de IA gratuitas y de pago para todos los campos.",
-        "fr": "Plus de 50 outils d'IA gratuits et payants pour tous les domaines."
-      },
-      "date": "15 يناير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 12,
-      "category": {
-        "ar": "برمجة",
-        "en": "Coding",
-        "es": "Programación",
-        "fr": "Programmation"
-      },
-      "icon": "💻",
-      "title": {
-        "ar": "برمجة تطبيقات باستخدام ChatGPT",
-        "en": "Building Apps with ChatGPT",
-        "es": "Creación de aplicaciones con ChatGPT",
-        "fr": "Création d'applications avec ChatGPT"
-      },
-      "excerpt": {
-        "ar": "كيف تستخدم ChatGPT لكتابة وتصحيح الأكواد البرمجية.",
-        "en": "How to use ChatGPT to write and debug code.",
-        "es": "Cómo usar ChatGPT para escribir y depurar código.",
-        "fr": "Comment utiliser ChatGPT para escribir y depurar código."
-      },
-      "date": "10 يناير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 13,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "💬",
-      "title": {
-        "ar": "دليل استخدام ChatGPT: من البداية إلى الاحتراف",
-        "en": "ChatGPT Guide: From Beginner to Pro",
-        "es": "Guía de ChatGPT: De principiante a profesional",
-        "fr": "Guide ChatGPT: Du débutant au professionnel"
-      },
-      "excerpt": {
-        "ar": "كل ما تحتاج معرفته عن ChatGPT، من التثبيت إلى الاستخدامات المتقدمة.",
-        "en": "Everything you need to know about ChatGPT, from setup to advanced uses.",
-        "es": "Todo lo que necesitas saber sobre ChatGPT, desde la configuración hasta los usos avanzados.",
-        "fr": "Tout ce que vous devez savoir sur ChatGPT, de l'installation aux utilisations avancées."
-      },
-      "date": "5 يناير 2026",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 14,
-      "category": {
-        "ar": "أعمال",
-        "en": "Business",
-        "es": "Negocios",
-        "fr": "Affaires"
-      },
-      "icon": "💡",
-      "title": {
-        "ar": "أفكار منتجات رقمية يمكنك بيعها عبر الإنترنت",
-        "en": "Digital Product Ideas You Can Sell Online",
-        "es": "Ideas de productos digitales que puedes vender en línea",
-        "fr": "Idées de produits numériques que vous pouvez vendre en ligne"
-      },
-      "excerpt": {
-        "ar": "أفكار مبتكرة لمنتجات رقمية يمكنك إنشاؤها وبيعها أونلاين.",
-        "en": "Innovative digital product ideas you can create and sell online.",
-        "es": "Ideas innovadoras de productos digitales que puedes crear y vender en línea.",
-        "fr": "Idées innovantes de produits numériques que vous pouvez créer et vendre en ligne."
-      },
-      "date": "28 ديسمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 15,
-      "category": {
-        "ar": "تسويق",
-        "en": "Marketing",
-        "es": "Marketing",
-        "fr": "Marketing"
-      },
-      "icon": "📸",
-      "title": {
-        "ar": "نمو حساب إنستغرام باستخدام الذكاء الاصطناعي",
-        "en": "Grow Your Instagram Account Using AI",
-        "es": "Haz crecer tu cuenta de Instagram usando IA",
-        "fr": "Développez votre compte Instagram en utilisant l'IA"
-      },
-      "excerpt": {
-        "ar": "استراتيجيات ذكية لزيادة المتابعين والتفاعل باستخدام الذكاء الاصطناعي.",
-        "en": "Smart strategies to increase followers and engagement using AI.",
-        "es": "Estrategias inteligentes para aumentar seguidores y compromiso usando IA.",
-        "fr": "Stratégies intelligentes pour augmenter les abonnés et l'engagement en utilisant l'IA."
-      },
-      "date": "20 ديسمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 16,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "📖",
-      "title": {
-        "ar": "أفضل مصادر تعلم الذكاء الاصطناعي للمبتدئين",
-        "en": "Best Resources to Learn AI for Beginners",
-        "es": "Los mejores recursos para aprender IA para principiantes",
-        "fr": "Les meilleures ressources pour apprendre l'IA pour les débutants"
-      },
-      "excerpt": {
-        "ar": "قائمة بأفضل الكورسات والكتب والقنوات لتعلم الذكاء الاصطناعي.",
-        "en": "A list of the best courses, books, and channels to learn AI.",
-        "es": "Una lista de los mejores cursos, libros y canales para aprender IA.",
-        "fr": "Une liste des meilleurs cours, livres et chaînes pour apprendre l'IA."
-      },
-      "date": "15 ديسمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 17,
-      "category": {
-        "ar": "كتابة إبداعية",
-        "en": "Creative Writing",
-        "es": "Escritura Creativa",
-        "fr": "Ériture Créative"
-      },
-      "icon": "🎨",
-      "title": {
-        "ar": "تصميم شعارات احترافية باستخدام Midjourney",
-        "en": "Professional Logo Design Using Midjourney",
-        "es": "Diseño de logotipos profesionales con Midjourney",
-        "fr": "Conception de logos professionnels avec Midjourney"
-      },
-      "excerpt": {
-        "ar": "دليل خطوة بخطوة لتصميم شعارات مميزة باستخدام Midjourney.",
-        "en": "A step-by-step guide to designing distinctive logos using Midjourney.",
-        "es": "Una guía paso a paso para diseñar logotipos distintivos con Midjourney.",
-        "fr": "Un guide étape par étape pour concevoir des logos distinctifs avec Midjourney."
-      },
-      "date": "10 ديسمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 18,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "💎",
-      "title": {
-        "ar": "دليل اشتراك Midjourney: أي خطة تناسبك؟",
-        "en": "Midjourney Subscription Guide: Which Plan Suits You?",
-        "es": "Guía de suscripción a Midjourney: ¿Qué plan te conviene?",
-        "fr": "Guide d'abonnement Midjourney: Quel plan vous convient?"
-      },
-      "excerpt": {
-        "ar": "شرح مفصل لخطط Midjourney المختلفة ومميزات كل خطة.",
-        "en": "Detailed explanation of Midjourney plans and their features.",
-        "es": "Explicación detallada de los planes de Midjourney y sus características.",
-        "fr": "Explication détaillée des plans Midjourney et de leurs fonctionnalités."
-      },
-      "date": "5 ديسمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 19,
-      "category": {
-        "ar": "كتابة إبداعية",
-        "en": "Creative Writing",
-        "es": "Escritura Creativa",
-        "fr": "Ériture Créative"
-      },
-      "icon": "🎨",
-      "title": {
-        "ar": "تصميم هوية بصرية متكاملة باستخدام Midjourney",
-        "en": "Complete Visual Identity Design Using Midjourney",
-        "es": "Diseño de identidad visual completo con Midjourney",
-        "fr": "Conception d'identité visuelle complète avec Midjourney"
-      },
-      "excerpt": {
-        "ar": "كيف تصمم هوية بصرية متكاملة للعلامات التجارية باستخدام Midjourney.",
-        "en": "How to design a complete visual identity for brands using Midjourney.",
-        "es": "Cómo diseñar una identidad visual completa para marcas usando Midjourney.",
-        "fr": "Comment concevoir une identité visuelle complète pour les marques en utilisant Midjourney."
-      },
-      "date": "28 نوفمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 20,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "📊",
-      "title": {
-        "ar": "Notion AI: دليل الاستخدام الكامل",
-        "en": "Notion AI: Complete User Guide",
-        "es": "Notion AI: Guía de usuario completa",
-        "fr": "Notion AI: Guide d'utilisation complet"
-      },
-      "excerpt": {
-        "ar": "كيف تستفيد من Notion AI لتعزيز إنتاجيتك وتنظيم عملك.",
-        "en": "How to leverage Notion AI to boost your productivity and organize your work.",
-        "es": "Cómo aprovechar Notion AI para aumentar su productividad y organizar su trabajo.",
-        "fr": "Comment tirer parti de Notion AI pour booster votre productivité et organiser votre travail."
-      },
-      "date": "20 نوفمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 21,
-      "category": {
-        "ar": "أدوات",
-        "en": "Tools",
-        "es": "Herramientas",
-        "fr": "Outils"
-      },
-      "icon": "📊",
-      "title": {
-        "ar": "أفضل 20 قالب Notion مع دعم الذكاء الاصطناعي",
-        "en": "Best 20 Notion Templates with AI Support",
-        "es": "Los 20 mejores plantillas de Notion con soporte de IA",
-        "fr": "Les 20 meilleurs templates Notion avec support IA"
-      },
-      "excerpt": {
-        "ar": "قوالب Notion مدعومة بالذكاء الاصطناعي لزيادة إنتاجيتك.",
-        "en": "Notion templates powered by AI to boost your productivity.",
-        "es": "Plantillas de Notion con IA para aumentar tu productividad.",
-        "fr": "Templates Notion avec IA pour booster votre productivité."
-      },
-      "date": "15 نوفمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 22,
-      "category": {
-        "ar": "كتابة إبداعية",
-        "en": "Creative Writing",
-        "es": "Escritura Creativa",
-        "fr": "Ériture Créative"
-      },
-      "icon": "📷",
-      "title": {
-        "ar": "تصوير المنتجات الاحترافي باستخدام Midjourney",
-        "en": "Professional Product Photography Using Midjourney",
-        "es": "Fotografía de productos profesional con Midjourney",
-        "fr": "Photographie de produit professionnelle avec Midjourney"
-      },
-      "excerpt": {
-        "ar": "كيف تنشئ صور منتجات احترافية باستخدام Midjourney.",
-        "en": "How to create professional product images using Midjourney.",
-        "es": "Cómo crear imágenes de productos profesionales con Midjourney.",
-        "fr": "Comment créer des images de produits professionnelles avec Midjourney."
-      },
-      "date": "10 نوفمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 23,
-      "category": {
-        "ar": "برمجة",
-        "en": "Coding",
-        "es": "Programación",
-        "fr": "Programmation"
-      },
-      "icon": "⚙️",
-      "title": {
-        "ar": "هندسة الأوامر: دليل شامل للمحترفين",
-        "en": "Prompt Engineering: Complete Guide for Professionals",
-        "es": "Ingeniería de prompts: Guía completa para profesionales",
-        "fr": "Ingénierie des prompts: Guide complet pour les professionnels"
-      },
-      "excerpt": {
-        "ar": "كل ما تحتاج معرفته عن هندسة الأوامر للحصول على أفضل النتائج.",
-        "en": "Everything you need to know about prompt engineering to get the best results.",
-        "es": "Todo lo que necesitas saber sobre ingeniería de prompts para obtener los mejores resultados.",
-        "fr": "Tout ce que vous devez savoir sur l'ingénierie des prompts pour obtenir les meilleurs résultats."
-      },
-      "date": "5 نوفمبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 24,
-      "category": {
-        "ar": "برمجة",
-        "en": "Coding",
-        "es": "Programación",
-        "fr": "Programmation"
-      },
-      "icon": "⚠️",
-      "title": {
-        "ar": "10 أخطاء شائعة في هندسة الأوامر وكيف تتجنبها",
-        "en": "10 Common Prompt Engineering Mistakes and How to Avoid Them",
-        "es": "10 errores comunes en la ingeniería de prompts y cómo evitarlos",
-        "fr": "10 erreurs courantes en ingénierie des prompts et comment les éviter"
-      },
-      "excerpt": {
-        "ar": "تعرف على الأخطاء التي تقلل جودة أوامرك وكيفية إصلاحها.",
-        "en": "Learn about the mistakes that reduce your prompt quality and how to fix them.",
-        "es": "Aprende sobre los errores que reducen la calidad de tus prompts y cómo solucionarlos.",
-        "fr": "Découvrez les erreurs qui réduisent la qualité de vos prompts et comment les corriger."
-      },
-      "date": "28 أكتوبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 25,
-      "category": {
-        "ar": "أعمال",
-        "en": "Business",
-        "es": "Negocios",
-        "fr": "Affaires"
-      },
-      "icon": "💰",
-      "title": {
-        "ar": "كيف تبيع أوامر الذكاء الاصطناعي وتكسب المال",
-        "en": "How to Sell AI Prompts and Make Money",
-        "es": "Cómo vender prompts de IA y ganar dinero",
-        "fr": "Comment vendre des prompts d'IA et gagner de l'argent"
-      },
-      "excerpt": {
-        "ar": "دليل عملي لبيع أوامر الذكاء الاصطناعي وكسب دخل من إبداعاتك.",
-        "en": "A practical guide to selling AI prompts and earning income from your creations.",
-        "es": "Una guía práctica para vender prompts de IA y ganar ingresos de tus creaciones.",
-        "fr": "Un guide pratique pour vendre des prompts d'IA et gagner un revenu de vos créations."
-      },
-      "date": "20 أكتوبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 26,
-      "category": {
-        "ar": "أعمال",
-        "en": "Business",
-        "es": "Negocios",
-        "fr": "Affaires"
-      },
-      "icon": "🚀",
-      "title": {
-        "ar": "كيف تبدأ مشروعك الجانبي باستخدام الذكاء الاصطناعي",
-        "en": "How to Start Your Side Project Using AI",
-        "es": "Cómo iniciar tu proyecto secundario usando IA",
-        "fr": "Comment démarrer votre projet parallèle en utilisant l'IA"
-      },
-      "excerpt": {
-        "ar": "أفكار عملية لتحويل مهاراتك في الذكاء الاصطناعي إلى مصدر دخل إضافي.",
-        "en": "Practical ideas to turn your AI skills into an additional income source.",
-        "es": "Ideas prácticas para convertir tus habilidades de IA en una fuente de ingresos adicional.",
-        "fr": "Des idées pratiques pour transformer vos compétences en IA en une source de revenus supplémentaire."
-      },
-      "date": "15 أكتوبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 27,
-      "category": {
-        "ar": "تسويق",
-        "en": "Marketing",
-        "es": "Marketing",
-        "fr": "Marketing"
-      },
-      "icon": "🎥",
-      "title": {
-        "ar": "نمو قناة يوتيوب باستخدام الذكاء الاصطناعي",
-        "en": "Grow Your YouTube Channel Using AI",
-        "es": "Haz crecer tu canal de YouTube usando IA",
-        "fr": "Développez votre chaîne YouTube en utilisant l'IA"
-      },
-      "excerpt": {
-        "ar": "استراتيجيات ذكية لزيادة المشتركين والمشاهدات باستخدام الذكاء الاصطناعي.",
-        "en": "Smart strategies to increase subscribers and views using AI.",
-        "es": "Estrategias inteligentes para aumentar suscriptores y vistas usando IA.",
-        "fr": "Stratégies intelligentes pour augmenter les abonnés et les vues en utilisant l'IA."
-      },
-      "date": "10 أكتوبر 2025",
-      "author": "MindWeave Team"
-    },
-    {
-      "id": 28,
-      "category": {
-        "ar": "أدوات عملية",
-        "en": "Practical Tools",
-        "es": "Herramientas Prácticas",
-        "fr": "Outils Pratiques"
-      },
-      "icon": "🎬",
-      "title": {
-        "ar": "10 أوامر مجانية تبدأ بها مع الذكاء الاصطناعي",
-        "en": "10 Free Prompts to Start Using AI",
-        "es": "10 prompts gratuitos para empezar con la IA",
-        "fr": "10 prompts gratuits pour commencer avec l’IA"
-      },
-      "excerpt": {
-        "ar": "شاهد الفيديو التعريفي، جرّب الأوامر العشرة، وحوّل الفكرة الخام إلى نتيجة أوضح في Prompt Lab.",
-        "en": "Watch the intro, try ten practical prompts, and turn a rough idea into a clearer result in Prompt Lab.",
-        "es": "Mira el vídeo, prueba diez prompts prácticos y convierte una idea en un resultado más claro.",
-        "fr": "Regardez la vidéo, testez dix prompts pratiques et transformez une idée brute en résultat plus clair."
-      },
-      "date": "9 نوفمبر 2026",
-      "author": "MindWeave Team",
-      "video": "assets/mindweave-ad-vertical.mp4",
-      "content": {
-        "ar": "# ابدأ من النتيجة لا من الأداة\n\nإذا كنت تفتح ChatGPT ولا تعرف ماذا تكتب، فالمشكلة غالبًا ليست في الأداة بل في صياغة الطلب. ابدأ بتحديد النتيجة التي تريدها، ثم أضف السياق والقيود ومعايير الجودة.\n\n## 1. حوّل الفكرة الخام إلى أمر واضح\n\nبدلًا من كتابة: «اكتب شيئًا عن التسويق»، اذكر الجمهور والهدف والقناة والنبرة والنتيجة المطلوبة. كل معلومة مفيدة تقلل التخمين وتزيد قابلية استخدام النتيجة.\n\n## 2. جرّب ثم حسّن\n\nاستخدم Prompt Lab لتوليد نسخة أولى، ثم اطلب من الأداة نقدها واقتراح تحسينات. لا تبحث عن أمر مثالي من المحاولة الأولى؛ ابنِه على مراحل.\n\n## 3. استخدم الأوامر المجانية\n\nابدأ من [صفحة الحملة المجانية](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts)، ثم جرّب النتيجة في Prompt Lab.\n\n### الخلاصة\n\nأفضل أمر هو الذي يشرح النتيجة والسياق والقيود بوضوح. ابدأ بأمر واحد اليوم، قِس النتيجة، ثم عدّل ما لم يعمل.",
-        "en": "# Start With the Outcome\n\nDefine the outcome, then add context, constraints, and quality criteria.\n\n## 1. Turn a rough idea into a clear prompt\n\nSpecify the audience, goal, channel, tone, and desired result.\n\n## 2. Test and improve\n\nUse Prompt Lab to create a first draft, then ask the tool to critique and improve it.\n\n## 3. Start with the free prompts\n\nVisit the [free campaign](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts), then test the result in Prompt Lab.\n\n### Summary\n\nStart with one prompt today and improve it from the result.",
-        "es": "# Empieza por el resultado\n\nDefine el resultado, añade contexto y restricciones, y prueba una primera versión en Prompt Lab.\n\n## 1. Convierte una idea en un prompt claro\n\nEspecifica público, objetivo, canal, tono y resultado esperado.\n\n## 2. Prueba y mejora\n\nPide una crítica y una versión mejorada después del primer resultado.\n\n## 3. Comienza con los prompts gratuitos\n\nVisita la [campaña gratuita](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts).",
-        "fr": "# Commencez par le résultat\n\nDéfinissez le résultat, ajoutez le contexte et les contraintes, puis testez une première version dans Prompt Lab.\n\n## 1. Transformez une idée en prompt clair\n\nPrécisez le public, l’objectif, le canal, le ton et le résultat attendu.\n\n## 2. Testez et améliorez\n\nDemandez une critique et une version améliorée.\n\n## 3. Commencez avec les prompts gratuits\n\nVisitez la [campagne gratuite](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts)."
-      }
-    },
-    {
-      "id": 29,
-      "category": {
-        "ar": "إنتاجية",
-        "en": "Productivity",
-        "es": "Productividad",
-        "fr": "Productivité"
-      },
-      "icon": "🗂️",
-      "title": {
-        "ar": "كيف تبني مكتبة أوامر شخصية توفر وقتك كل يوم",
-        "en": "How to Build a Personal Prompt Library That Saves Time",
-        "es": "Cómo crear una biblioteca personal de prompts que ahorra tiempo",
-        "fr": "Comment créer une bibliothèque de prompts personnelle qui fait gagner du temps"
-      },
-      "excerpt": {
-        "ar": "طريقة عملية لتنظيم أوامرك المتكررة وتحويلها إلى مكتبة سهلة الاستخدام داخل سير عملك.",
-        "en": "A practical method for organizing recurring prompts into a reusable workflow.",
-        "es": "Un método práctico para organizar prompts recurrentes en un flujo reutilizable.",
-        "fr": "Une méthode pratique pour organiser les prompts récurrents dans un flux réutilisable."
-      },
-      "date": "10 نوفمبر 2026",
-      "author": "MindWeave Team",
-      "video": "assets/mindweave-ad-vertical.mp4",
-      "content": {
-        "ar": "# ابنِ مكتبتك بدل إعادة الكتابة من الصفر\n\nإذا كنت تكرر نفس الطلبات في العمل أو الدراسة أو صناعة المحتوى، فالحل ليس حفظها في محادثات متفرقة. أنشئ مكتبة صغيرة تحتوي على أوامر واضحة، مصنفة حسب المهمة، وقابلة للتعديل مع الوقت.\n\n## 1. ابدأ بالمهام المتكررة\n\nاكتب قائمة بالمهام التي تنفذها أكثر من مرة: تلخيص نص، كتابة منشور، مراجعة رسالة، إعداد أفكار، أو تحويل ملاحظات إلى خطة. اختر مهمة واحدة وابدأ بها بدل محاولة تنظيم كل شيء دفعة واحدة.\n\n## 2. استخدم بطاقة ثابتة لكل أمر\n\nاجعل لكل أمر أربعة أجزاء: الدور المطلوب، السياق، النتيجة المتوقعة، والقيود. اترك مكانًا واضحًا للمتغيرات مثل الجمهور، طول النص، اللغة، والنبرة.\n\n## 3. سمِّ الأمر بطريقة تساعدك على العثور عليه\n\nاستخدم أسماء عملية مثل: «تسويق/منشور إطلاق» أو «عملاء/تلخيص مقابلة». الاسم الجيد يصف الاستخدام، وليس الأداة التي ستشغله.\n\n## 4. راجع النتيجة بعد كل استخدام\n\nأضف ملاحظة قصيرة: ما الذي نجح؟ وما الذي احتاج إلى تعديل؟ بعد عدة استخدامات ستصبح لديك نسخة أفضل مبنية على تجربتك الفعلية، لا على التخمين.\n\n## 5. جرّب قالبًا جاهزًا ثم خصصه\n\nيمكنك البدء من [العرض المجاني](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts)، ثم تعديل الأمر في [Prompt Lab](prompt-lab.html?utm_source=blog&utm_medium=owned&utm_campaign=prompt_lab) ليتناسب مع مهمتك.\n\n### الخلاصة\n\nالمكتبة المفيدة ليست مجموعة طويلة من الأوامر؛ إنها مجموعة صغيرة يسهل العثور عليها وتتحسن مع الاستخدام. اختر مهمة متكررة اليوم، أنشئ لها بطاقة واحدة، واختبرها قبل إضافة المزيد.",
-        "en": "# Build a library instead of starting over\n\nIf you repeat the same requests at work, school, or in content creation, keep them in a small reusable library organized by task.\n\n## 1. Start with recurring tasks\n\nList the tasks you repeat most often, then choose one to organize first.\n\n## 2. Use a consistent card\n\nGive every prompt a role, context, expected output, and constraints, with clear variables for audience, length, language, and tone.\n\n## 3. Name prompts by their use\n\nNames such as “Marketing/launch post” are easier to find than names based on a tool.\n\n## 4. Improve after each use\n\nRecord what worked and what needed adjustment. Your library will improve through real use.\n\n## 5. Start with a template\n\nTry the [free offer](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts), then customize it in [Prompt Lab](prompt-lab.html?utm_source=blog&utm_medium=owned&utm_campaign=prompt_lab).\n\n### Summary\n\nA useful library is small, searchable, and improved over time.",
-        "es": "# Crea una biblioteca en lugar de empezar de cero\n\nOrganiza las solicitudes que repites en una biblioteca pequeña y reutilizable.\n\n## 1. Empieza con tareas repetitivas\n\nElige una tarea que hagas con frecuencia y documenta primero esa.\n\n## 2. Usa una estructura constante\n\nIncluye rol, contexto, resultado esperado, restricciones y variables claras.\n\n## 3. Mejora después de cada uso\n\nAnota qué funcionó y qué debes ajustar.\n\nEmpieza con la [oferta gratuita](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts) y personalízala en [Prompt Lab](prompt-lab.html?utm_source=blog&utm_medium=owned&utm_campaign=prompt_lab).",
-        "fr": "# Créez une bibliothèque au lieu de recommencer\n\nOrganisez les demandes récurrentes dans une petite bibliothèque réutilisable.\n\n## 1. Commencez par les tâches répétitives\n\nChoisissez une tâche fréquente et documentez-la d’abord.\n\n## 2. Utilisez une structure constante\n\nAjoutez le rôle, le contexte, le résultat attendu, les contraintes et les variables.\n\n## 3. Améliorez après chaque utilisation\n\nNotez ce qui fonctionne et ce qui doit être ajusté.\n\nCommencez avec l’[offre gratuite](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts) et personnalisez-la dans [Prompt Lab](prompt-lab.html?utm_source=blog&utm_medium=owned&utm_campaign=prompt_lab)."
-      }
-    },
-    {
-        "id": 30,
-        "category": {
-            "ar": "هندسة الأوامر",
-            "en": "Prompt Engineering",
-            "es": "Ingeniería de prompts",
-            "fr": "Ingénierie des prompts"
-        },
-        "icon": "🧩",
-        "title": {
-            "ar": "من الفكرة إلى أمر واضح: دليل عملي باستخدام Prompt Lab",
-            "en": "From Idea to a Clear Prompt: A Practical Prompt Lab Guide",
-            "es": "De la idea a un prompt claro: guía práctica con Prompt Lab",
-            "fr": "De l’idée au prompt clair : guide pratique avec Prompt Lab"
-        },
-        "excerpt": {
-            "ar": "تعلّم كيف تحدد المهمة والجمهور وشكل الناتج والقيود قبل إرسال الأمر إلى نموذج الذكاء الاصطناعي.",
-            "en": "Learn how to define the task, audience, output format, and constraints before sending a prompt to an AI model.",
-            "es": "Aprende a definir la tarea, la audiencia, el formato y las restricciones antes de enviar un prompt a un modelo de IA.",
-            "fr": "Définissez la tâche, l’audience, le format et les contraintes avant d’envoyer un prompt à un modèle d’IA."
-        },
-        "date": "13 نوفمبر 2026",
-        "author": "MindWeave Team",
-        "content": {
-            "ar": "ابدأ بالنتيجة التي تريدها، وليس بالأداة التي ستستخدمها. كلما كان الهدف واضحًا، أصبح من الأسهل على النموذج اقتراح إجابة قابلة للاستخدام.\n\n## 1. حدد المهمة\nاكتب فعلًا واضحًا مثل: لخّص، قارن، خطط، اشرح، أو أنشئ. تجنب الطلبات العامة التي لا تحدد ما الذي يجب أن يحدث في النهاية.\n\n## 2. عرّف الجمهور\nاذكر لمن ستُستخدم النتيجة. قد تختلف الإجابة جذريًا إذا كان الجمهور طالبًا أو عميلًا أو فريقًا تقنيًا.\n\n## 3. اختر شكل الناتج\nاطلب عناوين، خطوات، جدولًا، أو JSON عندما تحتاج إلى نتيجة منظمة. تحديد الشكل يقلل إعادة التنسيق بعد انتهاء النموذج.\n\n## 4. أضف قيود الجودة\nاذكر اللغة والطول والنبرة وما يجب تجنبه. اجعل القيود قابلة للمراجعة، مثل: استخدم خمس خطوات، دون ادعاءات غير موثقة.\n\n## 5. راجع ثم حسّن\nاستخدم Prompt Lab لجمع هذه العناصر في مسودة واحدة، ثم راجع النتيجة قبل نسخها إلى سير عملك. لا تضع كلمات مرور أو بيانات شخصية أو معلومات سرية داخل الأمر.\n\n### قالب سريع\nالمهمة: [ما الذي تريد إنجازه]\nالجمهور: [لمن النتيجة]\nشكل الناتج: [الهيكل المطلوب]\nالقيود: [اللغة والطول والجودة]\nالمسودة: [فكرتك الأولية]\n\nالجودة لا تأتي من طول الأمر، بل من وضوح الهدف والسياق ومعايير النتيجة.",
-            "en": "Start with the result you want, not with the tool you plan to use. A clear goal makes it easier for a model to produce an answer you can use.\n\n## 1. Define the task\nUse a clear action such as summarize, compare, plan, explain, or create. Avoid broad requests that do not define the desired outcome.\n\n## 2. Define the audience\nState who will use the result. A student, customer, and technical team may need very different answers.\n\n## 3. Choose the output format\nAsk for headings, steps, a table, or JSON when you need a structured result.\n\n## 4. Add quality constraints\nSpecify language, length, tone, and what to avoid. Make constraints reviewable, such as five steps and no unsupported claims.\n\n## 5. Review and improve\nUse Prompt Lab to combine these elements into one draft, then review the result before using it. Never include passwords, personal data, or confidential information.\n\nA strong prompt is not necessarily long. It is clear about the goal, context, and quality standard."
-        }
-    }
-  ]
+  "sales": {
+   "ar": 0,
+   "en": 0,
+   "es": 0,
+   "fr": 0
+  },
+  "rating": {
+   "ar": "—",
+   "en": "—",
+   "es": "—",
+   "fr": "—"
+  },
+  "activeCreators": {
+   "ar": 0,
+   "en": 0,
+   "es": 0,
+   "fr": 0
+  }
+ },
+ "products": [
+  {
+   "id": 1,
+   "name": {
+    "ar": "حزمة أوامر ChatGPT الاحترافية",
+    "en": "Professional ChatGPT Prompt Bundle",
+    "es": "Paquete Profesional de Prompts para ChatGPT",
+    "fr": "Pack Professionnel de Prompts ChatGPT"
+   },
+   "description": {
+    "ar": "حزمة أوامر عملية مصممة لتسريع الكتابة والتخطيط والتعلم، مع أمثلة قابلة للتعديل.",
+    "en": "A practical prompt bundle designed to speed up writing, planning, and learning, with adaptable examples.",
+    "es": "Un paquete práctico de prompts para acelerar la escritura, la planificación y el aprendizaje, con ejemplos adaptables.",
+    "fr": "Un pack pratique de prompts pour accélérer l’écriture, la planification et l’apprentissage, avec des exemples adaptables."
+   },
+   "price": "$19.99",
+   "category": {
+    "ar": "أوامر AI",
+    "en": "AI Prompts",
+    "es": "Prompts de IA",
+    "fr": "Prompts IA"
+   },
+   "emoji": "🧠",
+   "badge": {
+    "ar": "متاح الآن",
+    "en": "Available now",
+    "es": "Disponible ahora",
+    "fr": "Disponible maintenant"
+   },
+   "rating": null,
+   "sales": {
+    "ar": "لا توجد مبيعات مسجلة بعد",
+    "en": "No recorded sales yet",
+    "es": "Aún no hay ventas registradas",
+    "fr": "Aucune vente enregistrée pour le moment"
+   },
+   "audience": {
+    "ar": "لصناع المحتوى وأصحاب المشاريع والطلاب",
+    "en": "For creators, founders, and students",
+    "es": "Para creadores, fundadores y estudiantes",
+    "fr": "Pour les créateurs, fondateurs et étudiants"
+   },
+   "benefits": {
+    "ar": [
+     "تسريع الكتابة والتخطيط والتعلم",
+     "أمثلة قابلة للتعديل لأكثر من مجال",
+     "منهج عملي لتحويل الفكرة إلى أمر واضح"
+    ],
+    "en": [
+     "Speed up writing, planning, and learning",
+     "Adaptable examples for many fields",
+     "A practical method for clearer prompts"
+    ],
+    "es": [
+     "Acelera la escritura, la planificación y el aprendizaje",
+     "Ejemplos adaptables para distintos campos",
+     "Un método práctico para crear prompts claros"
+    ],
+    "fr": [
+     "Accélérez l’écriture, la planification et l’apprentissage",
+     "Exemples adaptables à plusieurs domaines",
+     "Une méthode pratique pour créer des prompts clairs"
+    ]
+   },
+   "sample": {
+    "ar": "اكتب خطة عمل عملية لمشروع رقمي جديد، مع تحليل الجمهور، عرض القيمة، خطة تسويق لمدة 30 يوماً، ومؤشرات قياس واضحة.",
+    "en": "Create a practical business plan for a new digital project, including audience analysis, value proposition, a 30-day marketing plan, and measurable KPIs.",
+    "es": "Crea un plan de negocio práctico para un nuevo proyecto digital, con análisis de audiencia, propuesta de valor, plan de marketing de 30 días e indicadores.",
+    "fr": "Créez un plan d’affaires pratique pour un nouveau projet numérique, avec analyse de l’audience, proposition de valeur, plan marketing de 30 jours et indicateurs."
+   }
+  },
+  {
+   "id": 2,
+   "name": {
+    "ar": "قالب Notion لإدارة المشاريع بالذكاء الاصطناعي",
+    "en": "AI Project Management Notion Template",
+    "es": "Plantilla de Notion para Gestión de Proyectos con IA",
+    "fr": "Template Notion de Gestion de Projet IA"
+   },
+   "description": {
+    "ar": "نظام متكامل لإدارة مهامك ومشاريعك مع دمج أدوات AI.",
+    "en": "Integrated system to manage your tasks and projects with AI tool integration.",
+    "es": "Sistema integrado para gestionar tus tareas y proyectos con integración de herramientas de IA.",
+    "fr": "Système intégré pour gérer vos tâches et projets avec intégration d'outils IA."
+   },
+   "price": "$29.99",
+   "category": {
+    "ar": "Notion",
+    "en": "Notion",
+    "es": "Notion",
+    "fr": "Notion"
+   },
+   "emoji": "📊",
+   "badge": {
+    "ar": "جديد",
+    "en": "New",
+    "es": "Nuevo",
+    "fr": "Nouveau"
+   },
+   "rating": null,
+   "sales": {
+    "ar": "لا توجد مبيعات مسجلة بعد",
+    "en": "No recorded sales yet",
+    "es": "Aún no hay ventas registradas",
+    "fr": "Aucune vente enregistrée pour le moment"
+   },
+   "audience": {
+    "ar": "للفرق الصغيرة وأصحاب المشاريع الحرة",
+    "en": "For small teams and freelancers",
+    "es": "Para equipos pequeños y autónomos",
+    "fr": "Pour les petites équipes et freelances"
+   },
+   "benefits": {
+    "ar": [
+     "تنظيم المشاريع والمهام في مساحة واحدة",
+     "تقليل وقت المتابعة والتحديثات",
+     "قالب جاهز للتعديل حسب فريقك"
+    ],
+    "en": [
+     "Organize projects and tasks in one space",
+     "Reduce follow-up and status-update time",
+     "A template adaptable to your team"
+    ],
+    "es": [
+     "Organiza proyectos y tareas en un solo espacio",
+     "Reduce el tiempo de seguimiento",
+     "Una plantilla adaptable a tu equipo"
+    ],
+    "fr": [
+     "Organisez projets et tâches au même endroit",
+     "Réduisez le temps de suivi",
+     "Un modèle adaptable à votre équipe"
+    ]
+   },
+   "sample": {
+    "ar": "لوحة مشاريع أسبوعية تحتوي على الأهداف، المهام ذات الأولوية، المخاطر، ومراجعة نهاية الأسبوع.",
+    "en": "A weekly project board with goals, priorities, risks, and an end-of-week review.",
+    "es": "Un tablero semanal con objetivos, prioridades, riesgos y revisión de fin de semana.",
+    "fr": "Un tableau hebdomadaire avec objectifs, priorités, risques et revue de fin de semaine."
+   }
+  },
+  {
+   "id": 3,
+   "name": {
+    "ar": "دليل هندسة الأوامر (Prompt Engineering)",
+    "en": "Prompt Engineering Guide",
+    "es": "Guía de Ingeniería de Prompts",
+    "fr": "Guide d'Ingénierie des Prompts"
+   },
+   "description": {
+    "ar": "كتاب إلكتروني شامل لتعلم فن كتابة الأوامر الفعالة.",
+    "en": "Comprehensive ebook to learn the art of writing effective prompts.",
+    "es": "Ebook completo para aprender el arte de escribir prompts efectivos.",
+    "fr": "Ebook complet pour apprendre l'art d'écrire des prompts efficaces."
+   },
+   "price": "$14.99",
+   "category": {
+    "ar": "كتب إلكترونية",
+    "en": "E-books",
+    "es": "Libros electrónicos",
+    "fr": "E-books"
+   },
+   "emoji": "📚",
+   "badge": {
+    "ar": "مميز",
+    "en": "Featured",
+    "es": "Destacado",
+    "fr": "En Vedette"
+   },
+   "rating": null,
+   "sales": {
+    "ar": "لا توجد مبيعات مسجلة بعد",
+    "en": "No recorded sales yet",
+    "es": "Aún no hay ventas registradas",
+    "fr": "Aucune vente enregistrée pour le moment"
+   },
+   "audience": {
+    "ar": "لكل من يريد نتائج أفضل من أدوات الذكاء الاصطناعي",
+    "en": "For anyone who wants better AI results",
+    "es": "Para quienes quieren mejores resultados de IA",
+    "fr": "Pour ceux qui veulent de meilleurs résultats IA"
+   },
+   "benefits": {
+    "ar": [
+     "فهم بنية الأمر الاحترافي",
+     "أمثلة قبل/بعد للتحسين",
+     "خطوات عملية لاختبار جودة النتائج"
+    ],
+    "en": [
+     "Understand professional prompt structure",
+     "Before-and-after improvement examples",
+     "Practical steps to test output quality"
+    ],
+    "es": [
+     "Comprende la estructura de un prompt profesional",
+     "Ejemplos de mejora antes y después",
+     "Pasos prácticos para evaluar resultados"
+    ],
+    "fr": [
+     "Comprenez la structure d’un prompt professionnel",
+     "Exemples avant/après",
+     "Étapes pratiques pour tester la qualité"
+    ]
+   },
+   "sample": {
+    "ar": "ابدأ بتحديد النتيجة المطلوبة، ثم أضف السياق والقيود ومعايير الجودة قبل صياغة الأمر النهائي.",
+    "en": "Start by defining the desired outcome, then add context, constraints, and quality criteria before writing the final prompt.",
+    "es": "Define primero el resultado deseado, añade contexto, límites y criterios de calidad antes de redactar el prompt.",
+    "fr": "Définissez le résultat souhaité, puis ajoutez contexte, contraintes et critères de qualité avant le prompt final."
+   }
+  }
+ ],
+ "blog": [
+  {
+   "id": 1,
+   "category": {
+    "ar": "كتابة إبداعية",
+    "en": "Creative Writing",
+    "es": "Escritura Creativa",
+    "fr": "Ériture Créative"
+   },
+   "icon": "✍️",
+   "title": {
+    "ar": "أفضل 10 أدوات ذكاء اصطناعي للكتابة الإبداعية",
+    "en": "Top 10 AI Tools for Creative Writing",
+    "es": "Las 10 mejores herramientas de IA para escritura creativa",
+    "fr": "Les 10 meilleurs outils d'IA pour l'écriture créative"
+   },
+   "excerpt": {
+    "ar": "اكتشف أفضل أدوات الذكاء الاصطناعي لمساعدتك في الكتابة الإبداعية والروائية.",
+    "en": "Discover the best AI tools to help you with creative and novel writing.",
+    "es": "Descubre las mejores herramientas de IA para ayudarte con la escritura creativa.",
+    "fr": "Découvrez les meilleurs outils d'IA pour vous aider dans l'écriture créative."
+   },
+   "date": "15 مارس 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "اكتشف أفضل أدوات الذكاء الاصطناعي لمساعدتك في الكتابة الإبداعية والروائية.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «أفضل 10 أدوات ذكاء اصطناعي للكتابة الإبداعية» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ابدأ بأداة واحدة للعصف الذهني وأخرى للتحرير بدل تجربة كل الأدوات دفعة واحدة.\n- اطلب 10 بدائل للعنوان أو الافتتاحية ثم قيّمها وفق جمهورك ونبرتك.\n- استخدم الذكاء الاصطناعي للهيكل والمسودة الأولى، واحتفظ بصوتك في التحرير النهائي.\n- احفظ الأوامر التي نجحت معك في مكتبة شخصية مصنفة حسب نوع النص.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Discover the best AI tools to help you with creative and novel writing.\n\n## Why this matters\n\"Top 10 AI Tools for Creative Writing\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Start with one tool for brainstorming and one for editing instead of trying everything at once.\n- Ask for ten headline or opening alternatives, then judge them against your audience and tone.\n- Use AI for structure and first drafts, and keep your own voice in the final edit.\n- Save prompts that worked in a personal library organised by text type.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 2,
+   "category": {
+    "ar": "كتابة إبداعية",
+    "en": "Creative Writing",
+    "es": "Escritura Creativa",
+    "fr": "Ériture Créative"
+   },
+   "icon": "📚",
+   "title": {
+    "ar": "كيف تكتب كتاباً إلكترونياً باستخدام الذكاء الاصطناعي",
+    "en": "How to Write an E-book Using AI",
+    "es": "Cómo escribir un libro electrónico usando IA",
+    "fr": "Comment écrire un livre électronique en utilisant l'IA"
+   },
+   "excerpt": {
+    "ar": "دليل شامل لكتابة وتصميم ونشر كتابك الإلكتروني باستخدام أدوات الذكاء الاصطناعي.",
+    "en": "A complete guide to writing, designing, and publishing your e-book using AI tools.",
+    "es": "Una guía completa para escribir, diseñar y publicar su libro electrónico usando herramientas de IA.",
+    "fr": "Un guide complet pour écrire, concevoir et publier votre livre électronique en utilisant des outils d'IA."
+   },
+   "date": "10 مارس 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "دليل شامل لكتابة وتصميم ونشر كتابك الإلكتروني باستخدام أدوات الذكاء الاصطناعي.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «كيف تكتب كتاباً إلكترونياً باستخدام الذكاء الاصطناعي» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- حدد جمهور الكتاب ومشكلته قبل كتابة أي فصل، واكتب وعداً واضحاً للقارئ.\n- ابنِ فهرساً من 7 إلى 10 فصول، لكل فصل هدف واحد وأمثلة عملية.\n- اكتب مسودة فصل واحد في كل جلسة، ثم راجعها بنفسك قبل الانتقال لغيره.\n- اجمع ملاحظات قراء أوائل على فصل تجريبي وعدّل الأسلوب بناءً عليها.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "A complete guide to writing, designing, and publishing your e-book using AI tools.\n\n## Why this matters\n\"How to Write an E-book Using AI\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Define the book's audience and problem before writing, with a clear promise to the reader.\n- Build a table of contents of 7-10 chapters, each with one goal and practical examples.\n- Draft one chapter per session and review it yourself before moving on.\n- Get early-reader feedback on a sample chapter and adjust the style.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 3,
+   "category": {
+    "ar": "أعمال",
+    "en": "Business",
+    "es": "Negocios",
+    "fr": "Affaires"
+   },
+   "icon": "🚀",
+   "title": {
+    "ar": "دليل رائد الأعمال: كيف تستخدم الذكاء الاصطناعي",
+    "en": "Entrepreneur's Guide: How to Use AI",
+    "es": "Guía del emprendedor: cómo usar la IA",
+    "fr": "Guide de l'entrepreneur: comment utiliser l'IA"
+   },
+   "excerpt": {
+    "ar": "كيف يمكن لرواد الأعمال الاستفادة من الذكاء الاصطناعي لتنمية أعمالهم.",
+    "en": "How entrepreneurs can leverage AI to grow their businesses.",
+    "es": "Cómo los emprendedores pueden aprovechar la IA para hacer crecer sus negocios.",
+    "fr": "Comment les entrepreneurs peuvent tirer parti de l'IA pour développer leurs entreprises."
+   },
+   "date": "5 مارس 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "كيف يمكن لرواد الأعمال الاستفادة من الذكاء الاصطناعي لتنمية أعمالهم.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «دليل رائد الأعمال: كيف تستخدم الذكاء الاصطناعي» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ارسم خريطة مهام أسبوعك وحدد ثلاث مهام متكررة تستهلك وقتك.\n- جرّب أتمتة مهمة واحدة صغيرة أولاً، مثل تلخيص الاجتماعات أو الردود الأولية.\n- قس الوقت الموفر فعلياً قبل شراء أي اشتراك مدفوع.\n- وثّق كل سير عمل ناجح في خطوات يستطيع فريقك تكرارها.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "How entrepreneurs can leverage AI to grow their businesses.\n\n## Why this matters\n\"Entrepreneur's Guide: How to Use AI\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Map your week and find three recurring tasks that eat your time.\n- Automate one small task first, such as meeting summaries or first-draft replies.\n- Measure the time actually saved before paying for any subscription.\n- Document each working workflow so your team can repeat it.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 4,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "🔮",
+   "title": {
+    "ar": "مستقبل الذكاء الاصطناعي: ماذا نتوقع في 2030؟",
+    "en": "The Future of AI: What to Expect in 2030?",
+    "es": "El futuro de la IA: ¿Qué esperar en 2030?",
+    "fr": "L'avenir de l'IA: à quoi s'attendre en 2030?"
+   },
+   "excerpt": {
+    "ar": "توقعات الخبراء حول مستقبل الذكاء الاصطناعي وتأثيره على مختلف المجالات.",
+    "en": "Expert predictions about the future of AI and its impact on various fields.",
+    "es": "Predicciones de expertos sobre el futuro de la IA y su impacto en diversos campos.",
+    "fr": "Prédictions d'experts sur l'avenir de l'IA et son impact sur divers domaines."
+   },
+   "date": "28 فبراير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "توقعات الخبراء حول مستقبل الذكاء الاصطناعي وتأثيره على مختلف المجالات.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «مستقبل الذكاء الاصطناعي: ماذا نتوقع في 2030؟» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ركّز على الاتجاهات المؤكدة مثل الوكلاء المستقلين وتعدد الوسائط بدل التوقعات الخيالية.\n- طوّر مهارات يصعب أتمتتها: الحكم، التفاوض، وفهم السياق البشري.\n- تابع مصادر أولية من الشركات والمختبرات بدل عناوين الإثارة.\n- جرّب أداة جديدة كل شهر في عملك الحقيقي وقرر بناءً على النتيجة.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Expert predictions about the future of AI and its impact on various fields.\n\n## Why this matters\n\"The Future of AI: What to Expect in 2030?\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Focus on confirmed trends such as agents and multimodality rather than hype.\n- Build skills that are hard to automate: judgement, negotiation, human context.\n- Follow primary sources from labs and companies instead of sensational headlines.\n- Test one new tool each month in real work and decide from results.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 5,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "🎨",
+   "title": {
+    "ar": "أفضل أدوات توليد الصور بالذكاء الاصطناعي",
+    "en": "Best AI Image Generation Tools",
+    "es": "Las mejores herramientas de generación de imágenes con IA",
+    "fr": "Les meilleurs outils de génération d'images IA"
+   },
+   "excerpt": {
+    "ar": "مقارنة شاملة بين أفضل أدوات توليد الصور مثل Midjourney و DALL-E.",
+    "en": "A comprehensive comparison of the best image generation tools like Midjourney and DALL-E.",
+    "es": "Una comparación completa de las mejores herramientas de generación de imágenes como Midjourney y DALL-E.",
+    "fr": "Une comparaison complète des meilleurs outils de génération d'images comme Midjourney et DALL-E."
+   },
+   "date": "20 فبراير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "مقارنة شاملة بين أفضل أدوات توليد الصور مثل Midjourney و DALL-E.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «أفضل أدوات توليد الصور بالذكاء الاصطناعي» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- اختر الأداة حسب الاستخدام: واقعية فوتوغرافية، توضيح، أو تصميم شعارات.\n- اكتب وصفاً يشمل الموضوع والأسلوب والإضاءة والألوان ونسبة العرض.\n- ولّد عدة نسخ وعدّل عنصراً واحداً في كل مرة لتعرف أثره.\n- تحقق من حقوق الاستخدام التجاري في خطة اشتراكك قبل النشر.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "A comprehensive comparison of the best image generation tools like Midjourney and DALL-E.\n\n## Why this matters\n\"Best AI Image Generation Tools\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Pick the tool by use case: photorealism, illustration, or logo design.\n- Describe subject, style, lighting, colours, and aspect ratio.\n- Generate several versions and change one element at a time.\n- Check commercial-use rights in your plan before publishing.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 6,
+   "category": {
+    "ar": "تسويق",
+    "en": "Marketing",
+    "es": "Marketing",
+    "fr": "Marketing"
+   },
+   "icon": "📈",
+   "title": {
+    "ar": "الذكاء الاصطناعي في التسويق: استراتيجيات حديثة",
+    "en": "AI in Marketing: Modern Strategies",
+    "es": "IA en marketing: estrategias modernas",
+    "fr": "IA dans le marketing: stratégies modernes"
+   },
+   "excerpt": {
+    "ar": "كيف تستخدم الذكاء الاصطناعي لتحسين حملاتك التسويقية وزيادة المبيعات.",
+    "en": "How to use AI to improve your marketing campaigns and increase sales.",
+    "es": "Cómo utilizar la IA para mejorar tus campañas de marketing y aumentar las ventas.",
+    "fr": "Comment utiliser l'IA pour améliorer vos campagnes marketing et augmenter les ventes."
+   },
+   "date": "15 فبراير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "كيف تستخدم الذكاء الاصطناعي لتحسين حملاتك التسويقية وزيادة المبيعات.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «الذكاء الاصطناعي في التسويق: استراتيجيات حديثة» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ابدأ من بيانات عملائك الحقيقية: الأسئلة المتكررة وأسباب الشراء.\n- ولّد أفكار محتوى ثم اختر ما يناسب صوت علامتك، لا تنشر كل ما يولّد.\n- خصّص الرسائل لشرائح الجمهور بدل رسالة واحدة للجميع.\n- قس النتائج أسبوعياً وكرر ما نجح وعدّل ما لم ينجح.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "How to use AI to improve your marketing campaigns and increase sales.\n\n## Why this matters\n\"AI in Marketing: Modern Strategies\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Start from real customer data: frequent questions and buying reasons.\n- Generate content ideas, then publish only what fits your brand voice.\n- Tailor messages to audience segments instead of one message for all.\n- Measure weekly, repeat what works, and fix what does not.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 7,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "📊",
+   "title": {
+    "ar": "أدوات الذكاء الاصطناعي لإنشاء عروض تقديمية احترافية",
+    "en": "AI Tools for Creating Professional Presentations",
+    "es": "Herramientas de IA para crear presentaciones profesionales",
+    "fr": "Outils d'IA pour créer des présentations professionnelles"
+   },
+   "excerpt": {
+    "ar": "أفضل الأدوات لإنشاء عروض تقديمية مذهلة في دقائق.",
+    "en": "The best tools for creating stunning presentations in minutes.",
+    "es": "Las mejores herramientas para crear presentaciones impresionantes en minutos.",
+    "fr": "Les meilleurs outils pour créer des présentations époustouflantes en quelques minutes."
+   },
+   "date": "10 فبراير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "أفضل الأدوات لإنشاء عروض تقديمية مذهلة في دقائق.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «أدوات الذكاء الاصطناعي لإنشاء عروض تقديمية احترافية» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- حوّل أفكارك إلى هيكل شرائح: رسالة واحدة واضحة لكل شريحة.\n- استخدم الأداة للتصميم الأولي ثم راجع النصوص والأرقام بنفسك.\n- قلل النص في الشريحة واعتمد على عناوين تصف النتيجة لا الموضوع.\n- تدرّب على العرض بصوت مرتفع واضبط الوقت قبل الاجتماع.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "The best tools for creating stunning presentations in minutes.\n\n## Why this matters\n\"AI Tools for Creating Professional Presentations\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Turn ideas into a slide outline with one clear message per slide.\n- Use the tool for a first design, then review text and numbers yourself.\n- Cut slide text and use headlines that state the outcome, not the topic.\n- Rehearse aloud and time the talk before the meeting.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 8,
+   "category": {
+    "ar": "برمجة",
+    "en": "Coding",
+    "es": "Programación",
+    "fr": "Programmation"
+   },
+   "icon": "💻",
+   "title": {
+    "ar": "أفضل 50 أمر برمجي باستخدام الذكاء الاصطناعي",
+    "en": "Best 50 Coding Prompts Using AI",
+    "es": "Los 50 mejores prompts de programación con IA",
+    "fr": "Les 50 meilleurs prompts de programmation avec l'IA"
+   },
+   "excerpt": {
+    "ar": "قائمة شاملة بالأوامر التي تساعد المطورين على زيادة إنتاجيتكم.",
+    "en": "A comprehensive list of prompts that help developers increase their productivity.",
+    "es": "Una lista completa de prompts que ayudan a los desarrolladores a aumentar su productividad.",
+    "fr": "Une liste complète de prompts qui aident les développeurs à augmenter leur productivité."
+   },
+   "date": "5 فبراير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "قائمة شاملة بالأوامر التي تساعد المطورين على زيادة إنتاجيتكم.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «أفضل 50 أمر برمجي باستخدام الذكاء الاصطناعي» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- اطلب شرح الكود قبل توليده لتتأكد أنك فهمت الحل.\n- قسّم المهمة الكبيرة إلى دوال صغيرة واختبر كل جزء.\n- اطلب حالات اختبار وحواف خطأ مع كل حل برمجي.\n- راجع الأمان والأداء ولا تلصق أسراراً أو مفاتيح في المحادثة.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "A comprehensive list of prompts that help developers increase their productivity.\n\n## Why this matters\n\"Best 50 Coding Prompts Using AI\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Ask for an explanation before code so you understand the solution.\n- Split big tasks into small functions and test each part.\n- Request test cases and edge cases with every solution.\n- Review security and performance, and never paste secrets into chat.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 9,
+   "category": {
+    "ar": "تسويق",
+    "en": "Marketing",
+    "es": "Marketing",
+    "fr": "Marketing"
+   },
+   "icon": "🔍",
+   "title": {
+    "ar": "تحسين محركات البحث بالذكاء الاصطناعي: دليل 2026",
+    "en": "AI SEO: 2026 Guide",
+    "es": "SEO con IA: Guía 2026",
+    "fr": "SEO avec IA: Guide 2026"
+   },
+   "excerpt": {
+    "ar": "كيف تستخدم الذكاء الاصطناعي لتحسين ترتيب موقعك في محركات البحث.",
+    "en": "How to use AI to improve your website's search engine ranking.",
+    "es": "Cómo utilizar la IA para mejorar el posicionamiento de su sitio web en los motores de búsqueda.",
+    "fr": "Comment utiliser l'IA pour améliorer le classement de votre site Web dans les moteurs de recherche."
+   },
+   "date": "28 يناير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "كيف تستخدم الذكاء الاصطناعي لتحسين ترتيب موقعك في محركات البحث.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «تحسين محركات البحث بالذكاء الاصطناعي: دليل 2026» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ابحث عن نية الباحث أولاً: ماذا يريد أن يعرف أو يفعل؟.\n- اكتب محتوى يجيب بعمق ويضيف خبرة حقيقية لا نصاً عاماً.\n- نظّم العناوين والروابط الداخلية ليسهل على القارئ ومحرك البحث الفهم.\n- حدّث المقالات القديمة وراقب الأداء في Search Console.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "How to use AI to improve your website's search engine ranking.\n\n## Why this matters\n\"AI SEO: 2026 Guide\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Start with search intent: what does the reader want to know or do?.\n- Write content that answers deeply and adds real experience.\n- Structure headings and internal links for readers and search engines.\n- Update old articles and monitor performance in Search Console.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 10,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "🎓",
+   "title": {
+    "ar": "أدوات الذكاء الاصطناعي للطلاب: دليل شامل",
+    "en": "AI Tools for Students: Complete Guide",
+    "es": "Herramientas de IA para estudiantes: Guía completa",
+    "fr": "Outils d'IA pour les étudiants: Guide complet"
+   },
+   "excerpt": {
+    "ar": "أفضل أدوات الذكاء الاصطناعي التي تساعد الطلاب في الدراسة والبحث.",
+    "en": "The best AI tools to help students with studying and research.",
+    "es": "Las mejores herramientas de IA para ayudar a los estudiantes con el estudio y la investigación.",
+    "fr": "Les meilleurs outils d'IA pour aider les étudiants dans leurs études et leurs recherches."
+   },
+   "date": "20 يناير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "أفضل أدوات الذكاء الاصطناعي التي تساعد الطلاب في الدراسة والبحث.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «أدوات الذكاء الاصطناعي للطلاب: دليل شامل» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- استخدم الأداة كمعلم خاص: اطلب شرحاً بمثال ثم أسئلة للتحقق.\n- لخّص المحاضرة في نقاط ثم حوّلها إلى بطاقات مراجعة.\n- اطلب خطة مذاكرة موزعة على أيام بدل الحشو قبل الاختبار.\n- تحقق من الإجابات من مصدر المقرر، خاصة في الأرقام والتواريخ.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "The best AI tools to help students with studying and research.\n\n## Why this matters\n\"AI Tools for Students: Complete Guide\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Use AI as a tutor: ask for an explanation with an example, then quiz questions.\n- Summarise lectures into points, then turn them into review cards.\n- Ask for a spaced study plan instead of cramming.\n- Verify answers against course material, especially numbers and dates.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 11,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "🛠️",
+   "title": {
+    "ar": "دليل شامل لأدوات الذكاء الاصطناعي 2026",
+    "en": "Complete Guide to AI Tools 2026",
+    "es": "Guía completa de herramientas de IA 2026",
+    "fr": "Guide complet des outils d'IA 2026"
+   },
+   "excerpt": {
+    "ar": "أكثر من 50 أداة ذكاء اصطناعي مجانية ومدفوعة لجميع المجالات.",
+    "en": "Over 50 free and paid AI tools for all fields.",
+    "es": "Más de 50 herramientas de IA gratuitas y de pago para todos los campos.",
+    "fr": "Plus de 50 outils d'IA gratuits et payants pour tous les domaines."
+   },
+   "date": "15 يناير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "أكثر من 50 أداة ذكاء اصطناعي مجانية ومدفوعة لجميع المجالات.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «دليل شامل لأدوات الذكاء الاصطناعي 2026» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- صنّف الأدوات حسب المهمة: كتابة، صور، صوت، فيديو، إنتاجية.\n- جرّب النسخة المجانية في مهمة حقيقية قبل الاشتراك.\n- قارن السعر والحدود واللغة العربية والدعم قبل الاختيار.\n- احتفظ بقائمة قصيرة تستخدمها فعلاً بدل عشرات الحسابات المنسية.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Over 50 free and paid AI tools for all fields.\n\n## Why this matters\n\"Complete Guide to AI Tools 2026\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Group tools by task: writing, images, audio, video, productivity.\n- Test the free tier on a real task before subscribing.\n- Compare price, limits, Arabic support, and help before choosing.\n- Keep a short list you actually use instead of forgotten accounts.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 12,
+   "category": {
+    "ar": "برمجة",
+    "en": "Coding",
+    "es": "Programación",
+    "fr": "Programmation"
+   },
+   "icon": "💻",
+   "title": {
+    "ar": "برمجة تطبيقات باستخدام ChatGPT",
+    "en": "Building Apps with ChatGPT",
+    "es": "Creación de aplicaciones con ChatGPT",
+    "fr": "Création d'applications avec ChatGPT"
+   },
+   "excerpt": {
+    "ar": "كيف تستخدم ChatGPT لكتابة وتصحيح الأكواد البرمجية.",
+    "en": "How to use ChatGPT to write and debug code.",
+    "es": "Cómo usar ChatGPT para escribir y depurar código.",
+    "fr": "Comment utiliser ChatGPT para escribir y depurar código."
+   },
+   "date": "10 يناير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "كيف تستخدم ChatGPT لكتابة وتصحيح الأكواد البرمجية.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «برمجة تطبيقات باستخدام ChatGPT» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ابدأ بنموذج أولي صغير: شاشة واحدة ووظيفة واحدة.\n- اطلب الكود خطوة بخطوة وافهم كل جزء قبل إضافة غيره.\n- اختبر على بيانات وهمية أولاً ثم انتقل للبيانات الحقيقية.\n- انشر نسخة تجريبية لعدد محدود واجمع الملاحظات مبكراً.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "How to use ChatGPT to write and debug code.\n\n## Why this matters\n\"Building Apps with ChatGPT\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Start with a small prototype: one screen, one feature.\n- Request code step by step and understand each part.\n- Test with dummy data before real data.\n- Release to a small group and collect feedback early.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 13,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "💬",
+   "title": {
+    "ar": "دليل استخدام ChatGPT: من البداية إلى الاحتراف",
+    "en": "ChatGPT Guide: From Beginner to Pro",
+    "es": "Guía de ChatGPT: De principiante a profesional",
+    "fr": "Guide ChatGPT: Du débutant au professionnel"
+   },
+   "excerpt": {
+    "ar": "كل ما تحتاج معرفته عن ChatGPT، من التثبيت إلى الاستخدامات المتقدمة.",
+    "en": "Everything you need to know about ChatGPT, from setup to advanced uses.",
+    "es": "Todo lo que necesitas saber sobre ChatGPT, desde la configuración hasta los usos avanzados.",
+    "fr": "Tout ce que vous devez savoir sur ChatGPT, de l'installation aux utilisations avancées."
+   },
+   "date": "5 يناير 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "كل ما تحتاج معرفته عن ChatGPT، من التثبيت إلى الاستخدامات المتقدمة.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «دليل استخدام ChatGPT: من البداية إلى الاحتراف» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- تعلّم صيغة الأمر: الدور، المهمة، السياق، شكل الناتج، القيود.\n- استخدم محادثات منفصلة لكل مشروع حتى لا تختلط السياقات.\n- اطلب بدائل ونقداً لإجابته بدل قبول أول رد.\n- احفظ أوامرك الناجحة وطوّرها مع كل استخدام.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Everything you need to know about ChatGPT, from setup to advanced uses.\n\n## Why this matters\n\"ChatGPT Guide: From Beginner to Pro\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Learn the prompt formula: role, task, context, format, constraints.\n- Use separate chats per project so contexts do not mix.\n- Ask for alternatives and critique instead of accepting the first reply.\n- Save successful prompts and refine them with each use.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 14,
+   "category": {
+    "ar": "أعمال",
+    "en": "Business",
+    "es": "Negocios",
+    "fr": "Affaires"
+   },
+   "icon": "💡",
+   "title": {
+    "ar": "أفكار منتجات رقمية يمكنك بيعها عبر الإنترنت",
+    "en": "Digital Product Ideas You Can Sell Online",
+    "es": "Ideas de productos digitales que puedes vender en línea",
+    "fr": "Idées de produits numériques que vous pouvez vendre en ligne"
+   },
+   "excerpt": {
+    "ar": "أفكار مبتكرة لمنتجات رقمية يمكنك إنشاؤها وبيعها أونلاين.",
+    "en": "Innovative digital product ideas you can create and sell online.",
+    "es": "Ideas innovadoras de productos digitales que puedes crear y vender en línea.",
+    "fr": "Idées innovantes de produits numériques que vous pouvez créer et vendre en ligne."
+   },
+   "date": "28 ديسمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "أفكار مبتكرة لمنتجات رقمية يمكنك إنشاؤها وبيعها أونلاين.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «أفكار منتجات رقمية يمكنك بيعها عبر الإنترنت» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ابحث عن مشكلة محددة يدفع الناس لحلها، لا فكرة عامة جميلة.\n- اعرض نسخة أولية صغيرة واختبر الطلب قبل بناء منتج كامل.\n- حدد سعراً واضحاً وما يشمله المنتج وما لا يشمله.\n- اجمع ملاحظات المشترين الأوائل وحسّن النسخة التالية.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Innovative digital product ideas you can create and sell online.\n\n## Why this matters\n\"Digital Product Ideas You Can Sell Online\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Find a specific problem people pay to solve, not a vague nice idea.\n- Offer a small first version and test demand before building fully.\n- State the price and exactly what is included and excluded.\n- Collect early-buyer feedback and improve the next version.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 15,
+   "category": {
+    "ar": "تسويق",
+    "en": "Marketing",
+    "es": "Marketing",
+    "fr": "Marketing"
+   },
+   "icon": "📸",
+   "title": {
+    "ar": "نمو حساب إنستغرام باستخدام الذكاء الاصطناعي",
+    "en": "Grow Your Instagram Account Using AI",
+    "es": "Haz crecer tu cuenta de Instagram usando IA",
+    "fr": "Développez votre compte Instagram en utilisant l'IA"
+   },
+   "excerpt": {
+    "ar": "استراتيجيات ذكية لزيادة المتابعين والتفاعل باستخدام الذكاء الاصطناعي.",
+    "en": "Smart strategies to increase followers and engagement using AI.",
+    "es": "Estrategias inteligentes para aumentar seguidores y compromiso usando IA.",
+    "fr": "Stratégies intelligentes pour augmenter les abonnés et l'engagement en utilisant l'IA."
+   },
+   "date": "20 ديسمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "استراتيجيات ذكية لزيادة المتابعين والتفاعل باستخدام الذكاء الاصطناعي.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «نمو حساب إنستغرام باستخدام الذكاء الاصطناعي» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- حدد جمهورك وثلاثة أعمدة محتوى تخدمه باستمرار.\n- ولّد أفكاراً أسبوعية ثم صوّر وحرّر بصوتك الشخصي.\n- اكتب تعليقات تفتح نقاشاً حقيقياً بدل عبارات عامة.\n- راجع إحصاءات الحساب وركّز على ما يحفظه الناس ويشاركونه.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Smart strategies to increase followers and engagement using AI.\n\n## Why this matters\n\"Grow Your Instagram Account Using AI\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Define your audience and three content pillars that serve them.\n- Generate weekly ideas, then shoot and edit in your own voice.\n- Write captions that open real discussion, not generic phrases.\n- Review account insights and double down on saves and shares.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 16,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "📖",
+   "title": {
+    "ar": "أفضل مصادر تعلم الذكاء الاصطناعي للمبتدئين",
+    "en": "Best Resources to Learn AI for Beginners",
+    "es": "Los mejores recursos para aprender IA para principiantes",
+    "fr": "Les meilleures ressources pour apprendre l'IA pour les débutants"
+   },
+   "excerpt": {
+    "ar": "قائمة بأفضل الكورسات والكتب والقنوات لتعلم الذكاء الاصطناعي.",
+    "en": "A list of the best courses, books, and channels to learn AI.",
+    "es": "Una lista de los mejores cursos, libros y canales para aprender IA.",
+    "fr": "Une liste des meilleurs cours, livres et chaînes pour apprendre l'IA."
+   },
+   "date": "15 ديسمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "قائمة بأفضل الكورسات والكتب والقنوات لتعلم الذكاء الاصطناعي.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «أفضل مصادر تعلم الذكاء الاصطناعي للمبتدئين» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ابدأ بمصدر واحد منظم بدل التنقل بين عشرات الدورات.\n- طبّق كل درس في مشروع صغير في نفس اليوم.\n- انضم لمجتمع أو تابع ممارسين يشاركون تجارب حقيقية.\n- قيّم تقدمك كل شهر بمشروع تعرضه لا بعدد الفيديوهات.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "A list of the best courses, books, and channels to learn AI.\n\n## Why this matters\n\"Best Resources to Learn AI for Beginners\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Start with one structured source instead of jumping between courses.\n- Apply each lesson in a small project the same day.\n- Join a community or follow practitioners sharing real work.\n- Judge progress monthly by a project you can show.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 17,
+   "category": {
+    "ar": "كتابة إبداعية",
+    "en": "Creative Writing",
+    "es": "Escritura Creativa",
+    "fr": "Ériture Créative"
+   },
+   "icon": "🎨",
+   "title": {
+    "ar": "تصميم شعارات احترافية باستخدام Midjourney",
+    "en": "Professional Logo Design Using Midjourney",
+    "es": "Diseño de logotipos profesionales con Midjourney",
+    "fr": "Conception de logos professionnels avec Midjourney"
+   },
+   "excerpt": {
+    "ar": "دليل خطوة بخطوة لتصميم شعارات مميزة باستخدام Midjourney.",
+    "en": "A step-by-step guide to designing distinctive logos using Midjourney.",
+    "es": "Una guía paso a paso para diseñar logotipos distintivos con Midjourney.",
+    "fr": "Un guide étape par étape pour concevoir des logos distinctifs avec Midjourney."
+   },
+   "date": "10 ديسمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "دليل خطوة بخطوة لتصميم شعارات مميزة باستخدام Midjourney.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «تصميم شعارات احترافية باستخدام Midjourney» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ابدأ بوصف بسيط: اسم العلامة، المجال، الأسلوب، الألوان.\n- اطلب نسخاً أحادية اللون لاختبار وضوح الشعار بحجم صغير.\n- حوّل النتيجة المختارة إلى ملف متجهي عند مصمم أو أداة تحويل.\n- تحقق من عدم تشابه الشعار مع علامات مسجلة قبل الاعتماد.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "A step-by-step guide to designing distinctive logos using Midjourney.\n\n## Why this matters\n\"Professional Logo Design Using Midjourney\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Start simple: brand name, field, style, colours.\n- Request monochrome versions to test small-size clarity.\n- Convert the chosen result to vector with a designer or tool.\n- Check similarity to registered marks before adopting it.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 18,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "💎",
+   "title": {
+    "ar": "دليل اشتراك Midjourney: أي خطة تناسبك؟",
+    "en": "Midjourney Subscription Guide: Which Plan Suits You?",
+    "es": "Guía de suscripción a Midjourney: ¿Qué plan te conviene?",
+    "fr": "Guide d'abonnement Midjourney: Quel plan vous convient?"
+   },
+   "excerpt": {
+    "ar": "شرح مفصل لخطط Midjourney المختلفة ومميزات كل خطة.",
+    "en": "Detailed explanation of Midjourney plans and their features.",
+    "es": "Explicación detallada de los planes de Midjourney y sus características.",
+    "fr": "Explication détaillée des plans Midjourney et de leurs fonctionnalités."
+   },
+   "date": "5 ديسمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "شرح مفصل لخطط Midjourney المختلفة ومميزات كل خطة.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «دليل اشتراك Midjourney: أي خطة تناسبك؟» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- احسب عدد الصور التي تولدها فعلياً كل شهر قبل اختيار الخطة.\n- قارن حدود الاستخدام التجاري والخصوصية بين الخطط.\n- ابدأ بالخطة الأصغر ورقِّ فقط عند الحاجة المتكررة.\n- راجع شروط الخدمة الحالية لأن الخطط تتغير.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Detailed explanation of Midjourney plans and their features.\n\n## Why this matters\n\"Midjourney Subscription Guide: Which Plan Suits You?\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Count how many images you actually generate monthly first.\n- Compare commercial-use and privacy terms between plans.\n- Start with the smallest plan and upgrade only on repeated need.\n- Check current terms, because plans change.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 19,
+   "category": {
+    "ar": "كتابة إبداعية",
+    "en": "Creative Writing",
+    "es": "Escritura Creativa",
+    "fr": "Ériture Créative"
+   },
+   "icon": "🎨",
+   "title": {
+    "ar": "تصميم هوية بصرية متكاملة باستخدام Midjourney",
+    "en": "Complete Visual Identity Design Using Midjourney",
+    "es": "Diseño de identidad visual completo con Midjourney",
+    "fr": "Conception d'identité visuelle complète avec Midjourney"
+   },
+   "excerpt": {
+    "ar": "كيف تصمم هوية بصرية متكاملة للعلامات التجارية باستخدام Midjourney.",
+    "en": "How to design a complete visual identity for brands using Midjourney.",
+    "es": "Cómo diseñar una identidad visual completa para marcas usando Midjourney.",
+    "fr": "Comment concevoir une identité visuelle complète pour les marques en utilisant Midjourney."
+   },
+   "date": "28 نوفمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "كيف تصمم هوية بصرية متكاملة للعلامات التجارية باستخدام Midjourney.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «تصميم هوية بصرية متكاملة باستخدام Midjourney» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ابدأ بلوحة مزاج تحدد الألوان والخطوط والمشاعر المطلوبة.\n- ولّد الشعار والأنماط والصور بنفس الوصف الأسلوبي للاتساق.\n- وثّق الهوية في دليل قصير: ألوان، خطوط، أمثلة استخدام.\n- اختبر الهوية على منشور وصفحة منتج قبل إطلاقها كاملة.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "How to design a complete visual identity for brands using Midjourney.\n\n## Why this matters\n\"Complete Visual Identity Design Using Midjourney\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Start with a moodboard for colours, fonts, and feeling.\n- Generate logo, patterns, and images with the same style description.\n- Document the identity in a short guide with usage examples.\n- Test it on a post and product page before full launch.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 20,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "📊",
+   "title": {
+    "ar": "Notion AI: دليل الاستخدام الكامل",
+    "en": "Notion AI: Complete User Guide",
+    "es": "Notion AI: Guía de usuario completa",
+    "fr": "Notion AI: Guide d'utilisation complet"
+   },
+   "excerpt": {
+    "ar": "كيف تستفيد من Notion AI لتعزيز إنتاجيتك وتنظيم عملك.",
+    "en": "How to leverage Notion AI to boost your productivity and organize your work.",
+    "es": "Cómo aprovechar Notion AI para aumentar su productividad y organizar su trabajo.",
+    "fr": "Comment tirer parti de Notion AI pour booster votre productivité et organiser votre travail."
+   },
+   "date": "20 نوفمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "كيف تستفيد من Notion AI لتعزيز إنتاجيتك وتنظيم عملك.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «Notion AI: دليل الاستخدام الكامل» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- ابدأ بقواعد بيانات للمشاريع والمهام قبل تفعيل أي ذكاء اصطناعي.\n- استخدم التلخيص والتحويل إلى مهام داخل صفحات الاجتماعات.\n- اطلب مسودات أولى ثم حرّرها بصوتك.\n- نظّم الصلاحيات حتى لا تصل البيانات الحساسة لمن لا يحتاجها.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "How to leverage Notion AI to boost your productivity and organize your work.\n\n## Why this matters\n\"Notion AI: Complete User Guide\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Set up project and task databases before enabling AI features.\n- Use summarisation and task extraction inside meeting pages.\n- Ask for first drafts, then edit in your voice.\n- Manage permissions so sensitive data stays restricted.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 21,
+   "category": {
+    "ar": "أدوات",
+    "en": "Tools",
+    "es": "Herramientas",
+    "fr": "Outils"
+   },
+   "icon": "📊",
+   "title": {
+    "ar": "أفضل 20 قالب Notion مع دعم الذكاء الاصطناعي",
+    "en": "Best 20 Notion Templates with AI Support",
+    "es": "Los 20 mejores plantillas de Notion con soporte de IA",
+    "fr": "Les 20 meilleurs templates Notion avec support IA"
+   },
+   "excerpt": {
+    "ar": "قوالب Notion مدعومة بالذكاء الاصطناعي لزيادة إنتاجيتك.",
+    "en": "Notion templates powered by AI to boost your productivity.",
+    "es": "Plantillas de Notion con IA para aumentar tu productividad.",
+    "fr": "Templates Notion avec IA pour booster votre productivité."
+   },
+   "date": "15 نوفمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "قوالب Notion مدعومة بالذكاء الاصطناعي لزيادة إنتاجيتك.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «أفضل 20 قالب Notion مع دعم الذكاء الاصطناعي» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- اختر قالباً واحداً لمشكلتك الحالية بدل تثبيت مكتبة كاملة.\n- عدّل الحقول لتطابق طريقة عملك الحقيقية واحذف ما لا تستخدمه.\n- اربط القالب بمهامك اليومية حتى لا يتحول لأرشيف منسي.\n- راجع القالب شهرياً وبسّطه كلما تعقد.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Notion templates powered by AI to boost your productivity.\n\n## Why this matters\n\"Best 20 Notion Templates with AI Support\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Pick one template for your current problem, not a whole library.\n- Adapt fields to how you really work and delete the rest.\n- Connect it to daily tasks so it does not become a forgotten archive.\n- Review monthly and simplify whenever it gets complex.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 22,
+   "category": {
+    "ar": "كتابة إبداعية",
+    "en": "Creative Writing",
+    "es": "Escritura Creativa",
+    "fr": "Ériture Créative"
+   },
+   "icon": "📷",
+   "title": {
+    "ar": "تصوير المنتجات الاحترافي باستخدام Midjourney",
+    "en": "Professional Product Photography Using Midjourney",
+    "es": "Fotografía de productos profesional con Midjourney",
+    "fr": "Photographie de produit professionnelle avec Midjourney"
+   },
+   "excerpt": {
+    "ar": "كيف تنشئ صور منتجات احترافية باستخدام Midjourney.",
+    "en": "How to create professional product images using Midjourney.",
+    "es": "Cómo crear imágenes de productos profesionales con Midjourney.",
+    "fr": "Comment créer des images de produits professionnelles avec Midjourney."
+   },
+   "date": "10 نوفمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "كيف تنشئ صور منتجات احترافية باستخدام Midjourney.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «تصوير المنتجات الاحترافي باستخدام Midjourney» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- صف الإضاءة والخلفية والسطح بدقة كما تصف المنتج نفسه.\n- حافظ على شكل المنتج الحقيقي ولا تدع النموذج يغيّر تفاصيله.\n- ولّد مشاهد استخدام مختلفة لكل قناة تسويقية.\n- راجع الصورة بحثاً عن نصوص مشوهة أو تفاصيل غير واقعية.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "How to create professional product images using Midjourney.\n\n## Why this matters\n\"Professional Product Photography Using Midjourney\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Describe lighting, background, and surface as precisely as the product.\n- Keep the real product shape; do not let the model alter details.\n- Generate different usage scenes per marketing channel.\n- Inspect for garbled text or unrealistic details.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 23,
+   "category": {
+    "ar": "برمجة",
+    "en": "Coding",
+    "es": "Programación",
+    "fr": "Programmation"
+   },
+   "icon": "⚙️",
+   "title": {
+    "ar": "هندسة الأوامر: دليل شامل للمحترفين",
+    "en": "Prompt Engineering: Complete Guide for Professionals",
+    "es": "Ingeniería de prompts: Guía completa para profesionales",
+    "fr": "Ingénierie des prompts: Guide complet pour les professionnels"
+   },
+   "excerpt": {
+    "ar": "كل ما تحتاج معرفته عن هندسة الأوامر للحصول على أفضل النتائج.",
+    "en": "Everything you need to know about prompt engineering to get the best results.",
+    "es": "Todo lo que necesitas saber sobre ingeniería de prompts para obtener los mejores resultados.",
+    "fr": "Tout ce que vous devez savoir sur l'ingénierie des prompts pour obtenir les meilleurs résultats."
+   },
+   "date": "5 نوفمبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "كل ما تحتاج معرفته عن هندسة الأوامر للحصول على أفضل النتائج.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «هندسة الأوامر: دليل شامل للمحترفين» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- عامل الأمر كمواصفة عمل: هدف، مدخلات، مخرجات، معايير جودة.\n- استخدم أمثلة جيدة وسيئة لتحديد حدود الناتج المطلوب.\n- قسّم المهام المعقدة إلى سلسلة خطوات يتحقق كل منها.\n- وثّق نسخ أوامرك وقارن النتائج عند كل تعديل.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Everything you need to know about prompt engineering to get the best results.\n\n## Why this matters\n\"Prompt Engineering: Complete Guide for Professionals\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Treat a prompt as a work spec: goal, inputs, outputs, quality bar.\n- Use good and bad examples to bound the desired output.\n- Split complex tasks into verifiable steps.\n- Version your prompts and compare results after each change.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 24,
+   "category": {
+    "ar": "برمجة",
+    "en": "Coding",
+    "es": "Programación",
+    "fr": "Programmation"
+   },
+   "icon": "⚠️",
+   "title": {
+    "ar": "10 أخطاء شائعة في هندسة الأوامر وكيف تتجنبها",
+    "en": "10 Common Prompt Engineering Mistakes and How to Avoid Them",
+    "es": "10 errores comunes en la ingeniería de prompts y cómo evitarlos",
+    "fr": "10 erreurs courantes en ingénierie des prompts et comment les éviter"
+   },
+   "excerpt": {
+    "ar": "تعرف على الأخطاء التي تقلل جودة أوامرك وكيفية إصلاحها.",
+    "en": "Learn about the mistakes that reduce your prompt quality and how to fix them.",
+    "es": "Aprende sobre los errores que reducen la calidad de tus prompts y cómo solucionarlos.",
+    "fr": "Découvrez les erreurs qui réduisent la qualité de vos prompts et comment les corriger."
+   },
+   "date": "28 أكتوبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "تعرف على الأخطاء التي تقلل جودة أوامرك وكيفية إصلاحها.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «10 أخطاء شائعة في هندسة الأوامر وكيف تتجنبها» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- تجنب الغموض: حدد الجمهور والطول والنبرة بدل طلب عام.\n- لا تطلب كل شيء في أمر واحد؛ قسّم المهمة.\n- أعطِ أمثلة على الناتج المطلوب بدل وصفه فقط.\n- راجع الحقائق والأرقام دائماً قبل النشر أو الاعتماد.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Learn about the mistakes that reduce your prompt quality and how to fix them.\n\n## Why this matters\n\"10 Common Prompt Engineering Mistakes and How to Avoid Them\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Avoid vagueness: specify audience, length, and tone.\n- Do not ask for everything in one prompt; split the task.\n- Give examples of the desired output, not only a description.\n- Always verify facts and numbers before publishing.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 25,
+   "category": {
+    "ar": "أعمال",
+    "en": "Business",
+    "es": "Negocios",
+    "fr": "Affaires"
+   },
+   "icon": "💰",
+   "title": {
+    "ar": "كيف تبيع أوامر الذكاء الاصطناعي وتكسب المال",
+    "en": "How to Sell AI Prompts and Make Money",
+    "es": "Cómo vender prompts de IA y ganar dinero",
+    "fr": "Comment vendre des prompts d'IA et gagner de l'argent"
+   },
+   "excerpt": {
+    "ar": "دليل عملي لبيع أوامر الذكاء الاصطناعي وكسب دخل من إبداعاتك.",
+    "en": "A practical guide to selling AI prompts and earning income from your creations.",
+    "es": "Una guía práctica para vender prompts de IA y ganar ingresos de tus creaciones.",
+    "fr": "Un guide pratique pour vendre des prompts d'IA et gagner un revenu de vos créations."
+   },
+   "date": "20 أكتوبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "دليل عملي لبيع أوامر الذكاء الاصطناعي وكسب دخل من إبداعاتك.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «كيف تبيع أوامر الذكاء الاصطناعي وتكسب المال» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- اختر مجالاً تعرفه وتستطيع تقييم جودة الناتج فيه.\n- اعرض عينات مجانية تثبت النتيجة قبل طلب الشراء.\n- صف المنتج بصدق: ما يشمله، لمن يناسب، وما حدوده.\n- ابنِ سمعة بتحديث المنتج والرد على ملاحظات المشترين.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "A practical guide to selling AI prompts and earning income from your creations.\n\n## Why this matters\n\"How to Sell AI Prompts and Make Money\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Choose a field you know well enough to judge output quality.\n- Show free samples that prove the result before asking for payment.\n- Describe the product honestly: contents, audience, limits.\n- Build reputation by updating the product and answering feedback.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 26,
+   "category": {
+    "ar": "أعمال",
+    "en": "Business",
+    "es": "Negocios",
+    "fr": "Affaires"
+   },
+   "icon": "🚀",
+   "title": {
+    "ar": "كيف تبدأ مشروعك الجانبي باستخدام الذكاء الاصطناعي",
+    "en": "How to Start Your Side Project Using AI",
+    "es": "Cómo iniciar tu proyecto secundario usando IA",
+    "fr": "Comment démarrer votre projet parallèle en utilisant l'IA"
+   },
+   "excerpt": {
+    "ar": "أفكار عملية لتحويل مهاراتك في الذكاء الاصطناعي إلى مصدر دخل إضافي.",
+    "en": "Practical ideas to turn your AI skills into an additional income source.",
+    "es": "Ideas prácticas para convertir tus habilidades de IA en una fuente de ingresos adicional.",
+    "fr": "Des idées pratiques pour transformer vos compétences en IA en une source de revenus supplémentaire."
+   },
+   "date": "15 أكتوبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "أفكار عملية لتحويل مهاراتك في الذكاء الاصطناعي إلى مصدر دخل إضافي.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «كيف تبدأ مشروعك الجانبي باستخدام الذكاء الاصطناعي» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- اختر مشكلة صغيرة تستطيع إطلاق حلها خلال أسابيع لا شهور.\n- استخدم الذكاء الاصطناعي للمسودات والبحث، واحتفظ بالقرار لك.\n- تحدث مع مستخدمين محتملين قبل بناء مزايا كثيرة.\n- حدد مؤشر نجاح واحداً وراجعه أسبوعياً.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Practical ideas to turn your AI skills into an additional income source.\n\n## Why this matters\n\"How to Start Your Side Project Using AI\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Pick a small problem you can launch a solution for in weeks.\n- Use AI for drafts and research, keep decisions yours.\n- Talk to potential users before building many features.\n- Choose one success metric and review it weekly.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 27,
+   "category": {
+    "ar": "تسويق",
+    "en": "Marketing",
+    "es": "Marketing",
+    "fr": "Marketing"
+   },
+   "icon": "🎥",
+   "title": {
+    "ar": "نمو قناة يوتيوب باستخدام الذكاء الاصطناعي",
+    "en": "Grow Your YouTube Channel Using AI",
+    "es": "Haz crecer tu canal de YouTube usando IA",
+    "fr": "Développez votre chaîne YouTube en utilisant l'IA"
+   },
+   "excerpt": {
+    "ar": "استراتيجيات ذكية لزيادة المشتركين والمشاهدات باستخدام الذكاء الاصطناعي.",
+    "en": "Smart strategies to increase subscribers and views using AI.",
+    "es": "Estrategias inteligentes para aumentar suscriptores y vistas usando IA.",
+    "fr": "Stratégies intelligentes pour augmenter les abonnés et les vues en utilisant l'IA."
+   },
+   "date": "10 أكتوبر 2025",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "استراتيجيات ذكية لزيادة المشتركين والمشاهدات باستخدام الذكاء الاصطناعي.\n\n## لماذا يهم هذا الموضوع؟\nموضوع «نمو قناة يوتيوب باستخدام الذكاء الاصطناعي» يهم كل من يستخدم الذكاء الاصطناعي في عمله أو تعلمه، لأن الفرق بين نتيجة عادية ونتيجة مفيدة غالباً ليس في الأداة نفسها، بل في وضوح الهدف وطريقة التجربة والمراجعة. هذا المقال يلخص خطوات عملية تستطيع تطبيقها اليوم، دون مبالغة أو وعود غير موثقة.\n\n## خطوات عملية\n- اختر موضوع قناة واضحاً وجمهوراً محدداً قبل الإنتاج.\n- استخدم الذكاء الاصطناعي للأفكار والعناوين والمسودات، لا للصوت كاملاً.\n- حافظ على إيقاع نشر تستطيع الاستمرار عليه.\n- حلّل الاحتفاظ بالمشاهدة وحسّن أول 30 ثانية.\n\n## أخطاء شائعة يجب تجنبها\n- الاعتماد على أول نتيجة دون مراجعة أو مقارنة ببدائل.\n- إدخال بيانات حساسة أو كلمات مرور في أدوات الذكاء الاصطناعي.\n- تصديق الأرقام والمراجع التي يذكرها النموذج دون التحقق من مصدر مستقل.\n- شراء اشتراكات كثيرة قبل إثبات الحاجة في عمل حقيقي.\n\n## خلاصة وتطبيق فوري\nاختر خطوة واحدة من الخطوات السابقة وطبّقها اليوم على مهمة حقيقية، ثم دوّن ما نجح وما لم ينجح. يمكنك تحسين أوامرك مجاناً في Prompt Lab على الموقع، وتحميل موارد إضافية من المكتبة المجانية، ومتابعة مقالات أخرى في المدونة لبناء مهارة متراكمة بدل معلومات متفرقة.",
+    "en": "Smart strategies to increase subscribers and views using AI.\n\n## Why this matters\n\"Grow Your YouTube Channel Using AI\" matters to anyone using AI at work or in learning, because the gap between an average result and a useful one is usually not the tool itself, but a clear goal, structured experimentation, and honest review. This article summarises practical steps you can apply today, without hype or unverified promises.\n\n## Practical steps\n- Choose a clear channel topic and audience before producing.\n- Use AI for ideas, titles, and drafts, not your whole voice.\n- Keep a publishing rhythm you can sustain.\n- Analyse watch retention and improve the first 30 seconds.\n\n## Common mistakes to avoid\n- Accepting the first result without review or alternatives.\n- Entering sensitive data or passwords into AI tools.\n- Trusting numbers and references from a model without an independent source.\n- Buying many subscriptions before proving the need in real work.\n\n## Summary and immediate action\nPick one step above and apply it today to a real task, then note what worked and what did not. You can improve prompts for free in Prompt Lab on this site, download more resources from the free library, and keep building skill through the blog instead of collecting scattered tips."
+   }
+  },
+  {
+   "id": 28,
+   "category": {
+    "ar": "أدوات عملية",
+    "en": "Practical Tools",
+    "es": "Herramientas Prácticas",
+    "fr": "Outils Pratiques"
+   },
+   "icon": "🎬",
+   "title": {
+    "ar": "10 أوامر مجانية تبدأ بها مع الذكاء الاصطناعي",
+    "en": "10 Free Prompts to Start Using AI",
+    "es": "10 prompts gratuitos para empezar con la IA",
+    "fr": "10 prompts gratuits pour commencer avec l’IA"
+   },
+   "excerpt": {
+    "ar": "شاهد الفيديو التعريفي، جرّب الأوامر العشرة، وحوّل الفكرة الخام إلى نتيجة أوضح في Prompt Lab.",
+    "en": "Watch the intro, try ten practical prompts, and turn a rough idea into a clearer result in Prompt Lab.",
+    "es": "Mira el vídeo, prueba diez prompts prácticos y convierte una idea en un resultado más claro.",
+    "fr": "Regardez la vidéo, testez dix prompts pratiques et transformez une idée brute en résultat plus clair."
+   },
+   "date": "9 نوفمبر 2026",
+   "author": "MindWeave Team",
+   "video": "assets/mindweave-ad-vertical.mp4",
+   "content": {
+    "ar": "# ابدأ من النتيجة لا من الأداة\n\nإذا كنت تفتح ChatGPT ولا تعرف ماذا تكتب، فالمشكلة غالبًا ليست في الأداة بل في صياغة الطلب. ابدأ بتحديد النتيجة التي تريدها، ثم أضف السياق والقيود ومعايير الجودة.\n\n## 1. حوّل الفكرة الخام إلى أمر واضح\n\nبدلًا من كتابة: «اكتب شيئًا عن التسويق»، اذكر الجمهور والهدف والقناة والنبرة والنتيجة المطلوبة. كل معلومة مفيدة تقلل التخمين وتزيد قابلية استخدام النتيجة.\n\n## 2. جرّب ثم حسّن\n\nاستخدم Prompt Lab لتوليد نسخة أولى، ثم اطلب من الأداة نقدها واقتراح تحسينات. لا تبحث عن أمر مثالي من المحاولة الأولى؛ ابنِه على مراحل.\n\n## 3. استخدم الأوامر المجانية\n\nابدأ من [صفحة الحملة المجانية](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts)، ثم جرّب النتيجة في Prompt Lab.\n\n### الخلاصة\n\nأفضل أمر هو الذي يشرح النتيجة والسياق والقيود بوضوح. ابدأ بأمر واحد اليوم، قِس النتيجة، ثم عدّل ما لم يعمل.\n\n## تطبيق عملي\n- اختر فكرة واحدة من هذا المقال وطبّقها اليوم على مهمة حقيقية.\n- دوّن النتيجة وما تعلمته، ثم عدّل الأمر أو الطريقة في المرة التالية.\n- جرّب تحسين أوامرك في Prompt Lab وحمّل موارد إضافية من المكتبة المجانية.",
+    "en": "# Start With the Outcome\n\nDefine the outcome, then add context, constraints, and quality criteria.\n\n## 1. Turn a rough idea into a clear prompt\n\nSpecify the audience, goal, channel, tone, and desired result.\n\n## 2. Test and improve\n\nUse Prompt Lab to create a first draft, then ask the tool to critique and improve it.\n\n## 3. Start with the free prompts\n\nVisit the [free campaign](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts), then test the result in Prompt Lab.\n\n### Summary\n\nStart with one prompt today and improve it from the result.\n\n## Practical application\n- Pick one idea from this article and apply it today to a real task.\n- Note the result and what you learned, then adjust the prompt or method next time.\n- Improve prompts in Prompt Lab and download more from the free library.",
+    "es": "# Empieza por el resultado\n\nDefine el resultado, añade contexto y restricciones, y prueba una primera versión en Prompt Lab.\n\n## 1. Convierte una idea en un prompt claro\n\nEspecifica público, objetivo, canal, tono y resultado esperado.\n\n## 2. Prueba y mejora\n\nPide una crítica y una versión mejorada después del primer resultado.\n\n## 3. Comienza con los prompts gratuitos\n\nVisita la [campaña gratuita](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts).",
+    "fr": "# Commencez par le résultat\n\nDéfinissez le résultat, ajoutez le contexte et les contraintes, puis testez une première version dans Prompt Lab.\n\n## 1. Transformez une idée en prompt clair\n\nPrécisez le public, l’objectif, le canal, le ton et le résultat attendu.\n\n## 2. Testez et améliorez\n\nDemandez une critique et une version améliorée.\n\n## 3. Commencez avec les prompts gratuits\n\nVisitez la [campagne gratuite](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts)."
+   }
+  },
+  {
+   "id": 29,
+   "category": {
+    "ar": "إنتاجية",
+    "en": "Productivity",
+    "es": "Productividad",
+    "fr": "Productivité"
+   },
+   "icon": "🗂️",
+   "title": {
+    "ar": "كيف تبني مكتبة أوامر شخصية توفر وقتك كل يوم",
+    "en": "How to Build a Personal Prompt Library That Saves Time",
+    "es": "Cómo crear una biblioteca personal de prompts que ahorra tiempo",
+    "fr": "Comment créer une bibliothèque de prompts personnelle qui fait gagner du temps"
+   },
+   "excerpt": {
+    "ar": "طريقة عملية لتنظيم أوامرك المتكررة وتحويلها إلى مكتبة سهلة الاستخدام داخل سير عملك.",
+    "en": "A practical method for organizing recurring prompts into a reusable workflow.",
+    "es": "Un método práctico para organizar prompts recurrentes en un flujo reutilizable.",
+    "fr": "Une méthode pratique pour organiser les prompts récurrents dans un flux réutilisable."
+   },
+   "date": "10 نوفمبر 2026",
+   "author": "MindWeave Team",
+   "video": "assets/mindweave-ad-vertical.mp4",
+   "content": {
+    "ar": "# ابنِ مكتبتك بدل إعادة الكتابة من الصفر\n\nإذا كنت تكرر نفس الطلبات في العمل أو الدراسة أو صناعة المحتوى، فالحل ليس حفظها في محادثات متفرقة. أنشئ مكتبة صغيرة تحتوي على أوامر واضحة، مصنفة حسب المهمة، وقابلة للتعديل مع الوقت.\n\n## 1. ابدأ بالمهام المتكررة\n\nاكتب قائمة بالمهام التي تنفذها أكثر من مرة: تلخيص نص، كتابة منشور، مراجعة رسالة، إعداد أفكار، أو تحويل ملاحظات إلى خطة. اختر مهمة واحدة وابدأ بها بدل محاولة تنظيم كل شيء دفعة واحدة.\n\n## 2. استخدم بطاقة ثابتة لكل أمر\n\nاجعل لكل أمر أربعة أجزاء: الدور المطلوب، السياق، النتيجة المتوقعة، والقيود. اترك مكانًا واضحًا للمتغيرات مثل الجمهور، طول النص، اللغة، والنبرة.\n\n## 3. سمِّ الأمر بطريقة تساعدك على العثور عليه\n\nاستخدم أسماء عملية مثل: «تسويق/منشور إطلاق» أو «عملاء/تلخيص مقابلة». الاسم الجيد يصف الاستخدام، وليس الأداة التي ستشغله.\n\n## 4. راجع النتيجة بعد كل استخدام\n\nأضف ملاحظة قصيرة: ما الذي نجح؟ وما الذي احتاج إلى تعديل؟ بعد عدة استخدامات ستصبح لديك نسخة أفضل مبنية على تجربتك الفعلية، لا على التخمين.\n\n## 5. جرّب قالبًا جاهزًا ثم خصصه\n\nيمكنك البدء من [العرض المجاني](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts)، ثم تعديل الأمر في [Prompt Lab](prompt-lab.html?utm_source=blog&utm_medium=owned&utm_campaign=prompt_lab) ليتناسب مع مهمتك.\n\n### الخلاصة\n\nالمكتبة المفيدة ليست مجموعة طويلة من الأوامر؛ إنها مجموعة صغيرة يسهل العثور عليها وتتحسن مع الاستخدام. اختر مهمة متكررة اليوم، أنشئ لها بطاقة واحدة، واختبرها قبل إضافة المزيد.\n\n## تطبيق عملي\n- اختر فكرة واحدة من هذا المقال وطبّقها اليوم على مهمة حقيقية.\n- دوّن النتيجة وما تعلمته، ثم عدّل الأمر أو الطريقة في المرة التالية.\n- جرّب تحسين أوامرك في Prompt Lab وحمّل موارد إضافية من المكتبة المجانية.",
+    "en": "# Build a library instead of starting over\n\nIf you repeat the same requests at work, school, or in content creation, keep them in a small reusable library organized by task.\n\n## 1. Start with recurring tasks\n\nList the tasks you repeat most often, then choose one to organize first.\n\n## 2. Use a consistent card\n\nGive every prompt a role, context, expected output, and constraints, with clear variables for audience, length, language, and tone.\n\n## 3. Name prompts by their use\n\nNames such as “Marketing/launch post” are easier to find than names based on a tool.\n\n## 4. Improve after each use\n\nRecord what worked and what needed adjustment. Your library will improve through real use.\n\n## 5. Start with a template\n\nTry the [free offer](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts), then customize it in [Prompt Lab](prompt-lab.html?utm_source=blog&utm_medium=owned&utm_campaign=prompt_lab).\n\n### Summary\n\nA useful library is small, searchable, and improved over time.\n\n## Practical application\n- Pick one idea from this article and apply it today to a real task.\n- Note the result and what you learned, then adjust the prompt or method next time.\n- Improve prompts in Prompt Lab and download more from the free library.",
+    "es": "# Crea una biblioteca en lugar de empezar de cero\n\nOrganiza las solicitudes que repites en una biblioteca pequeña y reutilizable.\n\n## 1. Empieza con tareas repetitivas\n\nElige una tarea que hagas con frecuencia y documenta primero esa.\n\n## 2. Usa una estructura constante\n\nIncluye rol, contexto, resultado esperado, restricciones y variables claras.\n\n## 3. Mejora después de cada uso\n\nAnota qué funcionó y qué debes ajustar.\n\nEmpieza con la [oferta gratuita](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts) y personalízala en [Prompt Lab](prompt-lab.html?utm_source=blog&utm_medium=owned&utm_campaign=prompt_lab).",
+    "fr": "# Créez une bibliothèque au lieu de recommencer\n\nOrganisez les demandes récurrentes dans une petite bibliothèque réutilisable.\n\n## 1. Commencez par les tâches répétitives\n\nChoisissez une tâche fréquente et documentez-la d’abord.\n\n## 2. Utilisez une structure constante\n\nAjoutez le rôle, le contexte, le résultat attendu, les contraintes et les variables.\n\n## 3. Améliorez après chaque utilisation\n\nNotez ce qui fonctionne et ce qui doit être ajusté.\n\nCommencez avec l’[offre gratuite](campaign-free-prompts.html?utm_source=blog&utm_medium=owned&utm_campaign=free_prompts) et personnalisez-la dans [Prompt Lab](prompt-lab.html?utm_source=blog&utm_medium=owned&utm_campaign=prompt_lab)."
+   }
+  },
+  {
+   "id": 30,
+   "category": {
+    "ar": "هندسة الأوامر",
+    "en": "Prompt Engineering",
+    "es": "Ingeniería de prompts",
+    "fr": "Ingénierie des prompts"
+   },
+   "icon": "🧩",
+   "title": {
+    "ar": "من الفكرة إلى أمر واضح: دليل عملي باستخدام Prompt Lab",
+    "en": "From Idea to a Clear Prompt: A Practical Prompt Lab Guide",
+    "es": "De la idea a un prompt claro: guía práctica con Prompt Lab",
+    "fr": "De l’idée au prompt clair : guide pratique avec Prompt Lab"
+   },
+   "excerpt": {
+    "ar": "تعلّم كيف تحدد المهمة والجمهور وشكل الناتج والقيود قبل إرسال الأمر إلى نموذج الذكاء الاصطناعي.",
+    "en": "Learn how to define the task, audience, output format, and constraints before sending a prompt to an AI model.",
+    "es": "Aprende a definir la tarea, la audiencia, el formato y las restricciones antes de enviar un prompt a un modelo de IA.",
+    "fr": "Définissez la tâche, l’audience, le format et les contraintes avant d’envoyer un prompt à un modèle d’IA."
+   },
+   "date": "13 نوفمبر 2026",
+   "author": "MindWeave Team",
+   "content": {
+    "ar": "ابدأ بالنتيجة التي تريدها، وليس بالأداة التي ستستخدمها. كلما كان الهدف واضحًا، أصبح من الأسهل على النموذج اقتراح إجابة قابلة للاستخدام.\n\n## 1. حدد المهمة\nاكتب فعلًا واضحًا مثل: لخّص، قارن، خطط، اشرح، أو أنشئ. تجنب الطلبات العامة التي لا تحدد ما الذي يجب أن يحدث في النهاية.\n\n## 2. عرّف الجمهور\nاذكر لمن ستُستخدم النتيجة. قد تختلف الإجابة جذريًا إذا كان الجمهور طالبًا أو عميلًا أو فريقًا تقنيًا.\n\n## 3. اختر شكل الناتج\nاطلب عناوين، خطوات، جدولًا، أو JSON عندما تحتاج إلى نتيجة منظمة. تحديد الشكل يقلل إعادة التنسيق بعد انتهاء النموذج.\n\n## 4. أضف قيود الجودة\nاذكر اللغة والطول والنبرة وما يجب تجنبه. اجعل القيود قابلة للمراجعة، مثل: استخدم خمس خطوات، دون ادعاءات غير موثقة.\n\n## 5. راجع ثم حسّن\nاستخدم Prompt Lab لجمع هذه العناصر في مسودة واحدة، ثم راجع النتيجة قبل نسخها إلى سير عملك. لا تضع كلمات مرور أو بيانات شخصية أو معلومات سرية داخل الأمر.\n\n### قالب سريع\nالمهمة: [ما الذي تريد إنجازه]\nالجمهور: [لمن النتيجة]\nشكل الناتج: [الهيكل المطلوب]\nالقيود: [اللغة والطول والجودة]\nالمسودة: [فكرتك الأولية]\n\nالجودة لا تأتي من طول الأمر، بل من وضوح الهدف والسياق ومعايير النتيجة.\n\n## تطبيق عملي\n- اختر فكرة واحدة من هذا المقال وطبّقها اليوم على مهمة حقيقية.\n- دوّن النتيجة وما تعلمته، ثم عدّل الأمر أو الطريقة في المرة التالية.\n- جرّب تحسين أوامرك في Prompt Lab وحمّل موارد إضافية من المكتبة المجانية.",
+    "en": "Start with the result you want, not with the tool you plan to use. A clear goal makes it easier for a model to produce an answer you can use.\n\n## 1. Define the task\nUse a clear action such as summarize, compare, plan, explain, or create. Avoid broad requests that do not define the desired outcome.\n\n## 2. Define the audience\nState who will use the result. A student, customer, and technical team may need very different answers.\n\n## 3. Choose the output format\nAsk for headings, steps, a table, or JSON when you need a structured result.\n\n## 4. Add quality constraints\nSpecify language, length, tone, and what to avoid. Make constraints reviewable, such as five steps and no unsupported claims.\n\n## 5. Review and improve\nUse Prompt Lab to combine these elements into one draft, then review the result before using it. Never include passwords, personal data, or confidential information.\n\nA strong prompt is not necessarily long. It is clear about the goal, context, and quality standard.\n\n## Practical application\n- Pick one idea from this article and apply it today to a real task.\n- Note the result and what you learned, then adjust the prompt or method next time.\n- Improve prompts in Prompt Lab and download more from the free library."
+   }
+  }
+ ]
 }

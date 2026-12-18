@@ -63,6 +63,7 @@
     .spinner { width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.1); border-top-color: var(--bg); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
+  <script src="config.js?v=20261218"></script>
 </head>
 <body>
   <nav>
@@ -139,7 +140,7 @@
             <div class="result-actions"><button id="copyBtn" type="button">نسخ النتيجة</button><button id="retryBtn" type="button">إعادة التحسين</button><button id="saveResultBtn" type="button">حفظ النتيجة</button><button id="shareResultBtn" type="button">مشاركة</button></div>
             </div>
           <div id="placeholderText" style="color: var(--text-muted); text-align: center; padding: 4rem 0;">
-            اضغط على "حسّن الأمر" لرؤية السحر هنا ✨
+            اكتب مسودتك واضغط «حسّن الأمر الآن» لتظهر النتيجة هنا
           </div>
         </div>
       </div>
@@ -278,9 +279,20 @@
         if (window.mwTrack) window.mwTrack('prompt_workbench_run', { task: taskSelect.value || 'custom', output_format: formatSelect.value });
         draftStatus.textContent = 'تم تحسين الأمر بنجاح. يمكنك نسخه أو تعديل المسودة.';
       } catch (error) {
-        resultContent.textContent = error.message || 'تعذر تحسين الأمر حالياً.';
-        resultArea.style.display = 'block';
-        draftStatus.textContent = 'تعذر الاتصال بخدمة التحسين. حاول مرة أخرى.';
+        const local = window.MW_CONFIG && window.MW_CONFIG.localPromptEnhance;
+        if (local) {
+          resultContent.textContent = local(rawPrompt, document.documentElement.lang || 'ar', {
+            task: taskSelect.value, audience: audienceInput.value.trim(),
+            format: formatSelect.value, constraints: constraintsInput.value.trim()
+          });
+          resultArea.style.display = 'block';
+          resultMeta.textContent = 'تم إنشاء نسخة محلية في متصفحك لأن خدمة التحسين غير متاحة حالياً.';
+          draftStatus.textContent = 'النتيجة جاهزة محلياً. يمكنك نسخها أو تعديل المسودة.';
+        } else {
+          resultContent.textContent = error.message || 'تعذر تحسين الأمر حالياً.';
+          resultArea.style.display = 'block';
+          draftStatus.textContent = 'تعذر الاتصال بخدمة التحسين. حاول مرة أخرى.';
+        }
       } finally {
         testBtn.innerHTML = '⚗️ حسّن الأمر الآن';
         testBtn.disabled = false;
@@ -315,7 +327,7 @@
       } catch (_) { draftStatus.textContent = 'تم إلغاء المشاركة أو تعذر تنفيذها.'; }
     });
   </script>
-  <script src="ai-assistant.js?v=20260812-1"></script>
-  <script src="analytics.js?v=20261113"></script>
+  <script src="ai-assistant.js?v=20261218"></script>
+  <script src="analytics.js?v=20261218"></script>
 </body>
 </html>

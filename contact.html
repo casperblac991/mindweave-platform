@@ -21,8 +21,9 @@
     .form-group { margin-bottom: 1.5rem; }
     label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); }
     input, textarea { width: 100%; padding: 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: white; font-family: inherit; }
-    .btn-submit { width: 100%; background: var(--primary); color: var(--bg); padding: 1rem; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 1rem; }
+    .field-error { display:none; color:#ff8a8a; font-size:.85rem; margin-top:.4rem; } input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color:#ff8a8a; } .form-status { display:none; margin-top:1rem; padding:1rem; border-radius:12px; border:1px solid var(--border); background:rgba(0,212,255,.06); } .btn-submit { width: 100%; background: var(--primary); color: var(--bg); padding: 1rem; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 1rem; }
   </style>
+  <script src="config.js?v=20261218"></script>
 </head>
 <body>
   <nav>
@@ -35,23 +36,93 @@
       <p>يسعدنا سماع استفساراتك واقتراحاتك</p>
     </div>
 
-    <form class="contact-form">
+    <form class="contact-form" id="contactForm" novalidate>
       <div class="form-group">
-        <label>الاسم الكامل</label>
-        <input type="text" placeholder="أدخل اسمك هنا">
+        <label for="contactName">الاسم الكامل</label>
+        <input type="text" id="contactName" name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="أدخل اسمك هنا" aria-describedby="errName">
+        <p class="field-error" id="errName" role="alert"></p>
       </div>
       <div class="form-group">
-        <label>البريد الإلكتروني</label>
-        <input type="email" placeholder="example@mail.com">
+        <label for="contactEmail">البريد الإلكتروني</label>
+        <input type="email" id="contactEmail" name="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="example@mail.com" aria-describedby="errEmail">
+        <p class="field-error" id="errEmail" role="alert"></p>
       </div>
       <div class="form-group">
-        <label>الرسالة</label>
-        <textarea rows="5" placeholder="كيف يمكننا مساعدتك؟"></textarea>
+        <label for="contactMessage">الرسالة</label>
+        <textarea id="contactMessage" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="كيف يمكننا مساعدتك؟ اذكر تفاصيل الطلب إن وجد." aria-describedby="errMessage"></textarea>
+        <p class="field-error" id="errMessage" role="alert"></p>
       </div>
-      <button type="submit" class="btn-submit">إرسال الرسالة</button>
+      <button type="submit" class="btn-submit">تحقق وتجهيز الرسالة</button>
+      <div class="form-status" id="contactStatus" role="status" aria-live="polite"></div>
     </form>
+    <p style="text-align:center;margin-top:1.5rem;color:var(--text-muted)">أو تواصل مباشرة عبر <a href="https://www.instagram.com/saidchaik2/" target="_blank" rel="noopener" style="color:var(--primary)">إنستغرام @saidchaik2</a> · <a href="https://www.facebook.com/profile.php?id=100029434160376" target="_blank" rel="noopener" style="color:var(--primary)">فيسبوك</a></p>
+  <script>
+    (function () {
+      var form = document.getElementById('contactForm');
+      var fields = {
+        name: { el: document.getElementById('contactName'), err: document.getElementById('errName'),
+          test: function (v) { return v.trim().length >= 2 && v.trim().length <= 80; },
+          msg: 'أدخل اسماً من حرفين على الأقل.' },
+        email: { el: document.getElementById('contactEmail'), err: document.getElementById('errEmail'),
+          test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+          msg: 'أدخل بريداً إلكترونياً صحيحاً مثل example@mail.com.' },
+        message: { el: document.getElementById('contactMessage'), err: document.getElementById('errMessage'),
+          test: function (v) { return v.trim().length >= 10 && v.trim().length <= 2000; },
+          msg: 'اكتب رسالة من 10 أحرف على الأقل حتى نفهم طلبك.' }
+      };
+      function validate(key) {
+        var f = fields[key], ok = f.test(f.el.value);
+        f.el.setAttribute('aria-invalid', String(!ok));
+        f.err.textContent = ok ? '' : f.msg;
+        f.err.style.display = ok ? 'none' : 'block';
+        return ok;
+      }
+      Object.keys(fields).forEach(function (key) {
+        fields[key].el.addEventListener('input', function () { validate(key); });
+        fields[key].el.addEventListener('blur', function () { validate(key); });
+      });
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var keys = Object.keys(fields);
+        var firstBad = null;
+        keys.forEach(function (key) { if (!validate(key) && !firstBad) firstBad = fields[key].el; });
+        var status = document.getElementById('contactStatus');
+        if (firstBad) {
+          status.style.display = 'block';
+          status.textContent = 'راجع الحقول المعلّمة بالأحمر ثم حاول مرة أخرى.';
+          firstBad.focus();
+          return;
+        }
+        var payload = {
+          name: fields.name.el.value.trim(),
+          email: fields.email.el.value.trim().toLowerCase(),
+          message: fields.message.el.value.trim(),
+          savedAt: new Date().toISOString()
+        };
+        try {
+          var queue = JSON.parse(localStorage.getItem('mw_contact_queue') || '[]');
+          queue.push(payload);
+          localStorage.setItem('mw_contact_queue', JSON.stringify(queue.slice(-20)));
+        } catch (e) { /* storage optional */ }
+        var text = 'الاسم: ' + payload.name + '\nالبريد: ' + payload.email + '\nالرسالة: ' + payload.message;
+        status.style.display = 'block';
+        status.innerHTML = '';
+        var p = document.createElement('p');
+        p.textContent = 'تم التحقق من بياناتك وحفظ نسخة من الرسالة على جهازك. لإرسالها فعلياً، انسخها وأرسلها عبر إنستغرام أو فيسبوك من الروابط أسفل النموذج، وسنرد على بريدك المذكور.';
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'btn-submit'; btn.style.marginTop = '.75rem';
+        btn.textContent = 'نسخ الرسالة';
+        btn.addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { btn.textContent = 'تم النسخ ✓'; });
+        });
+        status.append(p, btn);
+        form.reset();
+        keys.forEach(function (key) { fields[key].el.removeAttribute('aria-invalid'); });
+      });
+    })();
+  </script>
   </main>
-  <script src="ai-assistant.js?v=20260812-1"></script>
-  <script src="analytics.js?v=20261113"></script>
+  <script src="ai-assistant.js?v=20261218"></script>
+  <script src="analytics.js?v=20261218"></script>
 </body>
 </html>

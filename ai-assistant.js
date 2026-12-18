@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const language = document.documentElement.lang || 'ar';
+  const language = (window.MW_CONFIG && window.MW_CONFIG.currentLang()) || document.documentElement.lang || 'ar';
   const copy = {
     ar: { title: 'مساعد MindWeave', subtitle: 'اسأل عن المنتجات والمكتبة وبرنامج المبدعين.', placeholder: 'اكتب سؤالك…', send: 'إرسال', greeting: 'مرحباً، كيف أساعدك في استكشاف MindWeave اليوم؟', loading: 'جارٍ التفكير…', unavailable: 'المساعد غير متاح مؤقتاً. تستطيع متابعة استكشاف المنصة بشكل طبيعي.', clear: 'مسح المحادثة', close: 'إغلاق', open: 'مساعد MindWeave' },
     en: { title: 'MindWeave Assistant', subtitle: 'Ask about products, the library, or the creator program.', placeholder: 'Ask a question…', send: 'Send', greeting: 'Hello! How can I help you explore MindWeave today?', loading: 'Thinking…', unavailable: 'The assistant is temporarily unavailable. You can keep exploring the platform normally.', clear: 'Clear chat', close: 'Close', open: 'MindWeave Assistant' },
@@ -86,19 +86,29 @@
     setBusy(true);
     const pending = addMessage('assistant', text.loading, 'status');
     try {
-      const response = await fetch('/api/assistant', {
+      const response = await fetch((window.ENV && window.ENV.ASSISTANT_ENDPOINT) || '/api/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: question, language, history: priorHistory }),
       });
       const data = await response.json().catch(() => ({}));
-      pending.remove();
       if (!response.ok || !data.answer) throw new Error(data.message || text.unavailable);
+      pending.remove();
       history.push({ role: 'assistant', content: data.answer });
       saveHistory();
       addMessage('assistant', data.answer);
     } catch (error) {
-      pending.textContent = error.message || text.unavailable;
+      // Client-side fallback: the bot always answers, even offline or when
+      // the server AI is not configured.
+      const local = window.MW_CONFIG && window.MW_CONFIG.localAssistantAnswer;
+      const answer = local ? local(question, language)
+        : (language === 'ar'
+          ? 'أقدر أوجهك داخل MindWeave: المتجر store.html، المكتبة المجانية library.html، Prompt Lab في prompt-lab.html، والمدونة blog.html.'
+          : 'I can point you around MindWeave: store.html, library.html, prompt-lab.html, and blog.html.');
+      pending.remove();
+      history.push({ role: 'assistant', content: answer });
+      saveHistory();
+      addMessage('assistant', answer);
     } finally { setBusy(false); input.focus(); }
   });
 
