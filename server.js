@@ -229,13 +229,15 @@ function weaverAssistantPolicy(language) {
 async function callAi(messages, language, knowledge, site = 'mindweave') {
   let lastError;
   for (const model of modelCandidates()) {
-    const response = await fetch(`${config.openaiBase}/chat/completions`, {
+    let response;
+    try {
+    response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${config.openaiApiKey}`,
         'Content-Type': 'application/json',
       },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(25000),
       body: JSON.stringify({
         model,
         temperature: 0.35,
@@ -258,6 +260,11 @@ async function callAi(messages, language, knowledge, site = 'mindweave') {
     const answer = normaliseText(data?.choices?.[0]?.message?.content, 5000);
     if (answer) return answer;
     lastError = new Error('AI provider returned an empty answer');
+    } catch (error) {
+      lastError = error;
+      console.error('AI model request failed, trying next candidate:', { model, message: error.message });
+      continue;
+    }
   }
   throw lastError || new Error('AI provider returned no usable model');
 }
@@ -275,10 +282,12 @@ function promptEnhancerPolicy(model) {
 async function callPromptEnhancer(prompt, language, model) {
   let lastError;
   for (const providerModel of modelCandidates()) {
-    const response = await fetch(`${config.openaiBase}/chat/completions`, {
+    let response;
+    try {
+    response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${config.openaiApiKey}`, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(25000),
       body: JSON.stringify({
         model: providerModel,
         temperature: 0.25,
@@ -298,6 +307,11 @@ async function callPromptEnhancer(prompt, language, model) {
     const answer = normaliseText(data?.choices?.[0]?.message?.content, 6000);
     if (answer) return answer;
     lastError = new Error('Prompt enhancer returned an empty answer');
+    } catch (error) {
+      lastError = error;
+      console.error('Prompt enhancer request failed, trying next candidate:', { model: providerModel, message: error.message });
+      continue;
+    }
   }
   throw lastError || new Error('Prompt enhancer returned no usable model');
 }
