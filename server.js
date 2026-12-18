@@ -197,7 +197,8 @@ function selectRelevantKnowledge(question, language) {
     .join('\n');
 }
 
-function assistantPolicy(language, knowledge) {
+function assistantPolicy(language, knowledge, site = 'mindweave') {
+  if (site === 'weaver') return weaverAssistantPolicy(language);
   const languageName = { ar: 'العربية', en: 'English', es: 'Español', fr: 'Français' }[language] || 'العربية';
   return [
     'You are MindWeave Assistant, a helpful general-purpose assistant for an AI digital-products platform.',
@@ -213,7 +214,19 @@ function assistantPolicy(language, knowledge) {
   ].join('\n');
 }
 
-async function callAi(messages, language, knowledge) {
+function weaverAssistantPolicy(language) {
+  const languageName = { ar: 'العربية', en: 'English', es: 'Español', fr: 'Français' }[language] || 'العربية';
+  return [
+    'You are the Weaver (AI Dream Weaver, aidreamweaver.store) customer assistant.',
+    `Reply in ${languageName}, warmly and concisely. Answer any ordinary customer question helpfully.`,
+    'Authoritative Weaver facts: short dream interpretation on the site is free (/app/analyze). A full personal dream report PDF costs 4.99 EUR for one dream, or 14.99 EUR for 5 reports within a month; order by WhatsApp or PayPal buttons on the homepage offers section; delivery is aimed within about an hour after the dream text is received. Partner offers on /app/offers are third-party and may pay the site a commission; read their terms first.',
+    'Dream interpretation is for reflection and entertainment only: never present it as prediction, medical, financial, or life-decision advice. If a dream suggests distress, respond supportively and suggest talking to a trusted person or professional if needed.',
+    'Do not invent prices, discounts, delivery guarantees, or account/order status. Do not request passwords, payment card data, or sensitive personal data.',
+    'Decline harmful, illegal, privacy-invasive, credential-stealing, or sexual content involving minors.',
+  ].join('\n');
+}
+
+async function callAi(messages, language, knowledge, site = 'mindweave') {
   let lastError;
   for (const model of modelCandidates()) {
     const response = await fetch(`${config.openaiBase}/chat/completions`, {
@@ -228,7 +241,7 @@ async function callAi(messages, language, knowledge) {
         temperature: 0.35,
         ...modelGenerationOptions(Number(process.env.AI_MAX_TOKENS || 650), model),
         messages: [
-          { role: 'system', content: assistantPolicy(language, knowledge) },
+          { role: 'system', content: assistantPolicy(language, knowledge, site) },
           ...messages,
         ],
       }),
@@ -291,13 +304,39 @@ async function callPromptEnhancer(prompt, language, model) {
 
 // Local fallbacks: bots must always answer, even if the AI provider is
 // unconfigured, slow, or failing. Answers only use published site facts.
-function localAssistantAnswer(question, language, knowledge) {
+function localWeaverAnswer(question, language) {
+  const q = String(question || '').toLowerCase();
+  const ar = language === 'ar' || /[\u0600-\u06FF]/.test(q);
+  const pick = (a, e) => (ar ? a : e);
+  if (/عرض|عروض|سعر|أسعار|شراء|دفع|paypal|واتساب|offer|price|buy|pay/.test(q)) {
+    return pick('عروض Weaver واضحة: التفسير المختصر مجاني على المنصة (/app/analyze). التقرير الكامل PDF لحلم واحد بـ4.99 €، وباقة 5 تقارير خلال الشهر بـ14.99 €. الطلب من أزرار PayPal أو واتساب في قسم العروض بالصفحة الرئيسية، والتسليم مستهدف خلال ساعة تقريباً بعد استلام نص الحلم. عروض الشركاء في /app/offers خارجية وقد تدفع عمولة للموقع، راجع شروطها أولاً.',
+      'Weaver offers: short interpretation is free (/app/analyze). A full PDF report is 4.99 EUR for one dream or 14.99 EUR for 5 reports in a month, ordered via the PayPal or WhatsApp buttons in the homepage offers section, delivery aimed within about an hour after we receive your dream text. Partner offers at /app/offers are third-party and may pay the site a commission; check their terms first.');
+  }
+  if (/حلم|رؤيا|منام|تفسير|dream/.test(q)) {
+    return pick('اكتب حلمك بتفاصيله (من كان فيه؟ ما شعورك؟ كيف انتهى؟) وسأساعدك على قراءة رموزه بهدوء. التفسير المختصر مجاني في /app/analyze، ولتقرير كامل PDF اطلبه من قسم العروض. تذكير: التفسير للتأمل والترفيه، ليس تنبؤاً ولا نصيحة طبية أو مالية.',
+      'Tell me your dream in detail (who was in it, how you felt, how it ended) and I will help read its symbols calmly. Short interpretation is free at /app/analyze; a full PDF report is in the offers section. Interpretation is for reflection and entertainment, not prediction or medical/financial advice.');
+  }
+  if (/سلام|مرحب|hello|hi\b/.test(q)) {
+    return pick('مرحباً بك في Weaver. اسألني عن حلمك، أو عن العروض والأسعار، أو كيف تطلب تقريرك الكامل.',
+      'Welcome to Weaver. Ask me about your dream, our offers and prices, or how to order your full report.');
+  }
+  return pick('أقدر أساعدك في Weaver: تفسير مختصر مجاني (/app/analyze)، تقرير كامل PDF بـ4.99 € أو باقة 5 بـ14.99 € من قسم العروض، ومدونة الأحلام (/blog.html). اكتب حلمك أو سؤالك وسأجيبك.',
+    'I can help on Weaver: free short interpretation (/app/analyze), a full PDF report for 4.99 EUR or 5 for 14.99 EUR in the offers section, and the dream blog (/blog.html). Write your dream or question and I will answer.');
+}
+
+function localAssistantAnswer(question, language, knowledge, site = 'mindweave') {
+  if (site === 'weaver') return localWeaverAnswer(question, language);
   const q = String(question || '').toLowerCase();
   const ar = language === 'ar';
   const pick = (a, e) => (ar ? a : e);
   if (/سلام|مرحب|hello|hi\b|hey/.test(q)) {
     return pick('مرحباً بك في MindWeave. اسألني عن المنتجات والأسعار، التحميلات المجانية، أو تحسين الأوامر في Prompt Lab.',
       'Welcome to MindWeave. Ask me about products and prices, free downloads, or improving prompts in Prompt Lab.');
+  }
+  if (/عرض|عروض|offer|deal|خصم|discount/.test(q)) {
+    return pick(
+      'عروض MindWeave واضحة: 10 أوامر مجانية (campaign-free-prompts.html)، مكتبة تحميلات مجانية (library.html)، وPrompt Lab مجاني (prompt-lab.html). المنتجات المدفوعة في المتجر (store.html): حزمة أوامر ChatGPT $19.99، قالب Notion $29.99، دليل هندسة الأوامر $14.99. وعروض الشركاء في الصفحة الرئيسية خارجية وقد تدفع عمولة للموقع، راجع شروطها قبل المتابعة.',
+      'MindWeave offers: 10 free prompts (campaign-free-prompts.html), a free download library (library.html), and free Prompt Lab (prompt-lab.html). Paid products in store.html: ChatGPT Prompt Bundle $19.99, Notion template $29.99, Prompt Engineering Guide $14.99. Partner offers on the homepage are third-party and may pay the site a commission; check their terms first.');
   }
   if (/سعر|أسعار|شراء|منتج|متجر|price|buy|product|store/.test(q)) {
     return pick(
@@ -363,7 +402,28 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+const ASSISTANT_CORS_ORIGINS = new Set([
+  'https://aidreamweaver.store', 'https://www.aidreamweaver.store',
+  'https://mindweave.store', 'https://www.mindweave.store',
+]);
+app.options('/api/assistant', (req, res) => {
+  const origin = req.get('origin') || '';
+  if (ASSISTANT_CORS_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Vary', 'Origin');
+  }
+  res.status(204).end();
+});
+
 app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
+  const origin = req.get('origin') || '';
+  if (ASSISTANT_CORS_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  const site = req.body?.site === 'weaver' ? 'weaver' : 'mindweave';
   const language = ['ar', 'en', 'es', 'fr'].includes(req.body?.language) ? req.body.language : 'ar';
   const question = normaliseText(req.body?.message, 1400);
   const history = Array.isArray(req.body?.history) ? req.body.history.slice(-6) : [];
@@ -373,14 +433,14 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
 
   if (!question) return res.status(400).json({ error: 'INVALID_MESSAGE', message: 'اكتب سؤالك أولاً.' });
   if (!config.openaiApiKey) {
-    return res.json({ answer: localAssistantAnswer(question, language, selectRelevantKnowledge(question, language)), grounded: false, fallback: true });
+    return res.json({ answer: localAssistantAnswer(question, language, selectRelevantKnowledge(question, language), site), grounded: false, fallback: true });
   }
 
   metrics.assistantRequests += 1;
   const requestId = crypto.randomUUID();
   try {
     const knowledge = selectRelevantKnowledge(question, language);
-    const answer = await callAi([...safeHistory, { role: 'user', content: question }], language, knowledge);
+    const answer = await callAi([...safeHistory, { role: 'user', content: question }], language, knowledge, site);
     metrics.assistantSuccesses += 1;
     metrics.lastAssistantSuccessAt = new Date().toISOString();
     res.json({ answer, requestId, model: config.aiModel, grounded: Boolean(knowledge) });
@@ -388,7 +448,7 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
     metrics.assistantFailures += 1;
     metrics.lastAssistantFailureAt = new Date().toISOString();
     console.error('Assistant request failed:', { requestId, message: error.message, status: error.status });
-    res.json({ answer: localAssistantAnswer(question, language, selectRelevantKnowledge(question, language)), requestId, grounded: false, fallback: true });
+    res.json({ answer: localAssistantAnswer(question, language, selectRelevantKnowledge(question, language), site), requestId, grounded: false, fallback: true });
   }
 });
 

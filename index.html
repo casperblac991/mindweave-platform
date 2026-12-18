@@ -1104,6 +1104,18 @@ body[data-lang="en"] .notification {
     </div>
   </div>
 
+  <!-- Clear offers -->
+  <section id="clear-offers" aria-labelledby="clear-offers-title" style="max-width:1100px;margin:1.5rem auto;padding:1.6rem 1rem;border:1px solid rgba(0,212,255,.35);border-radius:20px;background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(124,58,237,.10));text-align:center">
+    <h2 id="clear-offers-title" style="margin-bottom:.5rem">🎁 عروض MindWeave الواضحة</h2>
+    <p style="opacity:.9;max-width:760px;margin:0 auto 1.2rem">ابدأ مجاناً، وادفع فقط إذا اخترت منتجاً مدفوعاً. اسأل مساعد الذكاء الاصطناعي في أسفل الصفحة عن أي عرض أو سؤال.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center">
+      <div style="flex:1 1 220px;max-width:320px;border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1.2rem"><h3>مجاني</h3><p>10 أوامر جاهزة + مكتبة تحميلات + Prompt Lab</p><a class="btn-primary" href="campaign-free-prompts.html">احصل على المجاني</a></div>
+      <div style="flex:1 1 220px;max-width:320px;border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1.2rem"><h3>منتجات رقمية</h3><p>حزمة أوامر $19.99 · قالب Notion $29.99 · دليل هندسة الأوامر $14.99</p><a class="btn-primary" href="store.html">شاهد المتجر</a></div>
+      <div style="flex:1 1 220px;max-width:320px;border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1.2rem"><h3>اسأل الذكاء الاصطناعي</h3><p>أسئلة عن العروض، الأسعار، أو تعلّم الأوامر — جواب فوري داخل الموقع</p><button class="btn-outline" type="button" onclick="document.querySelector('.mw-ai-toggle')?.click()">💬 اسأل المساعد</button></div>
+    </div>
+    <p style="margin-top:1rem;font-size:.85rem;opacity:.75">عروض الشركاء أسفل الصفحة خارجية وقد تدفع عمولة للموقع عند إكمال إجراء مؤهل؛ راجع شروط كل عرض قبل المتابعة.</p>
+  </section>
+
   <!-- Stats (تحديث الإحصائيات الحقيقية) -->
   <div class="stats reveal">
     <div class="stat-item"><div class="stat-number" id="statProducts">3</div><div class="stat-label" data-i18n="stats.products">منتج رقمي</div></div>
@@ -1793,7 +1805,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 </script>
-  <script src="ai-assistant.js?v=20261218"></script>
+  <script src="ai-assistant.js?v=20261218b"></script>
   <script src="analytics.js?v=20261218"></script>
   <script src="scripts/cpagrip-offers.js" defer></script>
 <section class="faq-best-practice" style="text-align:center;padding:2.5rem 1rem">
