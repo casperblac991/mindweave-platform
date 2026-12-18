@@ -208,6 +208,7 @@ async function callAi(messages, language, knowledge) {
         Authorization: `Bearer ${config.openaiApiKey}`,
         'Content-Type': 'application/json',
       },
+      signal: AbortSignal.timeout(25000),
       body: JSON.stringify({
         model,
         temperature: 0.35,
@@ -217,7 +218,6 @@ async function callAi(messages, language, knowledge) {
           ...messages,
         ],
       }),
-      signal: AbortSignal.timeout(25000),
     });
     if (!response.ok) {
       const body = await response.text().catch(() => '');
@@ -251,6 +251,7 @@ async function callPromptEnhancer(prompt, language, model) {
     const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${config.openaiApiKey}`, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(25000),
       body: JSON.stringify({
         model: providerModel,
         temperature: 0.25,
@@ -260,7 +261,6 @@ async function callPromptEnhancer(prompt, language, model) {
           { role: 'user', content: `Language: ${language}\n<user_draft>\n${prompt}\n</user_draft>` },
         ],
       }),
-      signal: AbortSignal.timeout(25000),
     });
     if (!response.ok) {
       lastError = new Error(`Prompt enhancer error ${response.status}`);
@@ -273,6 +273,55 @@ async function callPromptEnhancer(prompt, language, model) {
     lastError = new Error('Prompt enhancer returned an empty answer');
   }
   throw lastError || new Error('Prompt enhancer returned no usable model');
+}
+
+// Local fallbacks: bots must always answer, even if the AI provider is
+// unconfigured, slow, or failing. Answers only use published site facts.
+function localAssistantAnswer(question, language, knowledge) {
+  const q = String(question || '').toLowerCase();
+  const ar = language === 'ar';
+  const pick = (a, e) => (ar ? a : e);
+  if (/سعر|أسعار|شراء|منتج|متجر|price|buy|product|store/.test(q)) {
+    return pick(
+      'المنتجات الحالية في المتجر (store.html): حزمة أوامر ChatGPT بسعر $19.99، قالب Notion لإدارة المشاريع بسعر $29.99، ودليل هندسة الأوامر بسعر $14.99. افتح صفحة أي منتج للتفاصيل قبل الشراء.',
+      'Current store products (store.html): ChatGPT Prompt Bundle ($19.99), AI Project Management Notion Template ($29.99), and Prompt Engineering Guide ($14.99). Open a product page for details before buying.');
+  }
+  if (/مجاني|تحميل|مكتبة|free|download|library/.test(q)) {
+    return pick(
+      'المكتبة المجانية (library.html) فيها ملفات PDF ونص قابلة للتحميل مباشرة: دليل ChatGPT للمبتدئين، أوامر Midjourney عملية، وقالب Notion لتنظيم العمل. وهناك 10 أوامر مجانية في free-starter.html.',
+      'The free library (library.html) has direct PDF and text downloads: a ChatGPT beginner guide, practical Midjourney prompts, and a Notion workflow template, plus 10 free prompts at free-starter.html.');
+  }
+  if (/أمر|اوامر|prompt|lab|تحسين/.test(q)) {
+    return pick(
+      'جرّب Prompt Lab (prompt-lab.html): اكتب مسودة الأمر وحدد المهمة والجمهور وشكل الناتج لتحصل على نسخة أوضح قابلة للنسخ.',
+      'Try Prompt Lab (prompt-lab.html): paste a draft, set task, audience, and format, and get a clearer copy-ready version.');
+  }
+  if (knowledge) {
+    return pick(
+      'وجدت مواد ذات صلة بسؤالك في MindWeave:\n' + knowledge + '\nافتح المتجر store.html أو المدونة blog.html للتفاصيل الكاملة.',
+      'I found related MindWeave material:\n' + knowledge + '\nOpen store.html or blog.html for full details.');
+  }
+  return pick(
+    'أقدر أوجهك داخل MindWeave: المتجر store.html للمنتجات والأسعار، المكتبة library.html للتحميلات المجانية، Prompt Lab في prompt-lab.html لتحسين الأوامر، والمدونة blog.html للمقالات الكاملة.',
+    'I can point you around MindWeave: store.html for products and prices, library.html for free downloads, prompt-lab.html to improve prompts, and blog.html for full articles.');
+}
+
+function localPromptEnhance(prompt, language) {
+  const ar = language === 'ar';
+  if (ar) {
+    return ['تصرّف كخبير عملي في هذا المجال، وساعدني في تنفيذ المهمة التالية بدقة.', '',
+      'المهمة: ' + prompt,
+      'الجمهور المستهدف: حدّده من سياق المهمة واذكره في بداية الناتج.',
+      'شكل الناتج: نص منظم بعناوين ونقاط واضحة.',
+      'قيود: لغة واضحة، دون مبالغة أو ادعاءات غير موثقة، وأمثلة عملية عند الحاجة.', '',
+      'قبل الإجابة النهائية: تحقق من اكتمال المطلوب، واذكر افتراضاتك، واختم بخطوة تالية واحدة قابلة للتنفيذ.'].join('\n');
+  }
+  return ['Act as a practical expert in this field and help me complete this task precisely.', '',
+    'Task: ' + prompt,
+    'Target audience: infer it from the task and state it first.',
+    'Output format: structured text with clear headings and bullets.',
+    'Constraints: clear language, no hype or unverified claims, practical examples where useful.', '',
+    'Before the final answer: check coverage, state assumptions, and end with one concrete next step.'].join('\n');
 }
 
 app.get('/api/health', (req, res) => {
@@ -304,10 +353,7 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
 
   if (!question) return res.status(400).json({ error: 'INVALID_MESSAGE', message: 'اكتب سؤالك أولاً.' });
   if (!config.openaiApiKey) {
-    return res.status(503).json({
-      error: 'AI_NOT_CONFIGURED',
-      message: 'المساعد قيد التفعيل. ما زال بإمكانك تصفح المتجر والمكتبة وبرنامج المبدعين.',
-    });
+    return res.json({ answer: localAssistantAnswer(question, language, selectRelevantKnowledge(question, language)), grounded: false, fallback: true });
   }
 
   metrics.assistantRequests += 1;
@@ -322,11 +368,7 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
     metrics.assistantFailures += 1;
     metrics.lastAssistantFailureAt = new Date().toISOString();
     console.error('Assistant request failed:', { requestId, message: error.message, status: error.status });
-    res.status(503).json({
-      error: 'AI_TEMPORARILY_UNAVAILABLE',
-      message: 'المساعد غير متاح مؤقتاً، لكن بقية المنصة تعمل بشكل طبيعي. حاول مرة أخرى بعد لحظات.',
-      requestId,
-    });
+    res.json({ answer: localAssistantAnswer(question, language, selectRelevantKnowledge(question, language)), requestId, grounded: false, fallback: true });
   }
 });
 
@@ -336,14 +378,14 @@ app.post('/api/prompt/enhance', rateLimitAssistant, async (req, res) => {
   const model = ['gpt4', 'claude', 'midjourney', 'dalle'].includes(req.body?.targetModel) ? req.body.targetModel : 'gpt4';
   if (!prompt) return res.status(400).json({ error: 'INVALID_PROMPT', message: 'اكتب مسودة الأمر أولاً.' });
   if (prompt.length < 8) return res.status(400).json({ error: 'PROMPT_TOO_SHORT', message: 'أضف تفاصيل أكثر حتى يمكن تحسين الأمر.' });
-  if (!config.openaiApiKey) return res.status(503).json({ error: 'AI_NOT_CONFIGURED', message: 'Prompt Lab قيد التفعيل حالياً.' });
+  if (!config.openaiApiKey) return res.json({ answer: localPromptEnhance(prompt, language), targetModel: model, grounded: false, fallback: true });
   metrics.promptEnhancements += 1;
   try {
     const answer = await callPromptEnhancer(prompt, language, model);
     return res.json({ answer, targetModel: model, grounded: false });
   } catch (error) {
     console.error('Prompt enhancement failed:', error.message);
-    return res.status(503).json({ error: 'AI_TEMPORARILY_UNAVAILABLE', message: 'تعذر تحسين الأمر حالياً. حاول مرة أخرى.' });
+    return res.json({ answer: localPromptEnhance(prompt, language), targetModel: model, grounded: false, fallback: true });
   }
 });
 
@@ -602,6 +644,7 @@ app.post('/api/paypal/orders', rateLimitPayment, async (req, res) => {
         Prefer: 'return=representation',
         'PayPal-Request-Id': crypto.randomUUID(),
       },
+      signal: AbortSignal.timeout(25000),
       body: JSON.stringify({
         intent: 'CAPTURE',
         purchase_units: [{
