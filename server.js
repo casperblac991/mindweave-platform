@@ -48,9 +48,9 @@ function modelCandidates() {
   // Env-configured models first, then a known-good model for the configured
   // provider as a safety net if AI_MODEL on Render is missing/mismatched.
   return [...new Set([
-    ...providerDefaultModels(),
     config.aiModel,
     ...(process.env.AI_FALLBACK_MODELS || '').split(',').map((model) => model.trim()).filter(Boolean),
+    ...providerDefaultModels(),
   ].filter(Boolean))].slice(0, 4);
 }
 
