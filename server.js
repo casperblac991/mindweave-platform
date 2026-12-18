@@ -17,7 +17,11 @@ function contentCycleIntervalMs(value) {
 const config = {
   openaiApiKey: process.env.OPENAI_API_KEY || '',
   openaiBase: (process.env.OPENAI_API_BASE || 'https://api.openai.com/v1').replace(/\/$/, ''),
-  aiModel: process.env.AI_MODEL || 'gpt-6.1-sol',
+  // No hard-coded default model: it must match OPENAI_API_BASE's provider
+  // (Render uses NVIDIA's OpenAI-compatible endpoint, see .env.example).
+  // A mismatched default (e.g. an OpenAI model name on NVIDIA, or vice versa)
+  // makes every call fail and the bot silently serves local fallback replies.
+  aiModel: process.env.AI_MODEL || '',
   supabaseUrl: (process.env.SUPABASE_URL || '').replace(/\/$/, ''),
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
@@ -31,20 +35,30 @@ const config = {
   contentCycleRunOnStart: process.env.AI_CONTENT_CYCLE_ON_START !== 'false',
 };
 
+function providerDefaultModels() {
+  let host = '';
+  try { host = new URL(config.openaiBase).hostname; } catch { /* keep empty */ }
+  if (host.includes('nvidia.com')) return ['meta/llama-3.1-8b-instruct', 'meta/llama-3.3-70b-instruct'];
+  if (host.includes('groq.com')) return ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile'];
+  if (host.includes('openrouter.ai')) return ['meta-llama/llama-3.1-8b-instruct'];
+  return ['gpt-4o-mini']; // api.openai.com or unknown OpenAI-compatible host
+}
+
 function modelCandidates() {
+  // Env-configured models first, then a known-good model for the configured
+  // provider as a safety net if AI_MODEL on Render is missing/mismatched.
   return [...new Set([
     config.aiModel,
-    ...(process.env.AI_FALLBACK_MODELS || 'gpt-6.1-sol,meta/llama-3.1-8b-instruct').split(',').map((model) => model.trim()).filter(Boolean),
-  ])];
+    ...(process.env.AI_FALLBACK_MODELS || '').split(',').map((model) => model.trim()).filter(Boolean),
+    ...providerDefaultModels(),
+  ].filter(Boolean))].slice(0, 3);
 }
 
 function modelGenerationOptions(maxTokens, model = config.aiModel) {
-  if (/^gpt-6(?:\.|$)/.test(model)) {
-    return {
-      max_completion_tokens: maxTokens,
-      reasoning: { effort: process.env.AI_REASONING_EFFORT || 'low' },
-    };
-  }
+  // Newer OpenAI reasoning models reject max_tokens; other OpenAI-compatible
+  // providers (NVIDIA/Groq/OpenRouter) expect max_tokens. No reasoning object:
+  // chat/completions does not accept that shape and it caused 400s.
+  if (/^(gpt-[5-9]|o[0-9])/.test(model)) return { max_completion_tokens: maxTokens };
   return { max_tokens: maxTokens };
 }
 
@@ -201,7 +215,7 @@ function assistantPolicy(language, knowledge) {
 
 async function callAi(messages, language, knowledge) {
   let lastError;
-  for (const model of modelCandidates().slice(0, 2)) {
+  for (const model of modelCandidates()) {
     const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: {
@@ -224,8 +238,8 @@ async function callAi(messages, language, knowledge) {
       lastError = new Error(`AI provider error ${response.status}`);
       lastError.status = response.status;
       lastError.body = body.slice(0, 400);
-      if ([400, 404, 410].includes(response.status)) continue;
-      throw lastError;
+      console.error('AI model failed, trying next candidate:', { model, status: response.status });
+      continue;
     }
     const data = await response.json();
     const answer = normaliseText(data?.choices?.[0]?.message?.content, 5000);
@@ -247,7 +261,7 @@ function promptEnhancerPolicy(model) {
 
 async function callPromptEnhancer(prompt, language, model) {
   let lastError;
-  for (const providerModel of modelCandidates().slice(0, 2)) {
+  for (const providerModel of modelCandidates()) {
     const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${config.openaiApiKey}`, 'Content-Type': 'application/json' },
@@ -264,8 +278,8 @@ async function callPromptEnhancer(prompt, language, model) {
     });
     if (!response.ok) {
       lastError = new Error(`Prompt enhancer error ${response.status}`);
-      if ([400, 404, 410].includes(response.status)) continue;
-      throw lastError;
+      console.error('Prompt enhancer model failed, trying next candidate:', { model: providerModel, status: response.status });
+      continue;
     }
     const data = await response.json();
     const answer = normaliseText(data?.choices?.[0]?.message?.content, 6000);
@@ -333,6 +347,8 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     service: 'mindweave',
     ai: publicAiState(),
+    aiModels: modelCandidates(),
+    aiProviderHost: (() => { try { return new URL(config.openaiBase).hostname; } catch { return 'invalid-base-url'; } })(),
     startedAt: startedAt.toISOString(),
     uptimeSeconds: Math.floor(process.uptime()),
     version: process.env.RENDER_GIT_COMMIT || process.env.APP_VERSION || 'local',
