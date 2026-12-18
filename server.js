@@ -201,14 +201,14 @@ function assistantPolicy(language, knowledge) {
 
 async function callAi(messages, language, knowledge) {
   let lastError;
-  for (const model of modelCandidates()) {
+  for (const model of modelCandidates().slice(0, 2)) {
     const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${config.openaiApiKey}`,
         'Content-Type': 'application/json',
       },
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         model,
         temperature: 0.35,
@@ -247,11 +247,11 @@ function promptEnhancerPolicy(model) {
 
 async function callPromptEnhancer(prompt, language, model) {
   let lastError;
-  for (const providerModel of modelCandidates()) {
+  for (const providerModel of modelCandidates().slice(0, 2)) {
     const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${config.openaiApiKey}`, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         model: providerModel,
         temperature: 0.25,
