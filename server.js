@@ -38,7 +38,7 @@ const config = {
 function providerDefaultModels() {
   let host = '';
   try { host = new URL(config.openaiBase).hostname; } catch { /* keep empty */ }
-  if (host.includes('nvidia.com')) return ['meta/llama-3.1-8b-instruct', 'meta/llama-3.3-70b-instruct'];
+  if (host.includes('nvidia.com')) return ['openai/gpt-oss-20b', 'meta/llama-3.2-11b-vision-instruct']; // llama-3.1/3.3 reached EOL on NVIDIA (HTTP 410, Dec 2026)
   if (host.includes('groq.com')) return ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile'];
   if (host.includes('openrouter.ai')) return ['meta-llama/llama-3.1-8b-instruct'];
   return ['gpt-4o-mini']; // api.openai.com or unknown OpenAI-compatible host
@@ -48,10 +48,10 @@ function modelCandidates() {
   // Env-configured models first, then a known-good model for the configured
   // provider as a safety net if AI_MODEL on Render is missing/mismatched.
   return [...new Set([
+    ...providerDefaultModels(),
     config.aiModel,
     ...(process.env.AI_FALLBACK_MODELS || '').split(',').map((model) => model.trim()).filter(Boolean),
-    ...providerDefaultModels(),
-  ].filter(Boolean))].slice(0, 3);
+  ].filter(Boolean))].slice(0, 4);
 }
 
 function modelGenerationOptions(maxTokens, model = config.aiModel) {
