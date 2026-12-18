@@ -38,7 +38,7 @@ const config = {
 function providerDefaultModels() {
   let host = '';
   try { host = new URL(config.openaiBase).hostname; } catch { /* keep empty */ }
-  if (host.includes('nvidia.com')) return ['openai/gpt-oss-20b', 'meta/llama-3.2-11b-vision-instruct']; // llama-3.1/3.3 reached EOL on NVIDIA (HTTP 410, Dec 2026)
+  if (host.includes('nvidia.com')) return ['openai/gpt-oss-20b', 'meta/llama-3.2-11b-vision-instruct'];
   if (host.includes('groq.com')) return ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile'];
   if (host.includes('openrouter.ai')) return ['meta-llama/llama-3.1-8b-instruct'];
   return ['gpt-4o-mini']; // api.openai.com or unknown OpenAI-compatible host
@@ -51,7 +51,7 @@ function modelCandidates() {
     config.aiModel,
     ...(process.env.AI_FALLBACK_MODELS || '').split(',').map((model) => model.trim()).filter(Boolean),
     ...providerDefaultModels(),
-  ].filter(Boolean))].slice(0, 4);
+  ].filter(Boolean))].slice(0, 3);
 }
 
 function modelGenerationOptions(maxTokens, model = config.aiModel) {
@@ -199,6 +199,7 @@ function selectRelevantKnowledge(question, language) {
 
 function assistantPolicy(language, knowledge, site = 'mindweave') {
   if (site === 'weaver') return weaverAssistantPolicy(language);
+  if (site === 'fable') return fableAssistantPolicy(language);
   const languageName = { ar: 'العربية', en: 'English', es: 'Español', fr: 'Français' }[language] || 'العربية';
   return [
     'You are MindWeave Assistant, a helpful general-purpose assistant for an AI digital-products platform.',
@@ -226,12 +227,41 @@ function weaverAssistantPolicy(language) {
   ].join('\n');
 }
 
+function fableAssistantPolicy(language) {
+  const languageName = { ar: 'العربية', en: 'English', es: 'Español', fr: 'Français' }[language] || 'العربية';
+  return [
+    'You are Felfel, the safe kids and parents assistant of AI Fable Forge (aifableforge.site), a free Arabic-first platform for children of the AI future.',
+    'Reply in ' + languageName + ', in very simple, warm, short sentences a child can understand. For parents, be clear and practical.',
+    'Authoritative site facts: everything is free, no sign-up and no ads. Sections: stories (stories.html), riddles (riddles.html), mental maths (math.html), facts (facts.html), kids songs (music.html), videos (videos.html), games (games.html), explore (explore.html), free library (library.html), AI Academy (ai.html), draw and colour (draw.html), printables (printables.html), and a parents page (parents.html).',
+    'Help with: choosing a story or activity, explaining what AI, bots, robots and agents are in simple words, homework-style learning help (guide, do not just do all the work), riddles, maths practice, and safe creative ideas.',
+    'CHILD SAFETY, always: never ask for or accept personal information (name, age, address, school, phone, photos, passwords). If a child shares any, gently tell them not to share it online and to tell a parent or trusted adult. Never arrange meetings or secrets. Encourage telling a parent/trusted adult about anything worrying.',
+    'Refuse kindly and redirect to a safe activity for: violence, weapons, self-harm, sexual content, drugs, dangerous challenges, cheating, hacking, or anything not suitable for children. For distress or danger, tell the child to talk to a parent, teacher or trusted adult right away.',
+    'No medical, legal or financial advice. Do not invent prices or paid offers: the platform is free. Do not send children to external websites; keep them on aifableforge.site pages.',
+  ].join('\n');
+}
+
+function localFableAnswer(question, language) {
+  const q = String(question || '').toLowerCase();
+  const ar = language === 'ar' || /[\u0600-\u06FF]/.test(q);
+  const pick = (a, e) => (ar ? a : e);
+  if (/اسمي|عمري|عنواني|مدرستي|رقم هاتفي|my name|my address|my school|my phone/.test(q)) {
+    return pick('توقف يا بطل 🦊 لا تشارك معلوماتك الشخصية على الإنترنت أبداً، وقل لأمك أو أبيك أو شخص كبير تثق به. هيا نلعب بأمان: قصة في stories.html أو لغز في riddles.html!',
+      'Stop, hero 🦊 Never share personal information online, and tell a parent or trusted adult. Let us play safely: a story at stories.html or a riddle at riddles.html!');
+  }
+  if (/قصة|قصص|story|stories/.test(q)) return pick('عندنا قصص جميلة مجانية في stories.html 📖 اختر قصة واقرأها، وبعدها اسألني عن معناها!', 'We have lovely free stories at stories.html 📖 Pick one, read it, then ask me what it means!');
+  if (/لغز|أحجية|riddle/.test(q)) return pick('الألغاز في riddles.html 🧩 جرّب واحداً وفكّر جيداً قبل أن ترى الجواب!', 'Riddles are at riddles.html 🧩 Try one and think hard before seeing the answer!');
+  if (/حساب|رياضيات|جمع|طرح|math/.test(q)) return pick('تدرّب على الحساب الذهني في math.html 🔢 ابدأ بالسهل واصعد درجة درجة!', 'Practise mental maths at math.html 🔢 Start easy and climb step by step!');
+  if (/رسم|تلوين|draw|colour|color/.test(q)) return pick('ارسم ولوّن في draw.html 🎨 عندنا ثعلب وقلعة وصاروخ وقطة!', 'Draw and colour at draw.html 🎨 We have a fox, castle, rocket and cat!');
+  if (/ذكاء اصطناعي|روبوت|بوت|وكيل|robot|agent/.test(q)) return pick('تعلّم الذكاء الاصطناعي والروبوتات في أكاديمية AI: ai.html 🤖 دروس بسيطة وآمنة للأطفال!', 'Learn about AI and robots in the AI Academy: ai.html 🤖 Simple, safe lessons for kids!');
+  if (/سعر|شراء|دفع|price|buy|pay/.test(q)) return pick('كل شيء في AI Fable Forge مجاني، بلا تسجيل وبلا إعلانات 🌟 للأهل: صفحة parents.html فيها كل المعلومات.', 'Everything on AI Fable Forge is free, with no sign-up and no ads 🌟 Parents: see parents.html for details.');
+  if (/سلام|مرحب|hello/.test(q)) return pick('مرحباً يا بطل! أنا فلفل 🦊 اسألني عن قصة، لغز، حساب، رسم، أو الذكاء الاصطناعي!', 'Hello hero! I am Felfel 🦊 Ask me about a story, riddle, maths, drawing, or AI!');
+  return pick('أنا فلفل 🦊 أقدر أساعدك تختار: قصة stories.html، لغز riddles.html، حساب math.html، رسم draw.html، أو أكاديمية الذكاء الاصطناعي ai.html. كل شيء مجاني وآمن، وبلا معلومات شخصية!', 'I am Felfel 🦊 I can help you choose: a story (stories.html), riddle (riddles.html), maths (math.html), drawing (draw.html), or the AI Academy (ai.html). Everything is free and safe, with no personal information!');
+}
+
 async function callAi(messages, language, knowledge, site = 'mindweave') {
   let lastError;
   for (const model of modelCandidates()) {
-    let response;
-    try {
-    response = await fetch(`${config.openaiBase}/chat/completions`, {
+    const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${config.openaiApiKey}`,
@@ -260,11 +290,6 @@ async function callAi(messages, language, knowledge, site = 'mindweave') {
     const answer = normaliseText(data?.choices?.[0]?.message?.content, 5000);
     if (answer) return answer;
     lastError = new Error('AI provider returned an empty answer');
-    } catch (error) {
-      lastError = error;
-      console.error('AI model request failed, trying next candidate:', { model, message: error.message });
-      continue;
-    }
   }
   throw lastError || new Error('AI provider returned no usable model');
 }
@@ -282,9 +307,7 @@ function promptEnhancerPolicy(model) {
 async function callPromptEnhancer(prompt, language, model) {
   let lastError;
   for (const providerModel of modelCandidates()) {
-    let response;
-    try {
-    response = await fetch(`${config.openaiBase}/chat/completions`, {
+    const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${config.openaiApiKey}`, 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(25000),
@@ -307,11 +330,6 @@ async function callPromptEnhancer(prompt, language, model) {
     const answer = normaliseText(data?.choices?.[0]?.message?.content, 6000);
     if (answer) return answer;
     lastError = new Error('Prompt enhancer returned an empty answer');
-    } catch (error) {
-      lastError = error;
-      console.error('Prompt enhancer request failed, trying next candidate:', { model: providerModel, message: error.message });
-      continue;
-    }
   }
   throw lastError || new Error('Prompt enhancer returned no usable model');
 }
@@ -340,6 +358,7 @@ function localWeaverAnswer(question, language) {
 
 function localAssistantAnswer(question, language, knowledge, site = 'mindweave') {
   if (site === 'weaver') return localWeaverAnswer(question, language);
+  if (site === 'fable') return localFableAnswer(question, language);
   const q = String(question || '').toLowerCase();
   const ar = language === 'ar';
   const pick = (a, e) => (ar ? a : e);
@@ -419,6 +438,7 @@ app.get('/api/health', (req, res) => {
 const ASSISTANT_CORS_ORIGINS = new Set([
   'https://aidreamweaver.store', 'https://www.aidreamweaver.store',
   'https://mindweave.store', 'https://www.mindweave.store',
+  'https://aifableforge.site', 'https://www.aifableforge.site',
 ]);
 app.options('/api/assistant', (req, res) => {
   const origin = req.get('origin') || '';
@@ -437,7 +457,7 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
-  const site = req.body?.site === 'weaver' ? 'weaver' : 'mindweave';
+  const site = ['weaver', 'fable'].includes(req.body?.site) ? req.body.site : 'mindweave';
   const language = ['ar', 'en', 'es', 'fr'].includes(req.body?.language) ? req.body.language : 'ar';
   const question = normaliseText(req.body?.message, 1400);
   const history = Array.isArray(req.body?.history) ? req.body.history.slice(-6) : [];
@@ -446,6 +466,9 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
     .filter((entry) => entry.content);
 
   if (!question) return res.status(400).json({ error: 'INVALID_MESSAGE', message: 'اكتب سؤالك أولاً.' });
+  if (site === 'fable' && /اسمي|عمري|عنواني|مدرستي|رقم هاتفي|صورتي|كلمة السر|my name is|my address|my school|my phone|my password|قتل|سلاح|انتحار|kill|weapon|suicide|porn/.test(question.toLowerCase())) {
+    return res.json({ answer: localFableAnswer(question, language), grounded: false, fallback: true, safety: true });
+  }
   if (!config.openaiApiKey) {
     return res.json({ answer: localAssistantAnswer(question, language, selectRelevantKnowledge(question, language), site), grounded: false, fallback: true });
   }
@@ -453,7 +476,7 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
   metrics.assistantRequests += 1;
   const requestId = crypto.randomUUID();
   try {
-    const knowledge = selectRelevantKnowledge(question, language);
+    const knowledge = site === 'fable' ? '' : selectRelevantKnowledge(question, language);
     const answer = await callAi([...safeHistory, { role: 'user', content: question }], language, knowledge, site);
     metrics.assistantSuccesses += 1;
     metrics.lastAssistantSuccessAt = new Date().toISOString();
