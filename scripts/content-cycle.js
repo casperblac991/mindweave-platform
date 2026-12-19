@@ -11,7 +11,7 @@ const config = {
   workerToken: process.env.AI_CONTENT_WORKER_TOKEN || '',
   openaiApiKey: process.env.OPENAI_API_KEY || '',
   openaiBase: (process.env.OPENAI_API_BASE || 'https://api.openai.com/v1').replace(/\/$/, ''),
-  model: process.env.AI_MODEL || 'gpt-6.1-sol',
+  model: process.env.AI_MODEL || 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
   enabled: process.env.AI_CONTENT_CYCLE_ENABLED === 'true',
   structuredOutput: process.env.AI_STRUCTURED_OUTPUT === 'true',
   maxSources: Math.min(Number(process.env.AI_MAX_SOURCES_PER_RUN || 8), 20),
