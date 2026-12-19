@@ -38,7 +38,7 @@ const config = {
 function providerDefaultModels() {
   let host = '';
   try { host = new URL(config.openaiBase).hostname; } catch { /* keep empty */ }
-  if (host.includes('nvidia.com')) return ['nvidia/nemotron-3-nano-omni-30b-a3b-reasoning'];
+  if (host.includes('nvidia.com')) return ['nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', 'nvidia/nemotron-3.5-lightning-30b-a3b'];
   if (host.includes('groq.com')) return ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile'];
   if (host.includes('openrouter.ai')) return ['meta-llama/llama-3.1-8b-instruct'];
   return ['gpt-4o-mini']; // api.openai.com or unknown OpenAI-compatible host
@@ -265,6 +265,7 @@ function localFableAnswer(question, language) {
 async function callAi(messages, language, knowledge, site = 'mindweave') {
   let lastError;
   for (const model of modelCandidates()) {
+   try {
     const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: {
@@ -294,6 +295,10 @@ async function callAi(messages, language, knowledge, site = 'mindweave') {
     const answer = normaliseText(data?.choices?.[0]?.message?.content, 5000);
     if (answer) return answer;
     lastError = new Error('AI provider returned an empty answer');
+   } catch (error) {
+    lastError = error;
+    console.error('AI model request failed, trying next candidate:', { model, error: error?.name || 'Error' });
+   }
   }
   throw lastError || new Error('AI provider returned no usable model');
 }
@@ -311,6 +316,7 @@ function promptEnhancerPolicy(model) {
 async function callPromptEnhancer(prompt, language, model) {
   let lastError;
   for (const providerModel of modelCandidates()) {
+   try {
     const response = await fetch(`${config.openaiBase}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${config.openaiApiKey}`, 'Content-Type': 'application/json' },
@@ -334,6 +340,10 @@ async function callPromptEnhancer(prompt, language, model) {
     const answer = normaliseText(data?.choices?.[0]?.message?.content, 6000);
     if (answer) return answer;
     lastError = new Error('Prompt enhancer returned an empty answer');
+   } catch (error) {
+    lastError = error;
+    console.error('Prompt enhancer request failed, trying next candidate:', { model: providerModel, error: error?.name || 'Error' });
+   }
   }
   throw lastError || new Error('Prompt enhancer returned no usable model');
 }
