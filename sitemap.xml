@@ -258,7 +258,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url><loc>https://mindweave.store/original-blog.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mindweave.store/campaign-assets/welcome-ar.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mindweave.store/campaign-assets/welcome-en.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
