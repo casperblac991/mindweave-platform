@@ -312,7 +312,7 @@ async function callAi(messages, language, knowledge, site = 'mindweave') {
       // words into Arabic replies. Retry once with a reminder, then accept.
       const foreign = /[\u3040-\u30FF\u3400-\u9FFF]/.test(answer)
         || (language === 'ar' && (answer.replace(/https?:\/\/\S+/g, '').match(/[A-Za-z]{3,}/g) || [])
-          .filter((w) => !/^(MindWeave|Weaver|NEO|PULSE|HUB|Fable|Forge|Prompt|Lab|ChatGPT|Notion|Amazon|AliExpress|PayPal|WhatsApp|PDF|AI|IPX7|stories|games|math|riddles|draw|library|parents|printables|explore|facts|music|videos|blog|store|html|app|analyze|offers)$/i.test(w)).length > 4);
+          .filter((w) => !/^(MindWeave|Weaver|NEO|PULSE|HUB|Fable|Forge|Prompt|Lab|ChatGPT|Notion|Amazon|AliExpress|PayPal|WhatsApp|PDF|AI|IPX7|stories|games|math|riddles|draw|library|parents|printables|explore|facts|music|videos|blog|store|html|app|analyze|offers|EUR|USD|Bluetooth|WiFi|USB|LED|GPS)$/i.test(w)).length > 0);
       if (foreign && !callAi._retried) {
         callAi._retried = true;
         try {
