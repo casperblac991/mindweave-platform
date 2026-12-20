@@ -260,4 +260,10 @@
   </url>
   <url><loc>https://mindweave.store/campaign-assets/welcome-ar.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mindweave.store/campaign-assets/welcome-en.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url>
+    <loc>https://mindweave.store/ai-tools-finder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
