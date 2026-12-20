@@ -12,6 +12,10 @@
     'remove_from_cart',
     'begin_checkout',
     'purchase',
+    'purchase_click',
+    'checkout_click',
+    'free_sample_click',
+    'affiliate_click',
     'generate_prompt',
     'copy_prompt',
     'save_prompt',
@@ -63,12 +67,17 @@
       window.gtag = function gtag() { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
     }
-    const existingGaScript = document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}"]`);
-    if (!window.__mwGaConfigured && !existingGaScript) {
+    // Pages already carry an inline GA snippet (gtag/js + config). Detect it
+    // so we never send a second config/page_view or inject a duplicate script.
+    const existingGaScript = document.querySelector(
+      `script[data-mindweave-ga="${MEASUREMENT_ID}"], script[src*="googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}"]`
+    );
+    if (existingGaScript) window.__mwGaConfigured = true;
+    if (!window.__mwGaConfigured) {
       window.gtag('config', MEASUREMENT_ID);
       window.__mwGaConfigured = true;
     }
-    if (!existingGaScript && !document.querySelector(`script[data-mindweave-ga="${MEASUREMENT_ID}"]`)) {
+    if (!existingGaScript) {
       const script = document.createElement('script');
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
@@ -109,6 +118,16 @@
       }
 
       const href = target.getAttribute('href') || '';
+      const linkUrl = href.slice(0, MAX_VALUE_LENGTH);
+      if (/gumroad\.com\//i.test(href)) {
+        track('purchase_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
+      } else if (/paypal\.com|checkout\.html/i.test(href)) {
+        track('checkout_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
+      } else if (/free-sample/i.test(href)) {
+        track('free_sample_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
+      } else if (/amazon\.[a-z.]+|aliexpress\.com/i.test(href)) {
+        track('affiliate_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
+      }
       if (href.includes('store.html')) {
         track('select_content', { content_type: 'store', page_type: pageType() });
       }
