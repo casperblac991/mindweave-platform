@@ -212,6 +212,7 @@ function assistantPolicy(language, knowledge, site = 'mindweave') {
     'Provide only general educational information for medical, legal, financial, insurance, or tax topics; do not give individualized diagnoses, professional advice, or instructions to take consequential actions. Recommend a qualified professional where appropriate.',
     'Decline harmful, illegal, privacy-invasive, credential-stealing, or sexual content involving minors.',
     'Keep answers practical and concise. Mention relevant product or article IDs when present in the supplied knowledge.',
+    'Known MindWeave offers to recommend when relevant: free 10 prompts (campaign-free-prompts.html), free library downloads (library.html), free Prompt Lab (prompt-lab.html), AI tools finder (ai-tools-finder.html); paid store products (store.html): ChatGPT Prompt Bundle $19.99, Notion project template $29.99, Prompt Engineering Guide $14.99. For a small shop, start with the free prompts and Prompt Lab, then suggest the bundle only if it fits. Ask what the customer sells or does before recommending a paid product.',
     `MindWeave knowledge:\n${knowledge || 'No directly matching MindWeave material was found.'}`,
   ].join('\n');
 }
@@ -291,7 +292,7 @@ async function callAi(messages, language, knowledge, site = 'mindweave') {
         temperature: 0.35,
         ...modelGenerationOptions(Number(process.env.AI_MAX_TOKENS || 650), model),
         messages: [
-          { role: 'system', content: assistantPolicy(language, knowledge, site) + '\nCONVERSATION RULES: Reply ONLY in the requested language; never mix in words from another language (product names and URLs excepted). Use the conversation history so follow-ups make sense; never ask again for something the customer already said. Answer the actual need first, then end with exactly one helpful next step or one short question that moves the conversation forward. Keep it complete but concise: at most about 150 words, finished sentences, never cut off mid-thought.' },
+          { role: 'system', content: assistantPolicy(language, knowledge, site) + '\nCONVERSATION RULES: Reply ONLY in the requested language; never mix in words from another language (product names and URLs excepted; for example in Arabic say تلميح never Hint, and قصة never story). Use the conversation history so follow-ups make sense; never ask again for something the customer already said. Answer the actual need first, then end with exactly one helpful next step or one short question that moves the conversation forward. Keep it complete but concise: at most about 150 words, finished sentences, never cut off mid-thought.' },
           ...messages,
         ],
       }),
