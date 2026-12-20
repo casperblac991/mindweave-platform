@@ -38,7 +38,7 @@ const config = {
 function providerDefaultModels() {
   let host = '';
   try { host = new URL(config.openaiBase).hostname; } catch { /* keep empty */ }
-  if (host.includes('nvidia.com')) return ['nvidia/nemotron-3-nano-omni-30b-a3b-reasoning'];
+  if (host.includes('nvidia.com')) return ['nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', 'nvidia/nemotron-3.5-lightning-30b-a3b'];
   if (host.includes('groq.com')) return ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'];
   if (host.includes('openrouter.ai')) return ['openai/gpt-oss-120b:free'];
   return ['gpt-4o-mini']; // api.openai.com or unknown OpenAI-compatible host
