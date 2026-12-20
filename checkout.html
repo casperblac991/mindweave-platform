@@ -13,7 +13,9 @@
 </head>
 <body>
   <nav><a class="logo" href="index.html"><span class="logo-mark">🧠</span>MindWeave</a><a class="back" href="cart.html">العودة للسلة</a></nav>
-  <main><div class="card"><h1>مراجعة الطلب</h1><p class="muted">تحقق من المنتجات قبل الانتقال إلى الدفع.</p><div id="summary" class="summary"></div><div id="notice" class="notice">الدفع الحي عبر PayPal — ستكمل الدفع في موقع PayPal الآمن.</div><div class="payment-box"><div id="paypal-button-container"></div><div id="paymentStatus" class="status"></div></div><a class="secondary" href="store.html">متابعة التسوق</a></div></main>
+  <main><div class="card"><h1>مراجعة الطلب</h1><p class="muted">تحقق من المنتجات قبل الانتقال إلى الدفع.</p><div id="summary" class="summary"></div><div id="notice" class="notice">جارٍ التحقق من إعدادات الدفع الآمنة… الأسعار النهائية تُحسب على الخادم من كتالوج المنتجات، لا من متصفحك.</div><div class="payment-box"><div id="paypal-button-container"></div><div id="paymentStatus" class="status"></div></div><div id="alternatives" class="notice" hidden>الدفع المباشر هنا متوقف مؤقتاً حتى يكتمل تفعيل PayPal الحي والتحقق منه على الخادم، ولم يتم خصم أي مبلغ. يمكنك شراء كتبنا الرقمية الآن من <a href="https://casperblac.gumroad.com/?utm_source=mindweave&amp;utm_medium=website&amp;utm_campaign=checkout_paused" rel="noopener">متجرنا على Gumroad</a>، أو <a href="contact.html">التواصل معنا</a> بخصوص أي منتج في سلتك.</div>
+    <noscript><p class="notice">إتمام الشراء يحتاج تفعيل JavaScript. بديلاً عن ذلك، اشترِ كتبنا من <a href="https://casperblac.gumroad.com/">Gumroad</a> أو <a href="contact.html">تواصل معنا</a>.</p></noscript>
+    <a class="secondary" href="store.html">متابعة التسوق</a></div></main>
   <script>
     const cart = JSON.parse(localStorage.getItem('mw_cart') || '[]');
     const summary = document.getElementById('summary');
@@ -25,51 +27,62 @@
     const productIds = cart.map(item => Number(item.id)).filter(Number.isInteger);
     summary.innerHTML = cart.length ? cart.map(item => `<div class="item"><span>${escapeHtml(typeof item.name==='object' ? item.name.ar : item.name)}</span><strong>$${price(item).toFixed(2)}</strong></div>`).join('') + `<div class="total"><span>الإجمالي</span><span>$${total.toFixed(2)}</span></div>` : '<p class="muted">السلة فارغة. <a href="store.html">اختر منتجًا أولًا</a></p>';
 
-    function startPayPal() {
-      const params = new URLSearchParams(location.search);
-      if (params.get('paypal') === 'success') {
-        localStorage.removeItem('mw_cart');
-        notice.textContent = 'شكرًا لك. إذا أكملت الدفع في PayPal، احتفظ بإيصال PayPal؛ سيتم تجهيز وصولك الرقمي بعد تأكيد الاستلام.';
-        document.getElementById('paypal-button-container').innerHTML = '<p>تم استلام طلبك. للمساعدة تواصل معنا مع رقم معاملة PayPal.</p>';
+    function loadPayPalSdk(clientId) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=USD&intent=capture&components=buttons`;
+        script.onload = resolve; script.onerror = reject; document.head.appendChild(script);
+      });
+    }
+    function pauseCheckout(message) {
+      notice.textContent = message;
+      document.getElementById('alternatives').hidden = false;
+      document.getElementById('paypal-button-container').innerHTML = '';
+    }
+    async function startPayPal() {
+      // A return URL parameter never proves payment; only a server-side
+      // PayPal capture confirmed below does. Ignore forged success parameters.
+      if (!cart.length || !productIds.length) { notice.textContent = 'السلة فارغة. أضف منتجًا أولاً.'; return; }
+      let config;
+      try {
+        config = await fetch('/api/paypal/config', { cache: 'no-store' }).then(r => r.json());
+      } catch { pauseCheckout('تعذر التحقق من إعدادات الدفع حالياً، ولم يتم خصم أي مبلغ.'); return; }
+      // Sandbox/disabled must never be presented as a live purchase.
+      if (!config.enabled || !config.clientId || config.environment !== 'live') {
+        pauseCheckout('الدفع المباشر عبر PayPal متوقف مؤقتاً حتى يكتمل التفعيل الحي والتحقق على الخادم. لم يتم خصم أي مبلغ.');
         return;
       }
-      if (!cart.length || total <= 0) { notice.textContent = 'السلة فارغة. أضف منتجًا أولاً.'; return; }
-      if (params.get('paypal') === 'cancelled') paymentStatus.textContent = 'تم إلغاء الدفع. يمكنك المحاولة مرة أخرى.';
-      const names = cart.map(item => typeof item.name === 'object' ? item.name.ar : item.name).filter(Boolean).join(' + ');
-      const itemName = (`MindWeave: ${names || 'Digital product'}`).slice(0, 127);
-      const fields = {
-        cmd: '_xclick',
-        business: 'saidchaik@gmail.com',
-        item_name: itemName,
-        item_number: productIds.join(','),
-        amount: total.toFixed(2),
-        currency_code: 'USD',
-        no_shipping: '1',
-        custom: productIds.join(','),
-        return: 'https://mindweave.store/checkout.html?paypal=success',
-        cancel_return: 'https://mindweave.store/checkout.html?paypal=cancelled'
-      };
-      const form = document.createElement('form');
-      form.action = 'https://www.paypal.com/cgi-bin/webscr';
-      form.method = 'post';
-      form.target = '_top';
-      Object.entries(fields).forEach(([name, value]) => {
-        const input = document.createElement('input');
-        input.type = 'hidden'; input.name = name; input.value = value; form.appendChild(input);
-      });
-      const button = document.createElement('button');
-      button.type = 'submit';
-      button.textContent = `💳 ادفع عبر PayPal — $${total.toFixed(2)}`;
-      button.style.cssText = 'display:block;width:100%;min-height:52px;border:0;border-radius:12px;cursor:pointer;background:#ffc439;color:#003087;font:900 1.05rem Cairo,sans-serif';
-      form.appendChild(button);
-      form.addEventListener('submit', () => {
-        if (window.mwTrack) window.mwTrack('begin_checkout', { item_count: productIds.length, value: total, currency: 'USD', payment_method: 'paypal' });
-        paymentStatus.textContent = 'جارٍ الانتقال إلى PayPal...';
-      });
-      const container = document.getElementById('paypal-button-container');
-      container.innerHTML = '';
-      container.appendChild(form);
-      notice.textContent = 'الدفع الحي عبر PayPal — ستكمل الدفع في موقع PayPal الآمن، ولا نحتفظ ببيانات بطاقتك.';
+      try {
+        await loadPayPalSdk(config.clientId);
+        notice.textContent = 'الدفع عبر PayPal — يُحسب المبلغ على الخادم من كتالوج المنتجات ويُؤكَّد الدفع على الخادم قبل تسجيل الطلب. لا نحتفظ ببيانات بطاقتك.';
+        window.paypal.Buttons({
+          style: { layout: 'vertical', shape: 'rect', label: 'paypal', height: 48 },
+          createOrder: async () => {
+            if (window.mwTrack) window.mwTrack('begin_checkout', { item_count: productIds.length, currency: 'USD', payment_method: 'paypal' });
+            const response = await fetch('/api/paypal/orders', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ productIds }) });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data.id) throw new Error(data.error || 'تعذر إنشاء طلب PayPal');
+            return data.id;
+          },
+          onApprove: async (data) => {
+            paymentStatus.textContent = 'جارٍ تأكيد الدفع على الخادم…';
+            const session = window.supabaseClient ? (await window.supabaseClient.auth.getSession()).data.session : null;
+            const response = await fetch(`/api/paypal/orders/${encodeURIComponent(data.orderID)}/capture`, { method: 'POST', headers: session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {} });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || !result.success) throw new Error(result.error || 'تعذر تأكيد الدفع');
+            localStorage.removeItem('mw_cart');
+            if (window.mwTrack) window.mwTrack('purchase', { transaction_id: result.orderId, value: Number(result.amount) || total, currency: result.currency || 'USD', item_count: productIds.length, payment_environment: 'live', payment_recorded: Boolean(result.recorded) });
+            notice.textContent = result.recorded ? 'تم تأكيد الدفع على الخادم وتسجيل الطلب في حسابك.' : 'تم تأكيد الدفع على الخادم. احتفظ برقم الطلب وتواصل معنا لإتمام ربط وصولك الرقمي بحسابك.';
+            paymentStatus.textContent = `رقم الطلب: ${result.orderId}`;
+            document.getElementById('paypal-button-container').innerHTML = '<p>شكرًا لك. احتفظ بإيصال PayPal ورقم الطلب.</p>';
+          },
+          onCancel: () => { paymentStatus.textContent = 'تم إلغاء الدفع. لم يتم خصم أي مبلغ، ويمكنك المحاولة مرة أخرى.'; },
+          onError: (error) => { console.error(error); paymentStatus.textContent = 'تعذر إكمال الدفع. تحقق من إيصال PayPal قبل إعادة المحاولة حتى لا تدفع مرتين.'; }
+        }).render('#paypal-button-container');
+      } catch (error) {
+        console.error(error);
+        pauseCheckout('تعذر تحميل PayPal حالياً، ولم يتم خصم أي مبلغ من هذه الصفحة.');
+      }
     }
     window.supabaseClient = window.supabase?.createClient(window.ENV.SUPABASE_URL, window.ENV.SUPABASE_ANON_KEY);
     startPayPal();

@@ -837,7 +837,8 @@ app.post('/api/paypal/orders/:id/capture', rateLimitPayment, async (req, res) =>
     let recorded = false;
     try { recorded = await recordPayPalPurchase(req, data, orderId); }
     catch (recordError) { console.error('PayPal purchase recording failed:', recordError.message); }
-    return res.json({ success: true, orderId, status: 'COMPLETED', recorded });
+    const capture = data.purchase_units?.[0]?.payments?.captures?.[0] || {};
+    return res.json({ success: true, orderId, status: 'COMPLETED', recorded, amount: capture.amount?.value || null, currency: capture.amount?.currency_code || 'USD' });
   } catch (error) {
     if (error.code === 'PAYPAL_NOT_CONFIGURED') return res.status(503).json({ error: 'PAYPAL_NOT_CONFIGURED' });
     console.error('PayPal capture failed:', error.message, error.body || '');
@@ -853,10 +854,14 @@ app.use((req, res, next) => {
   if (blocked.test(req.path) && !publicScriptAsset.test(req.path)) return res.status(404).end();
   return next();
 });
-app.use(express.static(rootDir, { dotfiles: 'ignore', etag: true }));
+// Static pages, including extensionless routes for pages that exist
+// (e.g. /store -> store.html). Unknown paths are a real 404, not a
+// soft-404 copy of the homepage.
+app.use(express.static(rootDir, { dotfiles: 'ignore', etag: true, extensions: ['html'], index: 'index.html' }));
 
-app.get('*', (req, res) => {
-  res.sendFile(path.join(rootDir, 'index.html'));
+app.use((req, res) => {
+  if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'NOT_FOUND' });
+  return res.status(404).sendFile(path.join(rootDir, '404.html'));
 });
 
 function runContentCycle(trigger) {
