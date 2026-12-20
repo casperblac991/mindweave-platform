@@ -307,7 +307,20 @@ async function callAi(messages, language, knowledge, site = 'mindweave') {
     }
     const data = await response.json();
     const answer = normaliseText(data?.choices?.[0]?.message?.content, 5000);
-    if (answer) return answer;
+    if (answer) {
+      // Language purity guard: the model sometimes mixes Chinese/Spanish/English
+      // words into Arabic replies. Retry once with a reminder, then accept.
+      const foreign = /[\u3040-\u30FF\u3400-\u9FFF]/.test(answer)
+        || (language === 'ar' && (answer.replace(/https?:\/\/\S+/g, '').match(/[A-Za-z]{3,}/g) || [])
+          .filter((w) => !/^(MindWeave|Weaver|NEO|PULSE|HUB|Fable|Forge|Prompt|Lab|ChatGPT|Notion|Amazon|AliExpress|PayPal|WhatsApp|PDF|AI|IPX7|stories|games|math|riddles|draw|library|parents|printables|explore|facts|music|videos|blog|store|html|app|analyze|offers)$/i.test(w)).length > 4);
+      if (foreign && !callAi._retried) {
+        callAi._retried = true;
+        try {
+          return await callAi([...messages, { role: 'user', content: 'أعد كتابة جوابك السابق بالعربية فقط، بلا أي كلمة أجنبية، وبنفس المعنى وباختصار.' }], language, knowledge, site);
+        } finally { callAi._retried = false; }
+      }
+      return answer;
+    }
     lastError = new Error('AI provider returned an empty answer');
   }
   throw lastError || new Error('AI provider returned no usable model');
