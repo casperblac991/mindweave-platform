@@ -1,111 +1,99 @@
 #!/usr/bin/env python3
-"""
-Script to inject AI-generated content into content-data.json
-This keeps the original index.html untouched while updating the data it displays
-"""
+"""Inject a new article into content-data.json for the unified article template.
 
+Rules (2026-12-21, Said: NEVER delete blogs/articles):
+- Existing articles/products are never removed, truncated or reordered.
+- New article id is max(existing ids) + 1, so URLs (article.html?id=ai-<id>)
+  never collide with or replace an older article.
+- Publication date AND time are the real UTC injection time (publishedAt);
+  the template shows a time only because this timestamp truly exists.
+- Author/source are truthful ("MindWeave Team" / "MindWeave"); no invented
+  prices, ratings, sales or stats are written.
+- Fields match article.html + assets/article-template.js: localized
+  title/excerpt/category/content, icon, image fallback, publishedDate.
+"""
 import json
 import os
-from datetime import datetime
+import sys
+from datetime import datetime, timezone
 
-def extract_product_info(product_text):
-    """Extract product name and description from AI-generated text."""
-    lines = product_text.strip().split('\n')
-    name = lines[0].replace('###', '').replace('#', '').strip()[:60]
-    description = ' '.join(lines[1:3]) if len(lines) > 1 else "منتج رقمي جديد"
-    description = description.replace('####', '').replace('##', '').strip()[:150]
-    return name, description
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+             "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
 
 def extract_blog_info(blog_text):
-    """Extract blog title, excerpt and full content from AI-generated text."""
-    lines = blog_text.strip().split('\n')
-    title = lines[0].replace('#', '').strip()[:100]
-    # Use first few lines for excerpt
-    excerpt = ' '.join(lines[1:4]) if len(lines) > 1 else "مقالة جديدة"
-    excerpt = excerpt.replace('##', '').replace('####', '').strip()[:200]
-    # Keep the rest as full content, ensuring it's clean
-    full_content = blog_text.strip()
-    return title, excerpt, full_content
+    lines = [ln.strip() for ln in blog_text.strip().split("\n") if ln.strip()]
+    title = lines[0].lstrip("#").strip()[:100] if lines else "مقالة جديدة"
+    excerpt = " ".join(lines[1:4]).replace("##", "").strip()[:200] if len(lines) > 1 else title
+    return title, excerpt, blog_text.strip()
 
-def update_content_data(blog_file, product_file):
-    """Update content-data.json with new AI-generated content."""
-    
-    content_data_path = 'content-data.json'
-    
-    # Load existing data
+
+def next_id(items):
+    return max((int(i.get("id", 0)) for i in items if str(i.get("id", "")).isdigit()), default=0) + 1
+
+
+def update_content_data(blog_file, product_file=None):
+    content_data_path = "content-data.json"
     if os.path.exists(content_data_path):
-        with open(content_data_path, 'r', encoding='utf-8') as f:
+        with open(content_data_path, "r", encoding="utf-8") as f:
             data = json.load(f)
     else:
-        data = {
-            "lastUpdate": datetime.now().isoformat(),
-            "stats": {"products": 20, "sales": 2091, "rating": 4.85, "support": "24/7"},
-            "products": [],
-            "blog": []
-        }
-    
-    # Read generated files
-    try:
-        with open(blog_file, 'r', encoding='utf-8') as f:
-            blog_content = f.read()
-        
-        with open(product_file, 'r', encoding='utf-8') as f:
-            product_content = f.read()
-        
-        # Extract info
-        blog_title, blog_excerpt, blog_full_content = extract_blog_info(blog_content)
-        product_name, product_desc = extract_product_info(product_content)
-        
-        # Add new product
-        new_product = {
-            "id": len(data['products']) + 1,
-            "name": product_name,
-            "description": product_desc,
-            "price": "$9.99",
-            "category": "AI Products",
-            "rating": 4.8,
-            "emoji": "✨"
-        }
-        data['products'].insert(0, new_product)
-        
-        # Add new blog post
-        new_blog = {
-            "id": len(data['blog']) + 1,
-            "title": blog_title,
-            "excerpt": blog_excerpt,
-            "content": blog_content, # Store full content
-            "date": datetime.now().strftime("%Y-%m-%d"),
-            "category": "AI News",
-            "author": "MindWeave AI"
-        }
-        data['blog'].insert(0, new_blog)
-        
-        # Keep only last 10 products and 5 blog posts
-        data['products'] = data['products'][:10]
-        data['blog'] = data['blog'][:5]
-        
-        # Update timestamp
-        data['lastUpdate'] = datetime.now().isoformat()
-        
-        # Update stats
-        data['stats']['products'] = len(data['products']) + 17  # 17 existing + new ones
-        data['stats']['sales'] = 2091 + (len(data['products']) * 2)
-        
-        # Save updated data
-        with open(content_data_path, 'w', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-        
-        print(f"✅ Content data updated successfully!")
-        print(f"   - New Product: {product_name}")
-        print(f"   - New Blog Post: {blog_title}")
-        print(f"   - Total Products: {data['stats']['products']}")
-        
-    except Exception as e:
-        print(f"❌ Error updating content data: {str(e)}")
+        data = {"lastUpdate": None, "products": [], "blog": []}
+    data.setdefault("blog", [])
+    data.setdefault("products", [])
+    before_blog = len(data["blog"])
+    before_products = len(data["products"])
+
+    with open(blog_file, "r", encoding="utf-8") as f:
+        blog_content = f.read()
+    title, excerpt, full_content = extract_blog_info(blog_content)
+    if not full_content:
+        raise ValueError("blog file is empty; nothing injected, nothing deleted")
+
+    now = datetime.now(timezone.utc)
+    new_blog = {
+        "id": next_id(data["blog"]),
+        "category": {"ar": "ذكاء اصطناعي", "en": "Artificial Intelligence",
+                     "es": "Inteligencia artificial", "fr": "Intelligence artificielle"},
+        "icon": "🧠",
+        "title": {"ar": title, "en": title},
+        "excerpt": {"ar": excerpt, "en": excerpt},
+        "date": "%d %s %d" % (now.day, AR_MONTHS[now.month - 1], now.year),
+        "publishedDate": now.strftime("%Y-%m-%d"),
+        "publishedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "author": "MindWeave Team",
+        "source": "MindWeave",
+        "image": "assets/og-image.png",
+        "content": {"ar": full_content, "en": full_content},
+    }
+    data["blog"].append(new_blog)  # append only: preserve every existing article and its URL
+
+    if product_file:
+        with open(product_file, "r", encoding="utf-8") as f:
+            lines = [ln.strip() for ln in f.read().strip().split("\n") if ln.strip()]
+        if lines:
+            name = lines[0].lstrip("#").strip()[:60]
+            desc = " ".join(lines[1:3])[:150] if len(lines) > 1 else name
+            data["products"].append({
+                "id": next_id(data["products"]),
+                "name": {"ar": name, "en": name},
+                "description": {"ar": desc, "en": desc},
+                "category": {"ar": "منتجات رقمية", "en": "Digital Products"},
+                "emoji": "✨",
+            })
+
+    assert len(data["blog"]) == before_blog + 1, "article count must only grow"
+    assert len(data["products"]) >= before_products, "products must never shrink"
+    data["lastUpdate"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(content_data_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print("Article injected: id=ai-%d title=%s publishedAt=%s" % (new_blog["id"], title, new_blog["publishedAt"]))
+    print("Articles: %d -> %d (none deleted)" % (before_blog, len(data["blog"])))
+
 
 if __name__ == "__main__":
-    import sys
-    if len(sys.argv) > 2:
-        update_content_data(sys.argv[1], sys.argv[2])
+    if len(sys.argv) > 1:
+        update_content_data(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
     else:
-        print("Usage: python3 inject_content.py <blog_file> <product_file>")
+        print("Usage: python3 inject_content.py <blog_file> [product_file]")

@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المقال | MindWeave</title>
 <link rel="canonical" href="https://mindweave.store/article.html">
-<script>document.querySelector('link[rel="canonical"]').href="https://mindweave.store/article.html"+location.search;</script>
+<script>(function(){var id=new URLSearchParams(location.search).get('id');document.querySelector('link[rel="canonical"]').href="https://mindweave.store/article.html"+(id?"?id="+encodeURIComponent(id):"");})();</script>
   <meta name="description" content="اقرأ أحدث المقالات والدروس التعليمية في عالم الذكاء الاصطناعي">
   
   <!-- SEO & Social Sharing -->
   <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mindweave.store/assets/og-image.png">
+  <meta name="twitter:image" content="https://mindweave.store/assets/og-image.png">
   <meta property="og:title" id="metaOgTitle" content="المقال | MindWeave">
   <meta property="og:description" id="metaOgDesc" content="اقرأ أحدث المقالات والدروس التعليمية في عالم الذكاء الاصطناعي">
   <meta property="twitter:card" content="summary_large_image">
@@ -543,6 +545,7 @@ footer {
 }
 </style>
   <script src="config.js?v=20261218"></script>
+<link rel="stylesheet" href="assets/article-template.css?v=20261221">
 </head>
 <body data-lang="ar">
 
@@ -1217,5 +1220,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 </script>
   <script src="ai-assistant.js?v=20261218"></script>
   <script src="analytics.js?v=20261218"></script>
+<script src="assets/article-template.js?v=20261221"></script>
 </body>
 </html>
