@@ -63,11 +63,12 @@
       window.gtag = function gtag() { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
     }
-    if (!window.__mwGaConfigured) {
+    const existingGaScript = document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}"]`);
+    if (!window.__mwGaConfigured && !existingGaScript) {
       window.gtag('config', MEASUREMENT_ID);
       window.__mwGaConfigured = true;
     }
-    if (!document.querySelector(`script[data-mindweave-ga="${MEASUREMENT_ID}"]`)) {
+    if (!existingGaScript && !document.querySelector(`script[data-mindweave-ga="${MEASUREMENT_ID}"]`)) {
       const script = document.createElement('script');
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
