@@ -601,8 +601,8 @@ footer {
 
   <div class="article-content reveal" id="articleContent"></div>
   <section class="article-cta reveal" aria-label="ابدأ مع MindWeave">
-    <div><h3>حوّل الفكرة إلى أمر قابل للاستخدام</h3><p>جرّب Prompt Lab مجانًا أو ابدأ من مجموعة الأوامر العملية.</p></div>
-    <div class="article-cta-actions"><a class="cta-primary" id="articleLabCta" href="prompt-lab.html?utm_source=blog&utm_medium=organic&utm_campaign=article_cta">جرّب Prompt Lab</a><a class="cta-secondary" id="articleFreeCta" href="campaign-free-prompts.html?utm_source=blog&utm_medium=organic&utm_campaign=article_cta">10 أوامر مجانية</a></div>
+    <div><h3 data-i18n="cta.h">حوّل الفكرة إلى أمر قابل للاستخدام</h3><p data-i18n="cta.p">جرّب Prompt Lab مجانًا أو ابدأ من مجموعة الأوامر العملية.</p></div>
+    <div class="article-cta-actions"><a class="cta-primary" id="articleLabCta" href="prompt-lab.html?utm_source=blog&utm_medium=organic&utm_campaign=article_cta" data-i18n="cta.lab">جرّب Prompt Lab</a><a class="cta-secondary" id="articleFreeCta" href="campaign-free-prompts.html?utm_source=blog&utm_medium=organic&utm_campaign=article_cta" data-i18n="cta.free">10 أوامر مجانية</a></div>
   </section>
 
   <div class="article-footer reveal">
@@ -638,7 +638,7 @@ const translations = {
     back: "← العودة إلى المدونة",
     author: "فريق MindWeave",
     share: { twitter: "تويتر", facebook: "فيسبوك", linkedin: "لينكدإن", copy: "نسخ الرابط" },
-    related: { title: "📖 مقالات ذات صلة" },
+    related: { title: "📖 مقالات ذات صلة" }, cta:{h:"حوّل الفكرة إلى أمر قابل للاستخدام",p:"جرّب Prompt Lab مجانًا أو ابدأ من مجموعة الأوامر العملية.",lab:"جرّب Prompt Lab",free:"10 أوامر مجانية",video:"شاهد الفيديو التعريفي ثم جرّب الأوامر المجانية في Prompt Lab."},
     footer: { desc: "منصة عالمية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، وأدوات الإبداع.", platform: "المنصة", support: "الدعم", legal: "قانوني", about: "من نحن", contact: "تواصل معنا", faq: "الأسئلة الشائعة", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", copyright: "© 2026 MindWeave — جميع الحقوق محفوظة 🧠" }
   },
   en: {
@@ -646,7 +646,7 @@ const translations = {
     back: "← Back to Blog",
     author: "MindWeave Team",
     share: { twitter: "Twitter", facebook: "Facebook", linkedin: "LinkedIn", copy: "Copy Link" },
-    related: { title: "📖 Related Articles" },
+    related: { title: "📖 Related Articles" }, cta:{h:"Turn the idea into a usable prompt",p:"Try Prompt Lab for free, or start with the practical prompt pack.",lab:"Try Prompt Lab",free:"10 free prompts",video:"Watch the intro video, then try the free prompts in Prompt Lab."},
     footer: { desc: "A comprehensive global platform for AI prompts, digital templates, and creative tools.", platform: "Platform", support: "Support", legal: "Legal", about: "About", contact: "Contact", faq: "FAQ", privacy: "Privacy Policy", terms: "Terms of Service", copyright: "© 2026 MindWeave — All Rights Reserved 🧠" }
   },
   es: {
@@ -654,7 +654,7 @@ const translations = {
     back: "← Volver al Blog",
     author: "Equipo MindWeave",
     share: { twitter: "Twitter", facebook: "Facebook", linkedin: "LinkedIn", copy: "Copiar Enlace" },
-    related: { title: "📖 Artículos Relacionados" },
+    related: { title: "📖 Artículos Relacionados" }, cta:{h:"Convierte la idea en un prompt usable",p:"Prueba Prompt Lab gratis o empieza con el pack de prompts prácticos.",lab:"Probar Prompt Lab",free:"10 prompts gratis",video:"Mira el video y prueba los prompts gratis en Prompt Lab."},
     footer: { desc: "Plataforma global integral para prompts de IA, plantillas digitales y herramientas creativas.", platform: "Plataforma", support: "Soporte", legal: "Legal", about: "Nosotros", contact: "Contacto", faq: "FAQ", privacy: "Política de Privacidad", terms: "Términos de Servicio", copyright: "© 2026 MindWeave — Todos los derechos reservados 🧠" }
   },
   fr: {
@@ -662,7 +662,7 @@ const translations = {
     back: "← Retour au Blog",
     author: "Équipe MindWeave",
     share: { twitter: "Twitter", facebook: "Facebook", linkedin: "LinkedIn", copy: "Copier le Lien" },
-    related: { title: "📖 Articles Connexes" },
+    related: { title: "📖 Articles Connexes" }, cta:{h:"Transformez l'idée en prompt utilisable",p:"Essayez Prompt Lab gratuitement ou commencez par le pack de prompts.",lab:"Essayer Prompt Lab",free:"10 prompts gratuits",video:"Regardez la vidéo puis essayez les prompts gratuits dans Prompt Lab."},
     footer: { desc: "Plateforme mondiale complète pour les prompts IA, templates numériques et outils créatifs.", platform: "Plateforme", support: "Support", legal: "Juridique", about: "À propos", contact: "Contact", faq: "FAQ", privacy: "Politique de Confidentialité", terms: "Conditions d'Utilisation", copyright: "© 2026 MindWeave — Tous droits réservés 🧠" }
   }
 };
@@ -1035,7 +1035,7 @@ const blogPosts = [
   }
 ];
 
-let currentLang = localStorage.getItem('mw_lang') || 'ar';
+let currentLang = (()=>{const q=new URLSearchParams(location.search).get('lang');const v=['ar','en','es','fr'].includes(q)?q:(localStorage.getItem('mw_lang')||'ar');return ['ar','en','es','fr'].includes(v)?v:'ar';})();
 let cart = JSON.parse(localStorage.getItem('mw_cart') || '[]');
 
 function updateLanguage() {
@@ -1053,7 +1053,7 @@ function updateLanguage() {
   document.getElementById('currentLangLabel').textContent = labels[currentLang];
   
   document.body.setAttribute('data-lang', currentLang);
-  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr'; document.documentElement.lang = currentLang;
   
   renderArticle();
 }
@@ -1112,7 +1112,7 @@ async function renderArticle() {
           const title = typeof aiPost.title === 'object' ? aiPost.title : { ar: aiPost.title, en: aiPost.title };
           const category = typeof aiPost.category === 'object' ? aiPost.category : { ar: aiPost.category, en: aiPost.category };
           const rawContent = aiPost.content || aiPost.excerpt;
-          const videoHtml = aiPost.video ? `<div class="article-video"><video controls playsinline preload="metadata"><source src="${aiPost.video}" type="video/mp4">فيديو الحملة التعريفية</video><p class="video-caption">شاهد الفيديو التعريفي ثم جرّب الأوامر المجانية في Prompt Lab.</p></div>` : '';
+          const videoHtml = aiPost.video ? `<div class="article-video"><video controls playsinline preload="metadata"><source src="${aiPost.video}" type="video/mp4">فيديو الحملة التعريفية</video><p class="video-caption">${(translations[currentLang].cta||{}).video||''}</p></div>` : '';
           
           post = {
             id: postId,
