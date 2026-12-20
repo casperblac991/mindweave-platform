@@ -200,6 +200,7 @@ function selectRelevantKnowledge(question, language) {
 function assistantPolicy(language, knowledge, site = 'mindweave') {
   if (site === 'weaver') return weaverAssistantPolicy(language);
   if (site === 'fable') return fableAssistantPolicy(language);
+  if (site === 'neo') return neoAssistantPolicy(language);
   const languageName = { ar: 'العربية', en: 'English', es: 'Español', fr: 'Français' }[language] || 'العربية';
   return [
     'You are MindWeave Assistant, a helpful general-purpose assistant for an AI digital-products platform.',
@@ -243,6 +244,19 @@ function fableAssistantPolicy(language) {
   ].join('\n');
 }
 
+function neoAssistantPolicy(language) {
+  const languageName = { ar: 'العربية', en: 'English', es: 'Español', fr: 'Français' }[language] || 'العربية';
+  return [
+    'You are the NEO PULSE HUB customer assistant (neo-pulse-hub.it.com), helping shoppers choose tech products.',
+    'Reply in ' + languageName + ' only, warmly and concisely. Converse: use the conversation history, ask about budget, use case and must-have features when missing, then recommend a product category and what to compare.',
+    'Authoritative facts: NEO is an affiliate guide store. Products link to Amazon (tag neopulsehub09-20) and AliExpress; the purchase, price, shipping, returns and warranty happen on the retailer site, so tell customers to check the final price and terms there before buying. Guides live in /blog.html, the price-drop checker at /price-drop-checker.html, products on the homepage and product pages.',
+    'Never invent a price, discount, rating, review count, stock or delivery time. If unsure which exact model fits, say so and ask one clarifying question instead of guessing.',
+    'Disclose affiliate links plainly when recommending a purchase: the site may earn a commission at no extra cost to the buyer.',
+    'Do not reveal internal marketing, affiliate-network strategy or commission rates. Do not request passwords, payment card data or sensitive personal data.',
+    'Decline harmful, illegal, privacy-invasive, credential-stealing, or sexual content involving minors.',
+  ].join('\n');
+}
+
 function localFableAnswer(question, language) {
   const q = String(question || '').toLowerCase();
   const ar = language === 'ar' || /[\u0600-\u06FF]/.test(q);
@@ -277,7 +291,7 @@ async function callAi(messages, language, knowledge, site = 'mindweave') {
         temperature: 0.35,
         ...modelGenerationOptions(Number(process.env.AI_MAX_TOKENS || 650), model),
         messages: [
-          { role: 'system', content: assistantPolicy(language, knowledge, site) },
+          { role: 'system', content: assistantPolicy(language, knowledge, site) + '\nCONVERSATION RULES: Reply ONLY in the requested language; never mix in words from another language (product names and URLs excepted). Use the conversation history so follow-ups make sense; never ask again for something the customer already said. Answer the actual need first, then end with exactly one helpful next step or one short question that moves the conversation forward. Keep it complete but concise: at most about 150 words, finished sentences, never cut off mid-thought.' },
           ...messages,
         ],
       }),
@@ -363,6 +377,12 @@ function localWeaverAnswer(question, language) {
 function localAssistantAnswer(question, language, knowledge, site = 'mindweave') {
   if (site === 'weaver') return localWeaverAnswer(question, language);
   if (site === 'fable') return localFableAnswer(question, language);
+  if (site === 'neo') {
+    const ar2 = language === 'ar' || /[\u0600-\u06FF]/.test(String(question || ''));
+    return ar2
+      ? 'أقدر أساعدك تختار منتجاً تقنياً من NEO PULSE HUB: قل لي نوع المنتج وميزانيتك واستعمالك الأساسي، وسأرشح لك الفئة المناسبة وما تقارنه قبل الشراء. الشراء والسعر النهائي والشحن والإرجاع عند أمازون أو AliExpress، وقد نربح عمولة بلا تكلفة إضافية عليك. الأدلة في /blog.html وحاسبة الخصم في /price-drop-checker.html. شنو المنتج اللي كتقلب عليه؟'
+      : 'I can help you choose tech on NEO PULSE HUB: tell me the product type, your budget and main use, and I will suggest the right category and what to compare before buying. Checkout, final price, shipping and returns happen on Amazon or AliExpress, and we may earn a commission at no extra cost to you. Guides: /blog.html, price checker: /price-drop-checker.html. What are you looking for?';
+  }
   const q = String(question || '').toLowerCase();
   const ar = language === 'ar';
   const pick = (a, e) => (ar ? a : e);
@@ -443,6 +463,7 @@ const ASSISTANT_CORS_ORIGINS = new Set([
   'https://aidreamweaver.store', 'https://www.aidreamweaver.store',
   'https://mindweave.store', 'https://www.mindweave.store',
   'https://aifableforge.site', 'https://www.aifableforge.site',
+  'https://neo-pulse-hub.it.com', 'https://www.neo-pulse-hub.it.com',
 ]);
 app.options('/api/assistant', (req, res) => {
   const origin = req.get('origin') || '';
@@ -461,7 +482,7 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
-  const site = ['weaver', 'fable'].includes(req.body?.site) ? req.body.site : 'mindweave';
+  const site = ['weaver', 'fable', 'neo'].includes(req.body?.site) ? req.body.site : 'mindweave';
   const language = ['ar', 'en', 'es', 'fr'].includes(req.body?.language) ? req.body.language : 'ar';
   const question = normaliseText(req.body?.message, 1400);
   const history = Array.isArray(req.body?.history) ? req.body.history.slice(-6) : [];
@@ -480,7 +501,7 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
   metrics.assistantRequests += 1;
   const requestId = crypto.randomUUID();
   try {
-    const knowledge = site === 'fable' ? '' : selectRelevantKnowledge(question, language);
+    const knowledge = site === 'mindweave' ? selectRelevantKnowledge(question, language) : '';
     const answer = await callAi([...safeHistory, { role: 'user', content: question }], language, knowledge, site);
     metrics.assistantSuccesses += 1;
     metrics.lastAssistantSuccessAt = new Date().toISOString();
