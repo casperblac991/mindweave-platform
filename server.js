@@ -688,7 +688,9 @@ app.post('/api/ops/sources', requireOpsUser, async (req, res) => {
 const paypalApiBase = () => config.paypalEnvironment === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
 
 function paypalReady() {
-  return Boolean(config.paypalClientId && config.paypalClientSecret);
+  // Sandbox credentials must never create or capture orders, even via a
+  // direct API call that bypasses the checkout page's paused state.
+  return config.paypalEnvironment === 'live' && Boolean(config.paypalClientId && config.paypalClientSecret);
 }
 
 async function paypalAccessToken() {
@@ -798,7 +800,6 @@ app.post('/api/paypal/orders', rateLimitPayment, async (req, res) => {
         Prefer: 'return=representation',
         'PayPal-Request-Id': crypto.randomUUID(),
       },
-      signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
         intent: 'CAPTURE',
         purchase_units: [{
