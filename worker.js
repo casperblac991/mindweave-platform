@@ -84,6 +84,139 @@ async function promptEnhance(req, env) {
   if (out) return json(req, { answer: out.answer, targetModel, model: out.model, fallback: false, latencyMs: Date.now() - t0 });
   return json(req, { error: 'AI_UNAVAILABLE', message: 'خدمة تحسين الأمر غير متاحة حالياً.', fallback: true }, 503);
 }
+
+/* --- Server-side page meta (QA3 2026-12-21) ---
+   Article/product <title>, meta description, OG/Twitter, canonical and the
+   first <h1> are set by the Worker from dist/mw-meta.json (generated at
+   build time from content-data.json by scripts/build-preview.js), so
+   crawlers and no-JS visitors see the real title, not a generic JS-only
+   placeholder. Unknown ids get an honest HTTP 404 (the page JS renders the
+   same not-found message). If the meta file is unavailable we fall back to
+   plain static assets rather than breaking the page. */
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+let metaCache = null;
+async function loadMeta(env, req) {
+  if (metaCache) return metaCache;
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL('/mw-meta.json', req.url)));
+    if (!r.ok) return null;
+    metaCache = await r.json();
+    return metaCache;
+  } catch { return null; }
+}
+async function assetHtml(env, req, path) {
+  let url = new URL(path, req.url);
+  for (let i = 0; i < 3; i++) {
+    const r = await env.ASSETS.fetch(new Request(url));
+    if ([301, 302, 307, 308].includes(r.status)) {
+      const loc = r.headers.get('Location');
+      if (!loc) return null;
+      url = new URL(loc, url);
+      continue;
+    }
+    if (!r.ok) return null;
+    return await r.text();
+  }
+  return null;
+}
+function pick(field, lang) {
+  if (!field) return '';
+  if (typeof field === 'string') return field;
+  return field[lang] || field.ar || field.en || '';
+}
+function setMeta(html, id, value) {
+  const re = new RegExp('(<meta[^>]*id="' + id + '"[^>]*content=")[^"]*(")');
+  if (re.test(html)) return html.replace(re, '$1' + esc(value) + '$2');
+  return html;
+}
+async function pageWithMeta(kind, req, env) {
+  const url = new URL(req.url);
+  const id = url.searchParams.get('id');
+  const langParam = url.searchParams.get('lang');
+  const lang = ['ar', 'en', 'es', 'fr'].includes(langParam) ? langParam : 'ar';
+  const meta = await loadMeta(env, req);
+  if (!meta) return env.ASSETS.fetch(req);
+  const table = kind === 'article' ? (meta.articles || {}) : (meta.products || {});
+  // Bare product.html keeps its long-standing default product (id 1);
+  // bare article.html has no article, so it is an honest not-found.
+  const entry = id !== null ? table[id] : (kind === 'product' ? table['1'] : null);
+  const html = await assetHtml(env, req, kind === 'article' ? '/article' : '/product');
+  if (!html) return env.ASSETS.fetch(req);
+  const nf = {
+    ar: kind === 'article'
+      ? ['المقال المطلوب غير موجود', 'هذا الرابط لا يقابل مقالاً موجوداً في MindWeave. تصفح جميع المقالات في المدونة.']
+      : ['المنتج غير موجود', 'هذا الرابط لا يقابل منتجاً موجوداً في MindWeave. تصفح كل المنتجات الرقمية في المتجر.'],
+    en: kind === 'article'
+      ? ['The requested article was not found', 'This link does not match an existing MindWeave article.']
+      : ['Product not found', 'This link does not match an existing MindWeave product.'],
+    es: kind === 'article'
+      ? ['El artículo solicitado no existe', 'Este enlace no corresponde a un artículo de MindWeave.']
+      : ['Producto no encontrado', 'Este enlace no corresponde a un producto de MindWeave.'],
+    fr: kind === 'article'
+      ? ['Article introuvable', 'Ce lien ne correspond à aucun article MindWeave.']
+      : ['Produit introuvable', 'Ce lien ne correspond à aucun produit MindWeave.'],
+  }[lang];
+  const name = entry ? pick(entry.title, lang) : nf[0];
+  const desc = entry ? pick(entry.desc, lang) : nf[1];
+  const title = name + ' | MindWeave';
+  const canonical = 'https://mindweave.store/' + kind + '.html'
+    + (entry && id !== null ? '?id=' + encodeURIComponent(id) : '');
+  let out = html.replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>');
+  out = setMeta(out, 'metaDescription', desc);
+  out = setMeta(out, 'metaOgTitle', title);
+  out = setMeta(out, 'metaOgDesc', desc);
+  out = setMeta(out, 'metaTwTitle', title);
+  out = setMeta(out, 'metaTwDesc', desc);
+  if (!out.includes('property="og:title"')) {
+    out = out.replace('</head>',
+      '<meta property="og:type" content="' + (kind === 'article' ? 'article' : 'product') + '">'
+      + '<meta property="og:title" id="metaOgTitle" content="' + esc(title) + '">'
+      + '<meta property="og:description" id="metaOgDesc" content="' + esc(desc) + '">'
+      + '<meta property="og:image" content="https://mindweave.store/assets/og-image.png">'
+      + '<meta name="twitter:card" content="summary_large_image">'
+      + '<meta name="twitter:title" id="metaTwTitle" content="' + esc(title) + '">'
+      + '<meta name="twitter:description" id="metaTwDesc" content="' + esc(desc) + '">'
+      + '</head>');
+  }
+  if (/<link rel="canonical" href="[^"]*">/.test(out)) {
+    out = out.replace(/<link rel="canonical" href="[^"]*">/,
+      '<link rel="canonical" href="' + esc(canonical) + '">');
+  } else {
+    out = out.replace('</head>', '<link rel="canonical" href="' + esc(canonical) + '"></head>');
+  }
+  if (!entry && !out.includes('name="robots"')) {
+    out = out.replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
+  }
+  if (kind === 'article') {
+    out = out.replace('<h1 id="articleTitle"></h1>',
+      '<h1 id="articleTitle">' + esc(name) + '</h1>');
+  } else {
+    out = out.replace('<h1>منتجات MindWeave الرقمية</h1>', '<h1>' + esc(name) + '</h1>');
+  }
+  return new Response(req.method === 'HEAD' ? null : out, {
+    status: entry ? 200 : 404,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'public, max-age=300',
+    },
+  });
+}
+async function favicon(req, env) {
+  // Prefer the build-generated dist/favicon.ico; fall back to the PNG icon
+  // bytes so /favicon.ico is a direct 200 either way (never a redirect).
+  const direct = await env.ASSETS.fetch(req);
+  if (direct.ok) return direct;
+  const png = await env.ASSETS.fetch(new Request(new URL('/assets/favicon.png', req.url)));
+  if (!png.ok) return direct;
+  return new Response(req.method === 'HEAD' ? null : png.body, {
+    status: 200,
+    headers: { 'Content-Type': 'image/x-icon', 'Cache-Control': 'public, max-age=86400' },
+  });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -102,6 +235,15 @@ export default {
         return json(req, { error: 'PAYPAL_DISABLED', message: 'الدفع المباشر متوقف مؤقتاً. لم يتم خصم أي مبلغ.' }, 503);
       }
       return json(req, { error: 'NOT_FOUND' }, 404);
+    }
+    if (req.method === 'GET' || req.method === 'HEAD') {
+      if (url.pathname === '/favicon.ico') return favicon(req, env);
+      if (url.pathname === '/article' || url.pathname === '/article.html') {
+        return pageWithMeta('article', req, env);
+      }
+      if (url.pathname === '/product' || url.pathname === '/product.html') {
+        return pageWithMeta('product', req, env);
+      }
     }
     return env.ASSETS.fetch(req);
   },

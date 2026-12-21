@@ -71,12 +71,58 @@ for (const rel of EXTRA_FILES) {
   if (fs.existsSync(src)) copyFile(src, rel);
 }
 
+
+/* QA3 2026-12-21: /favicon.ico must be a direct 200 (browsers and crawlers
+ * request it by name) and article/product titles must exist server-side.
+ * The .ico is generated from the existing PNG icon (browsers accept the PNG
+ * payload), and mw-meta.json carries per-article/product titles+descriptions
+ * extracted from content-data.json for worker.js to inject into the HTML.
+ * Regenerating both here means new articles/products are covered by the
+ * next build with no manual list to maintain. */
+const faviconSrc = path.join(root, 'assets', 'favicon.png');
+if (fs.existsSync(faviconSrc)) {
+  copyFile(faviconSrc, 'favicon.ico');
+} else {
+  console.error('build-preview: assets/favicon.png missing, cannot make favicon.ico');
+  process.exit(1);
+}
+try {
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'content-data.json'), 'utf8'));
+  const clip = (v) => {
+    const out = {};
+    for (const lang of ['ar', 'en', 'es', 'fr']) {
+      const s = v && typeof v === 'object' ? v[lang] : (lang === 'ar' ? v : '');
+      if (s) out[lang] = String(s).trim().slice(0, 300);
+    }
+    return out;
+  };
+  const meta = { articles: {}, products: {} };
+  for (const post of data.blog || []) {
+    const entry = { title: clip(post.title), desc: clip(post.excerpt) };
+    meta.articles['ai-' + post.id] = entry;
+    meta.articles[String(post.id)] = entry;
+  }
+  for (const product of data.products || []) {
+    meta.products[String(product.id)] = {
+      title: clip(product.name), desc: clip(product.description),
+    };
+  }
+  fs.writeFileSync(path.join(dist, 'mw-meta.json'), JSON.stringify(meta));
+  copied += 1;
+  console.log(`build-preview: mw-meta.json articles=${(data.blog || []).length} products=${(data.products || []).length}`);
+} catch (err) {
+  console.error('build-preview: mw-meta.json generation failed:', err.message);
+  process.exit(1);
+}
+
 const required = [
   'index.html',
   'sitemap.xml',
   'robots.txt',
   '404.html',
   'content-data.json',
+  'favicon.ico',
+  'mw-meta.json',
   'downloads/chatgpt-beginner-guide.pdf',
   'downloads/chatgpt-beginner-guide.txt',
   'campaign-assets/welcome-ar.html',

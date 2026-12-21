@@ -2,7 +2,9 @@
 # Build first:  node scripts/build-preview.js
 # Deploy:       npx wrangler deploy --name mindweave-platform-preview --assets ./dist --compatibility-date 2025-01-01
 # worker.js serves /api/* (assistant, prompt/enhance, health, honest
-# disabled PayPal config); everything else is static assets from dist/.
+# disabled PayPal config), /favicon.ico (direct 200) and article/product
+# pages with server-side title/meta/h1 + honest 404 for unknown ids;
+# everything else is static assets from dist/.
 # Secrets Said pastes in Cloudflare (never commit values): GROQ_API_KEY
 # Optional: NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, OPENAI_API_KEY
 name = "mindweave-platform-preview"
@@ -13,4 +15,4 @@ compatibility_date = "2025-01-01"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/api/*"]
+run_worker_first = ["/api/*", "/favicon.ico", "/article", "/article.html", "/product", "/product.html"]
