@@ -6,7 +6,8 @@
   <title>المقال | MindWeave</title>
 <link rel="canonical" href="https://mindweave.store/article.html">
 <script>(function(){var id=new URLSearchParams(location.search).get('id');document.querySelector('link[rel="canonical"]').href="https://mindweave.store/article.html"+(id?"?id="+encodeURIComponent(id):"");})();</script>
-  <meta name="description" content="اقرأ أحدث المقالات والدروس التعليمية في عالم الذكاء الاصطناعي">
+  <meta name="description" id="metaDescription" content="اقرأ أحدث المقالات والدروس التعليمية في عالم الذكاء الاصطناعي">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   
   <!-- SEO & Social Sharing -->
   <meta property="og:type" content="article">
@@ -1137,12 +1138,38 @@ async function renderArticle() {
     } catch (e) { console.log('Error loading AI post', e); }
   }
   
-  if (!post) {
-    const numericId = parseInt(postId);
-    post = blogPosts.find(p => p.id === numericId) || blogPosts[0];
+  if (!post && postId && /^\d+$/.test(postId)) {
+    post = blogPosts.find(p => p.id === parseInt(postId, 10));
   }
-  
-  if (!post) return;
+
+  if (!post) {
+    /* Honest not-found: never silently substitute another article. */
+    const nf = {
+      ar: { title: 'المقال المطلوب غير موجود', desc: 'هذا الرابط لا يقابل مقالاً موجوداً في MindWeave. تصفح جميع المقالات في المدونة.', back: 'تصفح جميع المقالات في المدونة' },
+      en: { title: 'The requested article was not found', desc: 'This link does not match an existing MindWeave article. Browse all articles on the blog.', back: 'Browse all articles on the blog' },
+      es: { title: 'El artículo solicitado no existe', desc: 'Este enlace no corresponde a un artículo existente de MindWeave. Ver todos los artículos del blog.', back: 'Ver todos los artículos del blog' },
+      fr: { title: "L'article demandé est introuvable", desc: "Ce lien ne correspond à aucun article existant de MindWeave. Parcourir tous les articles du blog.", back: 'Parcourir tous les articles du blog' }
+    }[currentLang] || null;
+    const msg = nf || { title: 'The requested article was not found', desc: 'This link does not match an existing MindWeave article.', back: 'Browse all articles on the blog' };
+    document.title = msg.title + ' | MindWeave';
+    const md = document.getElementById('metaDescription');
+    if (md) md.setAttribute('content', msg.desc);
+    ['metaOgTitle', 'metaTwTitle'].forEach((id) => { const el = document.getElementById(id); if (el) el.setAttribute('content', msg.title); });
+    ['metaOgDesc', 'metaTwDesc'].forEach((id) => { const el = document.getElementById(id); if (el) el.setAttribute('content', msg.desc); });
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.href = 'https://mindweave.store/blog.html';
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
+    robots.content = 'noindex,follow';
+    const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+    setText('articleCategory', ''); setText('articleTitle', msg.title);
+    setText('articleDate', ''); setText('articleReadTime', ''); setText('articleIcon', ''); setText('articleAuthor', '');
+    const contentEl = document.getElementById('articleContent');
+    if (contentEl) contentEl.innerHTML = '<div class="mw-not-found"><p>' + msg.title + '.</p><p><a href="blog.html">' + msg.back + '</a></p></div>';
+    const relatedEl = document.getElementById('relatedGrid');
+    if (relatedEl) relatedEl.innerHTML = '';
+    return;
+  }
   
   const pick = (obj) => (obj && typeof obj === 'object') ? (obj[currentLang] || obj.en || obj.ar || '') : (obj || '');
   document.getElementById('articleCategory').textContent = pick(post.category);
@@ -1157,6 +1184,8 @@ async function renderArticle() {
   // Update Meta Tags for Social Sharing
   const metaTitle = pick(post.title);
   const metaDesc = post.excerpt ? pick(post.excerpt) : pick(post.title);
+  const metaDescEl = document.getElementById('metaDescription');
+  if (metaDescEl && metaDesc) metaDescEl.setAttribute('content', metaDesc);
   document.getElementById('metaOgTitle').setAttribute('content', metaTitle);
   document.getElementById('metaOgDesc').setAttribute('content', metaDesc);
   document.getElementById('metaTwTitle').setAttribute('content', metaTitle);

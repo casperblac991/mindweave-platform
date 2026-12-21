@@ -4,6 +4,19 @@
    Rejecting is one click and never blocks content. */
 (function () {
   var script = document.currentScript;
+  /* Favicon for every page that loads this shared script (homepage already
+     declares it statically; skip then). Resolved against this script's own
+     URL so campaign-assets/ pages (../consent.js) also reach /assets/.
+     Independent of analytics consent below. */
+  try {
+    if (!document.querySelector('link[rel~="icon"]')) {
+      var iconLink = document.createElement('link');
+      iconLink.rel = 'icon';
+      iconLink.type = 'image/png';
+      iconLink.href = script && script.src ? new URL('assets/favicon.png', script.src).href : '/assets/favicon.png';
+      document.head.appendChild(iconLink);
+    }
+  } catch (e) {}
   var GA_ID = (script && script.getAttribute('data-ga-id')) || 'G-JPL2X4S8LJ';
   var KEY = 'analytics_consent_' + location.hostname;
   window.dataLayer = window.dataLayer || [];
