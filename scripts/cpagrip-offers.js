@@ -5,7 +5,7 @@
   if (!slots.length || window.__cpagripOffersStarted) return;
   window.__cpagripOffersStarted = true;
 
-  const lang = (document.body?.dataset.lang || document.documentElement.lang || 'ar').split('-')[0].toLowerCase();
+  const lang = ((() => { try { return localStorage.getItem('mw_lang'); } catch (e) { return null; } })() || document.body?.dataset.lang || document.documentElement.lang || 'ar').split('-')[0].toLowerCase();
   const copy = {
     ar: { load: 'اعرض العروض المناسبة لبلدك', privacy: 'بالضغط، يرسل متصفحك طلبًا إلى CPAGrip مع بيانات تقنية مثل عنوان IP ونوع المتصفح لتحديد العروض المناسبة لموقعك. كما يُنشأ معرّف عشوائي غير شخصي لتسجيل الإحالات واحتساب التحويلات.', loading: 'جارٍ تحميل العروض…', empty: 'لا توجد عروض متاحة حاليًا لهذا الموقع الجغرافي.', error: 'تعذّر تحميل العروض. أعد تحميل الصفحة وحاول مرة أخرى.', action: 'اعرف تفاصيل العرض', note: 'العرض من جهة خارجية وقد يتطلب تسجيلًا أو إكمال خطوات. راجع الشروط قبل المتابعة.', completion: 'تم تسجيل تحويل لهذا العرض.' },
     en: { load: 'Show offers for my location', privacy: 'By clicking, your browser requests offers from CPAGrip. Technical data such as your IP address and browser type may be sent to match offers to your location. A random, non-personal ID is also created for referral attribution and conversion tracking.', loading: 'Loading offers…', empty: 'No offers are available for your location right now.', error: 'Offers could not be loaded. Reload the page and try again.', action: 'View offer details', note: 'Third-party offers may require registration or additional steps. Review the terms before continuing.', completion: 'A conversion has been recorded for this offer.' },
