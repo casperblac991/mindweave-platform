@@ -46,3 +46,8 @@
   .share-btn{flex:1 1 calc(50% - .8rem);justify-content:center}
   .article-meta{justify-content:center;text-align:center}
 }
+
+.mw-lang-note{border:1px solid var(--border,rgba(0,212,255,.35));border-radius:14px;padding:.8rem 1rem;background:rgba(0,212,255,.08);font-size:.95rem}
+.blog-meta{flex-wrap:wrap;row-gap:.4rem}
+.blog-title a{color:inherit;text-decoration:none}
+.blog-title a:hover,.blog-title a:focus-visible{color:var(--primary,#00D4FF);text-decoration:underline}

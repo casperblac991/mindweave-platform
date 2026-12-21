@@ -545,8 +545,8 @@ footer {
   transform: translateY(0);
 }
 </style>
-  <script src="config.js?v=20261221c"></script>
-<link rel="stylesheet" href="assets/article-template.css?v=20261221c">
+  <script src="config.js?v=20261222a"></script>
+<link rel="stylesheet" href="assets/article-template.css?v=20261222a">
 <link rel="stylesheet" href="mw-live-fixes.css?v=20261221d"></head>
 <body data-lang="ar">
 
@@ -1108,7 +1108,8 @@ async function renderArticle() {
               if (text.startsWith('###')) return `<h3>${inlineMarkdown(text.replace(/^###\s*/, ''))}</h3>`;
               if (text.startsWith('##')) return `<h2>${inlineMarkdown(text.replace(/^##\s*/, ''))}</h2>`;
               if (text.startsWith('#')) return `<h2>${inlineMarkdown(text.replace(/^#+\s*/, ''))}</h2>`;
-              if (text.startsWith('- ')) return `<p style="margin-inline-start:1.2rem">• ${inlineMarkdown(text.slice(2))}</p>`;
+              if (text.startsWith('- ') || text.startsWith('* ')) return `<p style="margin-inline-start:1.2rem">• ${inlineMarkdown(text.slice(2))}</p>`;
+              if (/^\d+\.\s/.test(text)) return `<p style="margin-inline-start:1.2rem">${inlineMarkdown(text)}</p>`;
               return `<p>${inlineMarkdown(text)}</p>`;
             }).join('');
           };
@@ -1129,8 +1130,8 @@ async function renderArticle() {
             content: {
               ar: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.ar) : getHtml(rawContent)),
               en: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.en || rawContent.ar) : getHtml(rawContent)),
-              es: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.es || rawContent.en || rawContent.ar) : getHtml(rawContent)),
-              fr: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.fr || rawContent.en || rawContent.ar) : getHtml(rawContent))
+              es: videoHtml + (typeof rawContent === 'object' && !rawContent.es ? '<p class="mw-lang-note">ℹ️ El cuerpo de este artículo aún no está traducido al español; se muestra en inglés.</p>' : '') + (typeof rawContent === 'object' ? getHtml(rawContent.es || rawContent.en || rawContent.ar) : getHtml(rawContent)),
+              fr: videoHtml + (typeof rawContent === 'object' && !rawContent.fr ? "<p class=\"mw-lang-note\">ℹ️ Le corps de cet article n'est pas encore traduit en français ; il est affiché en anglais.</p>" : '') + (typeof rawContent === 'object' ? getHtml(rawContent.fr || rawContent.en || rawContent.ar) : getHtml(rawContent))
             }
           };
         }
@@ -1248,7 +1249,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 </script>
   <script src="ai-assistant.js?v=20261221f"></script>
-  <script src="analytics.js?v=20261221c"></script>
-<script src="assets/article-template.js?v=20261221c"></script>
+  <script src="analytics.js?v=20261222a"></script>
+<script src="assets/article-template.js?v=20261222a"></script>
 <script src="mw-live-fixes.js?v=20261221f"></script></body>
 </html>

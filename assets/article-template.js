@@ -11,10 +11,10 @@
   var FALLBACK_IMAGE = 'assets/og-image.png';
   var AR_MONTHS = { 'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5, 'يونيو': 6, 'يوليو': 7, 'أغسطس': 8, 'اغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'اكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12 };
   var L = {
-    ar: { toc: 'محتويات المقال', published: 'نُشر في', by: 'بقلم', source: 'المصدر', sourceName: 'مدونة MindWeave', team: 'فريق MindWeave', whatsapp: 'واتساب', share: 'مشاركة', related: '📖 مقالات ذات صلة', notFound: 'المقال المطلوب غير موجود.', backBlog: 'تصفح جميع المقالات في المدونة', heroAlt: 'صورة المقال' },
-    en: { toc: 'In this article', published: 'Published', by: 'By', source: 'Source', sourceName: 'MindWeave Blog', team: 'MindWeave Team', whatsapp: 'WhatsApp', share: 'Share', related: '📖 Related articles', notFound: 'The requested article was not found.', backBlog: 'Browse all articles on the blog', heroAlt: 'Article image' },
-    es: { toc: 'En este artículo', published: 'Publicado el', by: 'Por', source: 'Fuente', sourceName: 'Blog de MindWeave', team: 'Equipo MindWeave', whatsapp: 'WhatsApp', share: 'Compartir', related: '📖 Artículos relacionados', notFound: 'El artículo solicitado no existe.', backBlog: 'Ver todos los artículos del blog', heroAlt: 'Imagen del artículo' },
-    fr: { toc: 'Dans cet article', published: 'Publié le', by: 'Par', source: 'Source', sourceName: 'Blog MindWeave', team: 'Équipe MindWeave', whatsapp: 'WhatsApp', share: 'Partager', related: '📖 Articles associés', notFound: "L'article demandé est introuvable.", backBlog: 'Parcourir tous les articles du blog', heroAlt: "Image de l'article" }
+    ar: { toc: 'محتويات المقال', read: 'دقائق قراءة', published: 'نُشر في', by: 'بقلم', source: 'المصدر', sourceName: 'مدونة MindWeave', team: 'فريق MindWeave', whatsapp: 'واتساب', share: 'مشاركة', related: '📖 مقالات ذات صلة', notFound: 'المقال المطلوب غير موجود.', backBlog: 'تصفح جميع المقالات في المدونة', heroAlt: 'صورة المقال' },
+    en: { toc: 'In this article', read: 'min read', published: 'Published', by: 'By', source: 'Source', sourceName: 'MindWeave Blog', team: 'MindWeave Team', whatsapp: 'WhatsApp', share: 'Share', related: '📖 Related articles', notFound: 'The requested article was not found.', backBlog: 'Browse all articles on the blog', heroAlt: 'Article image' },
+    es: { toc: 'En este artículo', read: 'min de lectura', published: 'Publicado el', by: 'Por', source: 'Fuente', sourceName: 'Blog de MindWeave', team: 'Equipo MindWeave', whatsapp: 'WhatsApp', share: 'Compartir', related: '📖 Artículos relacionados', notFound: 'El artículo solicitado no existe.', backBlog: 'Ver todos los artículos del blog', heroAlt: 'Imagen del artículo' },
+    fr: { toc: 'Dans cet article', read: 'min de lecture', published: 'Publié le', by: 'Par', source: 'Source', sourceName: 'Blog MindWeave', team: 'Équipe MindWeave', whatsapp: 'WhatsApp', share: 'Partager', related: '📖 Articles associés', notFound: "L'article demandé est introuvable.", backBlog: 'Parcourir tous les articles du blog', heroAlt: "Image de l'article" }
   };
   function lang() {
     var v = document.body && document.body.getAttribute('data-lang');
@@ -110,7 +110,9 @@
       var dateHtml = parsed
         ? '📅 <time datetime="' + esc(parsed.hasTime ? post.publishedAt : parsed.iso) + '">' + esc(formatDate(parsed, lg)) + '</time>'
         : '📅 ' + esc(pick(post.date, lg));
-      meta.innerHTML = '<span>' + dateHtml + '</span><span>✍️ ' + esc(authorLabel(post.author, lg)) + '</span>';
+      var words = String((post.content && (post.content[lg] || post.content.ar || post.content.en)) || '').split(/\s+/).length;
+      var mins = Math.max(2, Math.round(words / 160));
+      meta.innerHTML = '<span>' + dateHtml + '</span><span>✍️ ' + esc(authorLabel(post.author, lg)) + '</span><span>⏱️ ' + mins + ' ' + esc(L[lg].read) + '</span>';
     });
   }
 
