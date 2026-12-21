@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script src="consent.js" data-ga-id="G-JPL2X4S8LJ"></script>
+<head><script src="consent.js?v=20261221b" data-ga-id="G-JPL2X4S8LJ"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المقال | MindWeave</title>
@@ -544,9 +544,9 @@ footer {
   transform: translateY(0);
 }
 </style>
-  <script src="config.js?v=20261218"></script>
+  <script src="config.js?v=20261221b"></script>
 <link rel="stylesheet" href="assets/article-template.css?v=20261221">
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221"></head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221b"></head>
 <body data-lang="ar">
 
 <nav>
@@ -1122,14 +1122,14 @@ async function renderArticle() {
             category: category,
             icon: aiPost.icon || "🤖",
             title: title,
-            date: { ar: aiPost.date, en: aiPost.date, es: aiPost.date, fr: aiPost.date },
+            date: (() => { const fmt = (loc) => aiPost.publishedDate ? new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(aiPost.publishedDate+'T00:00:00Z')) : aiPost.date; return { ar: fmt('ar'), en: fmt('en-GB'), es: fmt('es-ES'), fr: fmt('fr-FR') }; })(),
             readTime: (() => { const words = String((typeof rawContent === 'object' ? (rawContent.ar || '') : rawContent)).split(/\s+/).length; const mins = Math.max(2, Math.round(words / 160)); return { ar: mins + " دقائق قراءة", en: mins + " min read", es: mins + " min", fr: mins + " min" }; })(),
             excerpt: typeof aiPost.excerpt === 'object' ? aiPost.excerpt : { ar: aiPost.excerpt, en: aiPost.excerpt },
             content: {
               ar: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.ar) : getHtml(rawContent)),
               en: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.en || rawContent.ar) : getHtml(rawContent)),
-              es: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.es || rawContent.ar) : getHtml(rawContent)),
-              fr: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.fr || rawContent.ar) : getHtml(rawContent))
+              es: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.es || rawContent.en || rawContent.ar) : getHtml(rawContent)),
+              fr: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.fr || rawContent.en || rawContent.ar) : getHtml(rawContent))
             }
           };
         }
@@ -1218,8 +1218,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 });
 </script>
-  <script src="ai-assistant.js?v=20261218"></script>
+  <script src="ai-assistant.js?v=20261221b"></script>
   <script src="analytics.js?v=20261218"></script>
-<script src="assets/article-template.js?v=20261221"></script>
-<script src="mw-live-fixes.js?v=20261221"></script></body>
+<script src="assets/article-template.js?v=20261221b"></script>
+<script src="mw-live-fixes.js?v=20261221b"></script></body>
 </html>

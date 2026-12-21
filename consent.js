@@ -4,7 +4,7 @@
    Rejecting is one click and never blocks content. */
 (function () {
   var script = document.currentScript;
-  var GA_ID = (script && script.getAttribute('data-ga-id')) || 'G-DWEYWYWTM3';
+  var GA_ID = (script && script.getAttribute('data-ga-id')) || 'G-JPL2X4S8LJ';
   var KEY = 'analytics_consent_' + location.hostname;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -29,20 +29,23 @@
   }
   if (choice === 'granted') loadGA();
   function isAr() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0; }
+  function lang() { try { return localStorage.getItem('mw_lang') || document.documentElement.lang || 'ar'; } catch (e) { return document.documentElement.lang || 'ar'; } }
+  function isEs() { return lang().indexOf('es') === 0; }
   function openDialog() {
     if (document.getElementById('analytics-consent-dialog')) return;
     var ar = isAr();
     var d = document.createElement('div');
     d.id = 'analytics-consent-dialog';
     d.setAttribute('role', 'dialog');
-    d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : 'Analytics settings');
+    d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : isEs() ? 'Configuración de medición' : 'Analytics settings');
     d.style.cssText = 'position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
-    d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : 'Visit measurement (optional)') + '</strong> ' +
+    d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : isEs() ? 'Medición de visitas (opcional)' : 'Visit measurement (optional)') + '</strong> ' +
       (ar ? 'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم. بلا موافقة لا يُحمَّل القياس أبداً ولا تتأثر المنصة. '
+          : isEs() ? 'Usamos Google Analytics para contar visitas de forma agregada solo si aceptas. Sin consentimiento nunca se carga y el sitio funciona igual. '
           : 'We use Google Analytics for aggregate visit counts only if you agree. Without consent it is never loaded and the site works the same. ') +
       '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">' +
-      '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : 'I agree') + '</button>' +
-      '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : 'No thanks') + '</button></div>';
+      '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : isEs() ? 'Acepto' : 'I agree') + '</button>' +
+      '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : isEs() ? 'No, gracias' : 'No thanks') + '</button></div>';
     document.body.appendChild(d);
     document.getElementById('analytics-consent-yes').onclick = function () {
       try { localStorage.setItem(KEY, 'granted'); } catch (e) {}
@@ -60,7 +63,7 @@
     var a = document.createElement('a');
     a.id = 'analytics-consent-link';
     a.href = '#analytics-consent';
-    a.textContent = ar ? 'إعدادات الخصوصية والقياس' : 'Privacy & analytics settings';
+    a.textContent = ar ? 'إعدادات الخصوصية والقياس' : isEs() ? 'Privacidad y medición' : 'Privacy & analytics settings';
     a.style.cssText = 'display:inline-block;margin:8px;font-size:13px;opacity:.85;text-decoration:underline;cursor:pointer';
     a.onclick = function (ev) { ev.preventDefault(); openDialog(); };
     var host = document.querySelector('footer') || document.body;

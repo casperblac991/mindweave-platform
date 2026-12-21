@@ -34,7 +34,7 @@
   panel.innerHTML = `
     <div class="mw-ai-head"><div class="mw-ai-mark">✦</div><div><div class="mw-ai-title"></div><div class="mw-ai-subtitle"></div></div><div class="mw-ai-head-actions"><button class="mw-ai-icon mw-ai-clear" type="button" aria-label="${text.clear}">↺</button><button class="mw-ai-icon mw-ai-close" type="button" aria-label="${text.close}">×</button></div></div>
     <div class="mw-ai-messages" aria-live="polite"></div>
-    <div class="mw-ai-chips">${(language === 'ar' ? ['شنو العروض المجانية؟', 'كيفاش نشري وشنو الأسعار؟', 'بغيت نتعلم هندسة الأوامر، منين نبدا؟'] : ['What are the free offers?', 'How do I buy and what are the prices?', 'How do I start learning prompt engineering?']).map((q) => `<button class="mw-ai-chip" type="button">${q}</button>`).join('')}</div>
+    <div class="mw-ai-chips">${(language === 'ar' ? ['شنو العروض المجانية؟', 'كيفاش نشري وشنو الأسعار؟', 'بغيت نتعلم هندسة الأوامر، منين نبدا؟'] : language === 'es' ? ['¿Cuáles son las ofertas gratuitas?', '¿Cómo compro y cuáles son los precios?', '¿Cómo empiezo a aprender ingeniería de prompts?'] : ['What are the free offers?', 'How do I buy and what are the prices?', 'How do I start learning prompt engineering?']).map((q) => `<button class="mw-ai-chip" type="button">${q}</button>`).join('')}</div>
     <form class="mw-ai-form"><input class="mw-ai-input" maxlength="1400" autocomplete="off"><button class="mw-ai-send" type="submit"></button></form>`;
   panel.querySelector('.mw-ai-title').textContent = text.title;
   panel.querySelector('.mw-ai-subtitle').textContent = text.subtitle;
@@ -108,6 +108,8 @@
       const answer = local ? local(question, language)
         : (language === 'ar'
           ? 'أقدر أوجهك داخل MindWeave: المتجر store.html، المكتبة المجانية library.html، Prompt Lab في prompt-lab.html، والمدونة blog.html.'
+          : language === 'es'
+          ? 'Puedo orientarte en MindWeave: tienda store.html, biblioteca gratuita library.html, Prompt Lab en prompt-lab.html y blog blog.html.'
           : 'I can point you around MindWeave: store.html, library.html, prompt-lab.html, and blog.html.');
       pending.remove();
       history.push({ role: 'assistant', content: answer });

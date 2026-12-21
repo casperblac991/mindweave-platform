@@ -40,6 +40,9 @@
      showing an error. Answers only point at things that exist on the site. */
   function localAssistantAnswer(question, lang) {
     var q = String(question || '').toLowerCase();
+    if (lang === 'es') {
+      return 'Puedo orientarte en MindWeave: tienda (store.html) con el pack de prompts ($19.99), la plantilla Notion ($29.99) y la guía de prompts ($14.99); biblioteca gratuita (library.html); Prompt Lab (prompt-lab.html) para mejorar prompts; y blog (blog.html). El reembolso se rige por terms.html y el programa de creadores está en preparación, con comisión fijada por escrito antes de cualquier venta.';
+    }
     var ar = lang === 'ar' || (lang !== 'en' && isArabic(question));
     function pick(a, e) { return ar ? a : e; }
     if (/سلام|مرحب|هاي|hello|hi\b|hey/.test(q)) {
@@ -109,6 +112,19 @@
         'قبل الإجابة النهائية: تحقق من اكتمال المطلوب، واذكر أي افتراضات اعتمدت عليها، واختم بخطوة تالية واحدة قابلة للتنفيذ.'
       ].filter(Boolean).join('\n');
     }
+    if (lang === 'es') {
+      return [
+        'Actúa como un experto práctico en este campo y ayúdame a completar la siguiente tarea con precisión.',
+        '',
+        'Tarea: ' + text,
+        opts.task ? 'Tipo de trabajo: ' + opts.task : '',
+        opts.audience ? 'Audiencia: ' + opts.audience : 'Audiencia: dedúcela del contexto e indícala al inicio.',
+        'Formato de salida: ' + (opts.format || 'texto estructurado con títulos y puntos claros'),
+        opts.constraints ? 'Restricciones: ' + opts.constraints : 'Restricciones: lenguaje claro, sin exagerar ni afirmaciones sin verificar, con ejemplos prácticos.',
+        '',
+        'Antes de la respuesta final: comprueba que todo está cubierto, indica tus suposiciones y termina con un paso siguiente concreto.'
+      ].filter(Boolean).join('\n');
+    }
     return [
       'Act as a practical expert in this field and help me complete the following task precisely.',
       '',
@@ -135,7 +151,7 @@
     'nav .logo, footer .logo { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }',
     'nav .logo-icon { flex: 0 0 auto; }',
     '.mw-lang-toggle { background: rgba(255,255,255,.05); border: 1px solid rgba(0,212,255,.35); color: #E8F4FD; padding: .5rem .8rem; border-radius: 8px; cursor: pointer; font: inherit; font-weight: 700; white-space: nowrap; }',
-    '@media (max-width: 860px) {',
+    '@media (max-width: 1024px) {',
     '  body nav { padding: 0 .75rem !important; gap: .5rem !important; height: 64px !important; min-height: 64px !important; }',
     '  body nav .nav-links, body nav .search-container { display: none !important; }',
     '  body nav .logo { font-size: 1.12rem !important; min-width: 0; }',
@@ -175,6 +191,19 @@
       'filter.notion': 'Notion', 'filter.ebooks': 'E-books',
       'library.title': 'Free Library', 'library.subtitle': 'Free resources you can download directly as PDF or text',
       'blog.title': 'MindWeave Blog', 'blog.subtitle': 'Practical articles about AI'
+    },
+    es: {
+      'nav.home': 'Inicio', 'nav.store': 'Tienda', 'nav.library': 'Biblioteca gratuita',
+      'nav.blog': 'Blog', 'nav.creators': 'Programa de creadores', 'nav.cart': 'Carrito',
+      'nav.free': '🎁 10 prompts gratis', 'footer.desc': 'Plataforma árabe de prompts de IA, plantillas digitales y recursos prácticos.',
+      'footer.platform': 'Plataforma', 'footer.support': 'Soporte', 'footer.legal': 'Legal',
+      'footer.contact': 'Contáctanos', 'footer.faq': 'Preguntas frecuentes',
+      'footer.privacy': 'Política de privacidad', 'footer.terms': 'Términos de uso', 'footer.about': 'Nosotros',
+      'store.title': 'Tienda de productos digitales', 'store.subtitle': 'Herramientas y prompts de IA prácticos para trabajar más rápido',
+      'filter.all': 'Todos', 'filter.prompts': 'Prompts de IA', 'filter.design': 'Diseño',
+      'filter.notion': 'Notion', 'filter.ebooks': 'Libros electrónicos',
+      'library.title': 'Biblioteca gratuita', 'library.subtitle': 'Recursos gratuitos para descargar en PDF o texto',
+      'blog.title': 'Blog de MindWeave', 'blog.subtitle': 'Artículos prácticos sobre IA'
     }
   };
 
@@ -193,7 +222,7 @@
     var lang = currentLang();
     /* Pages with their own translator (index/article/store) keep control of
        their full text; common keys are still safe to apply everywhere. */
-    if (lang === 'en' || lang === 'ar') applyCommonLanguage(lang);
+    if (lang === 'en' || lang === 'ar' || lang === 'es') applyCommonLanguage(lang);
 
     var nav = document.querySelector('nav');
     if (!nav) return;
