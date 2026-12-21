@@ -61,7 +61,9 @@
     window.__mwAttribution = attribution;
   }
 
+  function analyticsConsented() { try { return localStorage.getItem('analytics_consent_' + location.hostname) === 'granted'; } catch (_) { return false; } }
   function initGoogleAnalytics() {
+    if (!analyticsConsented()) return; // GA off by default, no banner
     window.dataLayer = window.dataLayer || [];
     if (typeof window.gtag !== 'function') {
       window.gtag = function gtag() { window.dataLayer.push(arguments); };
@@ -87,6 +89,7 @@
   }
 
   function initTikTokPixel() {
+    if (!analyticsConsented()) return;
     if (!TIKTOK_PIXEL_ID || window.__mwTikTokConfigured) return;
     !(function (w, d, t) {
       w.TiktokAnalyticsObject = t;
