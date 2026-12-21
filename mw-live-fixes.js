@@ -244,8 +244,61 @@
     ['كيف يمكننا مساعدتك؟ اذكر تفاصيل الطلب إن وجد.','How can we help? Include order details if any.','¿Cómo podemos ayudarte? Incluye detalles del pedido si los hay.'],
     ['بريدك الإلكتروني','Your email','Tu correo electrónico']
   ];
+  const extraPairs = [
+    ['نَسِج العقول','Weaving Minds','Tejer mentes'],['بالذكاء الاصطناعي','with AI','con IA'],
+    ['🌍 منصة عربية لأوامر ومنتجات الذكاء الاصطناعي','🌍 An Arabic platform for AI prompts and products','🌍 Plataforma árabe de prompts y productos de IA'],
+    ['منصة عربية متكاملة لأوامر AI، القوالب الرقمية، والكتب الإلكترونية — مع Prompt Lab مجاني لاختبار أوامرك قبل الشراء','A complete Arabic platform for AI prompts, digital templates and e-books — with a free Prompt Lab to test prompts before buying','Plataforma árabe integral de prompts de IA, plantillas digitales y libros electrónicos, con Prompt Lab gratis para probar antes de comprar'],
+    ['منصة عربية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، والكتب الإلكترونية.','A complete Arabic platform for AI prompts, digital templates and e-books.','Plataforma árabe integral de prompts de IA, plantillas digitales y libros electrónicos.'],
+    ['منصة عربية متكاملة للذكاء الاصطناعي','A complete Arabic AI platform','Plataforma árabe integral de IA'],
+    ['🛒 استكشف المتجر','🛒 Explore the store','🛒 Explorar la tienda'],
+    ['⚗️ جرّب Prompt Lab مجاناً','⚗️ Try Prompt Lab free','⚗️ Prueba Prompt Lab gratis'],
+    ['🎁 احصل على 10 أوامر مجانية','🎁 Get 10 free prompts','🎁 Obtén 10 prompts gratis'],
+    ['احصل على','Get','Obtén'],['10 أوامر مجانية','10 free prompts','10 prompts gratis'],
+    ['اشترك في النشرة البريدية واحصل فوراً على مجموعة أوامر ChatGPT المختارة مجاناً','Subscribe to the newsletter and instantly get a curated free ChatGPT prompt pack','Suscríbete al boletín y obtén al instante un pack gratuito de prompts de ChatGPT'],
+    ['احصل عليها →','Get it →','Obtener →'],['© 2026 MindWeave — منصة عربية للذكاء الاصطناعي 🧠','© 2026 MindWeave — Arabic AI platform 🧠','© 2026 MindWeave — Plataforma árabe de IA 🧠'],
+    ['© 2026 MindWeave — جميع الحقوق محفوظة 🧠','© 2026 MindWeave — All rights reserved 🧠','© 2026 MindWeave — Todos los derechos reservados 🧠'],
+    ['متجر المنتجات الرقمية','Digital products store','Tienda de productos digitales'],
+    ['أدوات وأوامر ذكاء اصطناعي عملية لتسريع عملك','Practical AI tools and prompts to speed up your work','Herramientas y prompts de IA prácticos para trabajar más rápido'],
+    ['أوامر AI','AI prompts','Prompts de IA'],['كتب إلكترونية','E-books','Libros electrónicos'],['🎁 المجاني','🎁 Free','🎁 Gratis'],
+    ['حزمة أوامر ChatGPT الاحترافية','Professional ChatGPT Prompt Bundle','Pack profesional de prompts de ChatGPT'],
+    ['قالب Notion لإدارة المشاريع بالذكاء الاصطناعي','AI Project Management Notion Template','Plantilla Notion de gestión de proyectos con IA'],
+    ['دليل هندسة الأوامر (Prompt Engineering)','Prompt Engineering Guide','Guía de ingeniería de prompts'],
+    ['التفاصيل · Details','Details','Detalles'],['التفاصيل','Details','Detalles'],
+    ['كتب MindWeave على Gumroad','MindWeave books on Gumroad','Libros de MindWeave en Gumroad'],
+    ['روابط خارجية: إتمام الشراء والدفع والاسترداد يتم على Gumroad، والسعر النهائي هو المعروض هناك. لا حاجة لحساب MindWeave لشراء الكتب.','External links: checkout, payment and refunds happen on Gumroad, and the final price is shown there. No MindWeave account is needed to buy the books.','Enlaces externos: la compra, el pago y los reembolsos se realizan en Gumroad, donde se muestra el precio final. No necesitas cuenta de MindWeave para comprar los libros.'],
+    ['المكتبة المجانية | MindWeave','Free Library | MindWeave','Biblioteca gratuita | MindWeave'],
+    ['دليل المبتدئين في ChatGPT','ChatGPT Beginner Guide','Guía de ChatGPT para principiantes'],
+    ['كل ما تحتاجه للبدء في استخدام ChatGPT بفعالية.','Everything you need to start using ChatGPT effectively.','Todo lo que necesitas para empezar a usar ChatGPT con eficacia.'],
+    ['أوامر Midjourney عملية','Practical Midjourney prompts','Prompts prácticos de Midjourney'],
+    ['مجموعة من الأوامر الجاهزة لتوليد صور احترافية.','A set of ready prompts for professional images.','Un conjunto de prompts listos para imágenes profesionales.'],
+    ['قالب Notion لتنظيم العمل','Notion Work Organization Template','Plantilla Notion para organizar el trabajo'],
+    ['نظم مشاريعك وأفكارك باستخدام هذا القالب المجاني.','Organize your projects and ideas with this free template.','Organiza tus proyectos e ideas con esta plantilla gratuita.'],
+    ['تحميل PDF مجاناً','Download free PDF','Descargar PDF gratis'],['نسخة نصية','Text version','Versión en texto'],
+    ['الأسئلة الشائعة | MindWeave','FAQ | MindWeave','Preguntas frecuentes | MindWeave'],
+    ['ما هي منصة MindWeave؟','What is MindWeave?','¿Qué es MindWeave?'],
+    ['هي منصة عربية تقدم أوامر ذكاء اصطناعي (Prompts) جاهزة، قوالب رقمية، ودروس تعليمية لمساعدتك في استخدام أدوات الـ AI باحترافية.','It is an Arabic platform offering ready AI prompts, digital templates and lessons to help you use AI tools professionally.','Es una plataforma árabe con prompts de IA listos, plantillas digitales y lecciones para usar herramientas de IA con profesionalidad.'],
+    ['كيف أحصل على المنتجات بعد الشراء؟','How do I receive products after buying?','¿Cómo recibo los productos tras la compra?'],
+    ['تُسلَّم المنتجات الرقمية بعد إتمام الشراء وفق التفاصيل الموضحة في صفحة كل منتج. إن واجهت مشكلة في الاستلام، تواصل معنا من صفحة التواصل مع تفاصيل الطلب.','Digital products are delivered after checkout as described on each product page. If delivery fails, contact us with your order details.','Los productos digitales se entregan tras la compra según cada página de producto. Si falla la entrega, contáctanos con los detalles del pedido.'],
+    ['هل يمكنني بيع منتجاتي الخاصة على المنصة؟','Can I sell my own products on the platform?','¿Puedo vender mis productos en la plataforma?'],
+    ['يمكنك طلب الانضمام لبرنامج المبدعين لبيع أوامرك وقوالبك. البرنامج قيد الإعداد، وتُحدد العمولة والشروط في اتفاق مكتوب قبل أي بيع.','You can apply to the creator program to sell your prompts and templates. The program is in preparation; commission and terms are set in a written agreement before any sale.','Puedes solicitar unirte al programa de creadores para vender tus prompts y plantillas. Está en preparación; la comisión y las condiciones se fijan por escrito antes de cualquier venta.'],
+    ['تواصل معنا | MindWeave','Contact us | MindWeave','Contáctanos | MindWeave'],
+    ['إنستغرام @casperblac991','Instagram @casperblac991','Instagram @casperblac991'],
+    ['العودة للأعلى','Back to top','Volver arriba'],['فتح قائمة المتجر','Open store menu','Abrir menú de la tienda'],
+    ['رموز QR','QR codes','Códigos QR'],['📱 امسح QR وافتح منصاتنا وحساباتنا مباشرة','📱 Scan a QR code and open our platforms and accounts directly','📱 Escanea un código QR y abre nuestras plataformas y cuentas directamente'],
+    ['Scan a QR code — أو اضغط على أي بطاقة لفتح الرابط مباشرة · Weaver NEO MindWeave','Scan a QR code — or tap any card to open the link directly · Weaver NEO MindWeave','Escanea un código QR o toca cualquier tarjeta para abrir el enlace · Weaver NEO MindWeave'],
+    ['أسئلة شائعة · Frequently Asked Questions','Frequently Asked Questions','Preguntas frecuentes'],
+    ['اكتشف منصاتنا الأخرى · Explore our other platforms','Explore our other platforms','Explora nuestras otras plataformas'],
+    ['🌐 منصاتنا الأربع — كل شيء في مكان واحد','🌐 Our four platforms — everything in one place','🌐 Nuestras cuatro plataformas, todo en un lugar'],
+    ['📚 Our Books · كتبنا','📚 Our Books','📚 Nuestros libros'],
+    ['Practical English guides — AI, money, science, culture & politics · أدلة عملية بالإنجليزية','Practical English guides — AI, money, science, culture & politics','Guías prácticas en inglés: IA, dinero, ciencia, cultura y política'],
+    ['لا توجد منتجات في هذا التصنيف حالياً.','No products in this category yet.','Aún no hay productos en esta categoría.'],
+    ['عرض كل المنتجات','Show all products','Ver todos los productos'],
+    ['منتج رقمي · كمية واحدة · التسليم بعد تأكيد الدفع · لا حاجة لحساب للتصفح','Digital product · one copy · delivery after payment confirmation · no account needed to browse','Producto digital · una copia · entrega tras confirmar el pago · sin cuenta para navegar'],
+    ['ابحث في المنتجات…','Search products…','Buscar productos…'],['بحث المنتجات','Search products','Buscar productos'],
+    ['لا نتائج مطابقة لبحثك. جرّب كلمة أخرى أو اعرض كل المنتجات.','No products match your search. Try another word or show all products.','Ningún producto coincide con tu búsqueda. Prueba otra palabra o ver todos.'],
+  ];
   const table = {};
-  pairs.concat(placeholders).forEach(([ar, en, es]) => { table[ar] = { en, es, fr: en }; });
+  pairs.concat(extraPairs, placeholders).forEach(([ar, en, es]) => { table[ar] = { en, es, fr: en }; });
   const originals = new WeakMap();
   let applying = false;
 
@@ -270,6 +323,16 @@
         const tail = raw.match(/\s*$/)[0];
         node.nodeValue = hit === '' ? '' : lead + hit + tail;
       }
+    });
+    if (document.title && table[document.title.trim()] && table[document.title.trim()][lang]) document.title = table[document.title.trim()][lang];
+    root.querySelectorAll && root.querySelectorAll('[title],[aria-label],[alt]').forEach((el) => {
+      ['title','aria-label','alt'].forEach((attr) => {
+        const cur = el.getAttribute(attr); if (!cur) return;
+        const keyName = 'mwOrig' + attr.replace('-','');
+        if (!el.dataset[keyName]) el.dataset[keyName] = cur;
+        const hit = table[el.dataset[keyName].trim()] && table[el.dataset[keyName].trim()][lang];
+        if (hit) el.setAttribute(attr, hit);
+      });
     });
     root.querySelectorAll && root.querySelectorAll('[placeholder]').forEach((el) => {
       if (!el.dataset.mwPh) el.dataset.mwPh = el.getAttribute('placeholder') || '';

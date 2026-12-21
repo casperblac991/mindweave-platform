@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script src="consent.js?v=20261221c" data-ga-id="G-JPL2X4S8LJ"></script>
+<head><script src="consent.js?v=20261221d" data-ga-id="G-JPL2X4S8LJ"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المتجر | MindWeave</title>
@@ -93,7 +93,7 @@
     }
     @media (min-width: 520px) and (max-width: 768px) { .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .product-footer { align-items: stretch; flex-direction: column; } .btn-buy { flex: none; width: 100%; } }
   </style>
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221c"></head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221d"></head>
 <body>
   <nav>
     <a href="index.html" class="logo"><div class="logo-icon">🧠</div>Mind<span>Weave</span></a>
@@ -126,6 +126,10 @@
       <p id="pageSubtitle" data-i18n="store.subtitle">أدوات وأوامر ذكاء اصطناعي عملية لتسريع عملك</p>
     </div>
 
+    <div class="store-search" role="search">
+      <label class="sr-only" for="storeSearch" data-i18n="store.searchLabel">بحث المنتجات</label>
+      <input id="storeSearch" type="search" autocomplete="off" data-i18n-placeholder="store.searchPlaceholder" placeholder="ابحث في المنتجات…" aria-label="بحث المنتجات">
+    </div>
     <div class="store-filters">
       <button class="filter-btn active" data-filter="all" data-i18n="filter.all">الكل</button>
       <button class="filter-btn" data-filter="prompts" data-i18n="filter.prompts">أوامر AI</button>
@@ -173,19 +177,19 @@
     const storeTranslations = {
       ar: { title: 'المتجر | MindWeave', desc: 'متجر MindWeave للمنتجات الرقمية وأوامر الذكاء الاصطناعي.', menu: 'فتح قائمة المتجر', toggle: 'EN',
         nav: { home: 'الرئيسية', store: 'المتجر', library: 'المكتبة', free: '🎁 المجاني', freeMobile: '10 أوامر مجانية', blog: 'المدونة' },
-        store: { title: 'متجر المنتجات الرقمية', subtitle: 'أدوات وأوامر ذكاء اصطناعي عملية لتسريع عملك', loading: 'جاري تحميل المنتجات...' },
+        store: { title: 'متجر المنتجات الرقمية', subtitle: 'أدوات وأوامر ذكاء اصطناعي عملية لتسريع عملك', loading: 'جاري تحميل المنتجات...', searchLabel: 'بحث المنتجات', searchPlaceholder: 'ابحث في المنتجات…' },
         filter: { all: 'الكل', prompts: 'أوامر AI', design: 'تصميم', notion: 'Notion', ebooks: 'كتب إلكترونية' },
         footer: { desc: 'منصة عربية متكاملة للذكاء الاصطناعي', platform: 'المنصة', support: 'الدعم', legal: 'قانوني', contact: 'تواصل معنا', faq: 'الأسئلة الشائعة', privacy: 'الخصوصية', terms: 'الشروط' },
         auth: { login: 'دخول', signup: 'إنشاء حساب', logout: 'تسجيل الخروج', welcome: 'مرحباً،' } },
       en: { title: 'Store | MindWeave', desc: 'The MindWeave store for digital products and AI prompts.', menu: 'Open store menu', toggle: 'عربي',
         nav: { home: 'Home', store: 'Store', library: 'Library', free: '🎁 Free', freeMobile: '10 Free Prompts', blog: 'Blog' },
-        store: { title: 'Digital Products Store', subtitle: 'Practical AI tools and prompts to speed up your work', loading: 'Loading products...' },
+        store: { title: 'Digital Products Store', subtitle: 'Practical AI tools and prompts to speed up your work', loading: 'Loading products...', searchLabel: 'Search products', searchPlaceholder: 'Search products…' },
         filter: { all: 'All', prompts: 'AI Prompts', design: 'Design', notion: 'Notion', ebooks: 'E-books' },
         footer: { desc: 'A complete Arabic AI platform', platform: 'Platform', support: 'Support', legal: 'Legal', contact: 'Contact us', faq: 'FAQ', privacy: 'Privacy', terms: 'Terms' },
         auth: { login: 'Login', signup: 'Sign up', logout: 'Log out', welcome: 'Welcome,' } },
       es: { title: 'Tienda | MindWeave', desc: 'Tienda de MindWeave: productos digitales y prompts de IA.', menu: 'Abrir menú de la tienda', toggle: 'عربي',
         nav: { home: 'Inicio', store: 'Tienda', library: 'Biblioteca', free: '🎁 Gratis', freeMobile: '10 prompts gratis', blog: 'Blog' },
-        store: { title: 'Tienda de productos digitales', subtitle: 'Herramientas y prompts de IA prácticos para trabajar más rápido', loading: 'Cargando productos...' },
+        store: { title: 'Tienda de productos digitales', subtitle: 'Herramientas y prompts de IA prácticos para trabajar más rápido', loading: 'Cargando productos...', searchLabel: 'Buscar productos', searchPlaceholder: 'Buscar productos…' },
         filter: { all: 'Todos', prompts: 'Prompts de IA', design: 'Diseño', notion: 'Notion', ebooks: 'Libros electrónicos' },
         footer: { desc: 'Plataforma árabe integral de IA', platform: 'Plataforma', support: 'Soporte', legal: 'Legal', contact: 'Contáctanos', faq: 'Preguntas frecuentes', privacy: 'Privacidad', terms: 'Términos' },
         auth: { login: 'Entrar', signup: 'Crear cuenta', logout: 'Cerrar sesión', welcome: 'Hola,' } }
@@ -203,6 +207,10 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const value = el.getAttribute('data-i18n').split('.').reduce((obj, k) => obj && obj[k], t);
         if (value) el.textContent = value;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const value = el.getAttribute('data-i18n-placeholder').split('.').reduce((obj, k) => obj && obj[k], t);
+        if (value) { el.placeholder = value; el.setAttribute('aria-label', value); }
       });
       document.title = t.title;
       const meta = document.querySelector('meta[name="description"]');
@@ -238,15 +246,17 @@
 
     function renderProducts(filter) {
       const grid = document.getElementById('productsGrid');
-      const filtered = filter === 'all' ? allProducts : allProducts.filter(p => {
+      const query = (document.getElementById('storeSearch')?.value || '').trim().toLowerCase();
+      const byFilter = filter === 'all' ? allProducts : allProducts.filter(p => {
         const cats = typeof p.category === 'object' ? Object.values(p.category) : [p.category];
         return cats.some(c => String(c).toLowerCase().includes(filter.toLowerCase()))
           || (filter === 'prompts' && cats.some(c => String(c).includes('أوامر')))
           || (filter === 'ebooks' && cats.some(c => String(c).includes('كتب')));
       });
+      const filtered = !query ? byFilter : byFilter.filter(p => JSON.stringify(p).toLowerCase().includes(query));
       if (!filtered.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--text-muted)"><div style="font-size:2.5rem;margin-bottom:.75rem">🗂️</div><p style="font-size:1.05rem;margin-bottom:1rem">${currentLang === 'ar' ? 'لا توجد منتجات في هذا التصنيف حالياً.' : 'No products in this category yet.'}</p><button class="btn-buy" type="button" id="resetFilterBtn">${currentLang === 'ar' ? 'عرض كل المنتجات' : 'Show all products'}</button></div>`;
-        document.getElementById('resetFilterBtn')?.addEventListener('click', () => document.querySelector('.filter-btn[data-filter="all"]')?.click());
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--text-muted)"><div style="font-size:2.5rem;margin-bottom:.75rem">🗂️</div><p style="font-size:1.05rem;margin-bottom:1rem">${query ? ({ar:'لا نتائج مطابقة لبحثك. جرّب كلمة أخرى أو اعرض كل المنتجات.',en:'No products match your search. Try another word or show all products.',es:'Ningún producto coincide con tu búsqueda. Prueba otra palabra o ver todos.'}[currentLang]||'No products match your search.') : ({ar:'لا توجد منتجات في هذا التصنيف حالياً.',en:'No products in this category yet.',es:'Aún no hay productos en esta categoría.'}[currentLang]||'No products in this category yet.')}</p><button class="btn-buy" type="button" id="resetFilterBtn">${({ar:'عرض كل المنتجات',en:'Show all products',es:'Ver todos los productos'}[currentLang]||'Show all products')}</button></div>`;
+        document.getElementById('resetFilterBtn')?.addEventListener('click', () => { const q=document.getElementById('storeSearch'); if(q) q.value=''; document.querySelector('.filter-btn[data-filter="all"]')?.click(); });
         return;
       }
 
@@ -265,7 +275,7 @@
             <div class="product-body">
               <div class="product-category">${cat}</div>
               <div class="product-name">${name}</div>
-              <div class="product-desc">${desc}</div><div class="product-desc">${p.audience?(typeof p.audience==='object'?p.audience[currentLang]:p.audience):''}</div><ul class="product-desc">${(p.benefits&&p.benefits[currentLang]?p.benefits[currentLang]:[]).map(x=>`<li>${x}</li>`).join('')}</ul><div class="product-category">${currentLang==='ar'?'منتج رقمي · كمية واحدة · التسليم بعد تأكيد الدفع · لا حاجة لحساب للتصفح':'Digital product · one copy · delivery after payment confirmation · no account needed to browse'}</div>
+              <div class="product-desc">${desc}</div><div class="product-desc">${p.audience?(typeof p.audience==='object'?p.audience[currentLang]:p.audience):''}</div><ul class="product-desc">${(p.benefits&&p.benefits[currentLang]?p.benefits[currentLang]:[]).map(x=>`<li>${x}</li>`).join('')}</ul><div class="product-category">${({ar:'منتج رقمي · كمية واحدة · التسليم بعد تأكيد الدفع · لا حاجة لحساب للتصفح',en:'Digital product · one copy · delivery after payment confirmation · no account needed to browse',es:'Producto digital · una copia · entrega tras confirmar el pago · sin cuenta para navegar',fr:'Produit numérique · un exemplaire · livraison après confirmation du paiement · aucun compte pour naviguer'})[currentLang]||'Digital product · one copy · delivery after payment confirmation · no account needed to browse'}</div>
               <div class="product-footer">
                 <div class="product-price">${p.price}</div>
                 <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:flex-end">
@@ -295,10 +305,14 @@
       document.getElementById('cartCount').textContent = cart.length;
     }
 
+    document.getElementById('storeSearch')?.addEventListener('input', () => {
+      const active = document.querySelector('.filter-btn.active');
+      renderProducts(active ? active.dataset.filter : 'all');
+    });
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
         renderProducts(btn.dataset.filter);
       });
     });
@@ -328,5 +342,5 @@
   </script>
   <script src="ai-assistant.js?v=20261221c"></script>
   <script src="analytics.js?v=20261221c"></script>
-<script src="mw-live-fixes.js?v=20261221c"></script></body>
+<script src="mw-live-fixes.js?v=20261221d"></script></body>
 </html>

@@ -51,7 +51,7 @@
     d.id = 'analytics-consent-dialog';
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : isEs() ? 'Configuración de medición' : 'Analytics settings');
-    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
+    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + (window.innerWidth <= 768 ? '156px' : '12px') + ';z-index:10002;max-height:calc(100dvh - 176px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
     d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : isEs() ? 'Medición de visitas (opcional)' : 'Visit measurement (optional)') + '</strong> ' +
       (ar ? 'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم. بلا موافقة لا يُحمَّل القياس أبداً ولا تتأثر المنصة. '
           : isEs() ? 'Usamos Google Analytics para contar visitas de forma agregada solo si aceptas. Sin consentimiento nunca se carga y el sitio funciona igual. '

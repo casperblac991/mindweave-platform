@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script src="consent.js?v=20261221c" data-ga-id="G-JPL2X4S8LJ"></script>
+<head><script src="consent.js?v=20261221d" data-ga-id="G-JPL2X4S8LJ"></script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="احصل على مجموعة مجانية من أوامر الذكاء الاصطناعي العملية من MindWeave وجرّبها في Prompt Lab.">
   <title>المجموعة المجانية | MindWeave</title>
@@ -12,7 +12,7 @@
   <style>
     *{box-sizing:border-box}:root{--primary:#00D4FF;--accent:#7C3AED;--bg:#050A0F;--card:#0A1628;--text:#E8F4FD;--muted:#7A9BB5;--border:rgba(0,212,255,.2)}body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,sans-serif;line-height:1.7}nav{height:68px;position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 1.2rem;background:rgba(5,10,15,.95);border-bottom:1px solid var(--border);z-index:2}.logo{color:var(--text);text-decoration:none;font-weight:900;font-size:1.2rem}.logo-mark{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;margin-left:.4rem}.navlinks{display:flex;gap:.5rem}.navlinks a{color:var(--text);text-decoration:none;padding:.5rem .8rem;border:1px solid var(--border);border-radius:9px}main{max-width:1040px;margin:auto;padding:105px 1rem 4rem}.hero{text-align:center;max-width:760px;margin:0 auto 2rem}.eyebrow{color:var(--primary);font-weight:700}.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.25;margin:.4rem 0}.hero p{color:var(--muted);font-size:1.05rem}.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.prompt-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.1rem}.prompt-card h2{font-size:1rem;margin:.1rem 0 .5rem}.prompt-card p{color:var(--muted);margin:0;font-size:.93rem}.prompt-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin:1.7rem 0}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1rem;border-radius:11px;text-decoration:none;font-weight:900}.primary{background:var(--primary);color:var(--bg)}.secondary{border:1px solid var(--border);color:var(--text)}.lead-card{max-width:680px;margin:2rem auto 0;padding:1.3rem;background:rgba(0,212,255,.06);border:1px dashed var(--primary);border-radius:18px}.lead-card form{display:grid;gap:.7rem}.lead-card input{min-height:48px;width:100%;padding:.7rem 1rem;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit}.consent{display:flex;gap:.5rem;align-items:flex-start;color:var(--muted);font-size:.82rem}.consent input{width:auto;margin-top:.35rem}.form-btn{min-height:48px;border:0;border-radius:10px;background:var(--primary);color:var(--bg);font:inherit;font-weight:900;cursor:pointer}.status{text-align:center;color:var(--muted);font-size:.88rem}@media(max-width:650px){nav{height:62px;padding:0 .8rem}.navlinks a{font-size:.8rem;padding:.45rem .55rem}.navlinks a:first-child{display:none}main{padding:88px .8rem 3rem}.prompt-grid{grid-template-columns:1fr}.hero p{font-size:.95rem}}
   </style>
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221c">  <script src="config.js?v=20261221c"></script>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221d">  <script src="config.js?v=20261221c"></script>
 </head>
 <body>
   <nav><a class="logo" href="index.html"><span class="logo-mark">🧠</span>MindWeave</a><div class="navlinks"><a href="store.html">المتجر</a><a href="prompt-lab.html">Prompt Lab</a></div></nav>
@@ -22,5 +22,5 @@
     form.addEventListener('submit',async event=>{event.preventDefault();status.textContent='جارٍ الحفظ...';const email=document.getElementById('leadEmail').value;const consent=document.getElementById('leadConsent').checked;try{const {error}=await client.rpc('subscribe_to_newsletter',{p_email:email.trim().toLowerCase(),p_source:'free_starter',p_consent:consent});if(error)throw error;status.textContent='تم التسجيل. شكرًا لك!';if(window.mwTrack)window.mwTrack('newsletter_signup',{source:'free_starter'});form.reset();}catch(error){console.error(error);status.textContent='تعذر الحفظ الآن. حاول مرة أخرى.';}});
   </script><script src="analytics.js?v=20261221c"></script>
   <script src="ai-assistant.js?v=20261221c"></script>
-<script src="mw-live-fixes.js?v=20261221c"></script></body>
+<script src="mw-live-fixes.js?v=20261221d"></script></body>
 </html>
