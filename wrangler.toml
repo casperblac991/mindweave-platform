@@ -1,11 +1,16 @@
-# MindWeave Cloudflare preview (front-end only). No custom domain / DNS here:
-# production stays on Render at mindweave.store until Said decides otherwise.
+# MindWeave Cloudflare Worker (production mindweave.store + www).
 # Build first:  node scripts/build-preview.js
-# The dashboard deploy command may pass --name/--assets/--compatibility-date;
-# those flags override the matching values below.
+# Deploy:       npx wrangler deploy --name mindweave-platform-preview --assets ./dist --compatibility-date 2025-01-01
+# worker.js serves /api/* (assistant, prompt/enhance, health, honest
+# disabled PayPal config); everything else is static assets from dist/.
+# Secrets Said pastes in Cloudflare (never commit values): GROQ_API_KEY
+# Optional: NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, OPENAI_API_KEY
 name = "mindweave-platform-preview"
+main = "worker.js"
 compatibility_date = "2025-01-01"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
 not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
