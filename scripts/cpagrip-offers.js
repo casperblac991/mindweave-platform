@@ -5,14 +5,22 @@
   if (!slots.length || window.__cpagripOffersStarted) return;
   window.__cpagripOffersStarted = true;
 
-  const lang = ((() => { try { return localStorage.getItem('mw_lang'); } catch (e) { return null; } })() || document.body?.dataset.lang || document.documentElement.lang || 'ar').split('-')[0].toLowerCase();
+  /* Dynamic: the homepage language selector switches without a reload, so
+     re-read mw_lang on every render instead of capturing it at load. */
+  function currentLang() {
+    let saved = null;
+    try { saved = localStorage.getItem('mw_lang'); } catch (e) { /* ignore */ }
+    return (saved || document.body?.dataset.lang || document.documentElement.lang || 'ar').split('-')[0].toLowerCase();
+  }
   const copy = {
     ar: { load: 'اعرض العروض المناسبة لبلدك', privacy: 'بالضغط، يرسل متصفحك طلبًا إلى CPAGrip مع بيانات تقنية مثل عنوان IP ونوع المتصفح لتحديد العروض المناسبة لموقعك. كما يُنشأ معرّف عشوائي غير شخصي لتسجيل الإحالات واحتساب التحويلات.', loading: 'جارٍ تحميل العروض…', empty: 'لا توجد عروض متاحة حاليًا لهذا الموقع الجغرافي.', error: 'تعذّر تحميل العروض. أعد تحميل الصفحة وحاول مرة أخرى.', action: 'اعرف تفاصيل العرض', note: 'العرض من جهة خارجية وقد يتطلب تسجيلًا أو إكمال خطوات. راجع الشروط قبل المتابعة.', completion: 'تم تسجيل تحويل لهذا العرض.' },
     en: { load: 'Show offers for my location', privacy: 'By clicking, your browser requests offers from CPAGrip. Technical data such as your IP address and browser type may be sent to match offers to your location. A random, non-personal ID is also created for referral attribution and conversion tracking.', loading: 'Loading offers…', empty: 'No offers are available for your location right now.', error: 'Offers could not be loaded. Reload the page and try again.', action: 'View offer details', note: 'Third-party offers may require registration or additional steps. Review the terms before continuing.', completion: 'A conversion has been recorded for this offer.' },
     fr: { load: 'Afficher les offres pour ma région', privacy: 'En cliquant, votre navigateur demande des offres à CPAGrip. Des données techniques comme votre adresse IP et votre navigateur peuvent être envoyées pour adapter les offres à votre région. Un identifiant aléatoire et non personnel est également créé pour attribuer les recommandations et suivre les conversions.', loading: 'Chargement des offres…', empty: 'Aucune offre n’est disponible pour votre région actuellement.', error: 'Impossible de charger les offres. Rechargez la page et réessayez.', action: 'Voir les détails', note: 'Les offres de tiers peuvent nécessiter une inscription ou d’autres étapes. Consultez les conditions avant de continuer.', completion: 'Une conversion a été enregistrée pour cette offre.' },
     es: { load: 'Mostrar ofertas para mi ubicación', privacy: 'Al hacer clic, tu navegador solicita ofertas a CPAGrip. Se pueden enviar datos técnicos como tu IP y navegador para adaptar las ofertas a tu ubicación. También se crea un identificador aleatorio y no personal para atribuir referencias y registrar conversiones.', loading: 'Cargando ofertas…', empty: 'No hay ofertas disponibles para tu ubicación en este momento.', error: 'No se pudieron cargar las ofertas. Recarga la página e inténtalo de nuevo.', action: 'Ver detalles de la oferta', note: 'Las ofertas de terceros pueden requerir registro u otros pasos. Revisa las condiciones antes de continuar.', completion: 'Se ha registrado una conversión para esta oferta.' }
   };
-  const text = copy[lang] || copy.ar;
+  let text = copy[currentLang()] || copy.ar;
+  let lastPayload = null;
+  let lastMessageKey = null;
   const callbackName = 'cpagripOffersFeedCallback';
   const registerEndpoint = 'https://www.neo-pulse-hub.it.com/api/cpagrip/register';
   const statusEndpoint = 'https://www.neo-pulse-hub.it.com/api/cpagrip/status';
@@ -30,6 +38,12 @@
       slot.setAttribute('aria-live', 'polite');
       slot.textContent = message;
     });
+  }
+
+  function showMessageKey(key) {
+    lastMessageKey = key;
+    lastPayload = null;
+    showMessage(text[key]);
   }
 
   function makeTrackingId() {
@@ -62,6 +76,7 @@
       notification.setAttribute('role', 'status');
       notification.setAttribute('aria-live', 'polite');
       notification.setAttribute('aria-atomic', 'true');
+      notification.dataset.cpagripCompletion = '1';
       notification.textContent = text.completion;
       slot.appendChild(notification);
     });
@@ -111,15 +126,18 @@
   }
 
   function renderOffers(payload) {
+    text = copy[currentLang()] || copy.ar;
     if (!payload || !Array.isArray(payload.offers)) {
-      showMessage(text.error);
+      showMessageKey('error');
       return;
     }
     const offers = payload.offers.filter((offer) => offer && safeOfferUrl(offer.offerlink));
     if (!offers.length) {
-      showMessage(text.empty);
+      showMessageKey('empty');
       return;
     }
+    lastPayload = payload;
+    lastMessageKey = null;
     slots.forEach((slot) => {
       const grid = document.createElement('div');
       grid.className = 'cpagrip-offer-grid';
@@ -172,7 +190,7 @@
   function loadOffers() {
     if (requested) return;
     requested = true;
-    showMessage(text.loading);
+    showMessageKey('loading');
     trackingId = makeTrackingId();
     registerTrackingId(trackingId).then((success) => {
       registered = success;
@@ -193,13 +211,38 @@
     timer = window.setTimeout(() => finish(null, true), 15000);
   }
 
+  function refreshLanguage() {
+    text = copy[currentLang()] || copy.ar;
+    let hasButton = false;
+    slots.forEach((slot) => {
+      const button = slot.querySelector('[data-cpagrip-load]');
+      const privacyNote = slot.querySelector('[data-cpagrip-privacy]');
+      if (button) { hasButton = true; button.textContent = text.load; }
+      if (privacyNote) privacyNote.textContent = text.privacy;
+      slot.querySelectorAll('[data-cpagrip-completion]').forEach((n) => { n.textContent = text.completion; });
+    });
+    if (hasButton) return;
+    if (lastPayload) {
+      const hadCompletion = Boolean(document.querySelector('[data-cpagrip-completion]'));
+      renderOffers(lastPayload);
+      if (hadCompletion) addCompletionNotification();
+    }
+    else if (lastMessageKey) showMessage(text[lastMessageKey]);
+  }
+
   slots.forEach((slot) => {
     const button = slot.querySelector('[data-cpagrip-load]');
-    const privacyNote = slot.querySelector('[data-cpagrip-privacy]');
-    if (button) {
-      button.textContent = text.load;
-      button.addEventListener('click', loadOffers, { once: true });
-    }
-    if (privacyNote) privacyNote.textContent = text.privacy;
+    if (button) button.addEventListener('click', loadOffers, { once: true });
   });
+  refreshLanguage();
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.lang-option')) setTimeout(refreshLanguage, 0);
+  });
+  document.addEventListener('mw:languagechange', () => setTimeout(refreshLanguage, 0));
+  if (document.body) {
+    new MutationObserver(() => refreshLanguage()).observe(document.body, {
+      attributes: true, attributeFilter: ['data-lang']
+    });
+  }
+  window.addEventListener('storage', (e) => { if (e.key === 'mw_lang') refreshLanguage(); });
 })();

@@ -1,17 +1,27 @@
 (() => {
   'use strict';
 
-  const language = (() => { try { const v = localStorage.getItem('mw_lang'); if (['ar','en','es','fr'].includes(v)) return v; } catch (e) {} return (window.MW_CONFIG && window.MW_CONFIG.currentLang()) || document.documentElement.lang || 'ar'; })();
-  const copy = {
+  /* Dynamic: language can switch without a reload (homepage selector). */
+  function currentLanguage() {
+    try { const v = localStorage.getItem('mw_lang'); if (['ar','en','es','fr'].includes(v)) return v; } catch (e) {}
+    const doc = (document.documentElement.lang || 'ar').split('-')[0].toLowerCase();
+    return ['ar','en','es','fr'].includes(doc) ? doc : 'ar';
+  }
+  let language = currentLanguage();
+  const copyByLang = {
     ar: { title: 'مساعد MindWeave', subtitle: 'اسأل عن العروض والأسعار والمنتجات — أو أي سؤال.', placeholder: 'اكتب سؤالك…', send: 'إرسال', greeting: 'مرحباً! اسألني عن العروض المجانية والمدفوعة، الأسعار، أو أي سؤال عن تعلّم الذكاء الاصطناعي والأوامر.', loading: 'جارٍ التفكير…', unavailable: 'المساعد غير متاح مؤقتاً. تستطيع متابعة استكشاف المنصة بشكل طبيعي.', clear: 'مسح المحادثة', close: 'إغلاق', open: 'مساعد MindWeave' },
     en: { title: 'MindWeave Assistant', subtitle: 'Ask about products, the library, or the creator program.', placeholder: 'Ask a question…', send: 'Send', greeting: 'Hello! How can I help you explore MindWeave today?', loading: 'Thinking…', unavailable: 'The assistant is temporarily unavailable. You can keep exploring the platform normally.', clear: 'Clear chat', close: 'Close', open: 'MindWeave Assistant' },
     es: { title: 'Asistente MindWeave', subtitle: 'Pregunta sobre productos, la biblioteca o el programa de creadores.', placeholder: 'Escribe tu pregunta…', send: 'Enviar', greeting: '¡Hola! ¿Cómo puedo ayudarte a explorar MindWeave?', loading: 'Pensando…', unavailable: 'El asistente no está disponible temporalmente. Puedes seguir explorando la plataforma.', clear: 'Limpiar chat', close: 'Cerrar', open: 'Asistente MindWeave' },
     fr: { title: 'Assistant MindWeave', subtitle: 'Posez une question sur les produits, la bibliothèque ou le programme créateurs.', placeholder: 'Écrivez votre question…', send: 'Envoyer', greeting: 'Bonjour ! Comment puis-je vous aider à explorer MindWeave ?', loading: 'Réflexion…', unavailable: 'L’assistant est temporairement indisponible. Vous pouvez continuer à explorer la plateforme.', clear: 'Effacer', close: 'Fermer', open: 'Assistant MindWeave' },
-  }[language] || null;
-  const text = copy || {
-    title: 'MindWeave Assistant', subtitle: 'Ask about MindWeave.', placeholder: 'Ask a question…', send: 'Send', greeting: 'Hello! How can I help?', loading: 'Thinking…', unavailable: 'The assistant is temporarily unavailable.', clear: 'Clear chat', close: 'Close', open: 'MindWeave Assistant',
   };
-  const storageKey = `mindweave-ai-chat-v1-${language}`;
+  let text = copyByLang[language] || copyByLang.en;
+  const chipsByLang = {
+    ar: ['شنو العروض المجانية؟', 'كيفاش نشري وشنو الأسعار؟', 'بغيت نتعلم هندسة الأوامر، منين نبدا؟'],
+    en: ['What are the free offers?', 'How do I buy and what are the prices?', 'How do I start learning prompt engineering?'],
+    es: ['¿Cuáles son las ofertas gratuitas?', '¿Cómo compro y cuáles son los precios?', '¿Cómo empiezo a aprender ingeniería de prompts?'],
+    fr: ['What are the free offers?', 'How do I buy and what are the prices?', 'How do I start learning prompt engineering?'],
+  };
+  const storageKey = () => `mindweave-ai-chat-v1-${language}`;
   let history = [];
 
   const style = document.createElement('style');
@@ -34,7 +44,7 @@
   panel.innerHTML = `
     <div class="mw-ai-head"><div class="mw-ai-mark">✦</div><div><div class="mw-ai-title"></div><div class="mw-ai-subtitle"></div></div><div class="mw-ai-head-actions"><button class="mw-ai-icon mw-ai-clear" type="button" aria-label="${text.clear}">↺</button><button class="mw-ai-icon mw-ai-close" type="button" aria-label="${text.close}">×</button></div></div>
     <div class="mw-ai-messages" aria-live="polite"></div>
-    <div class="mw-ai-chips">${(language === 'ar' ? ['شنو العروض المجانية؟', 'كيفاش نشري وشنو الأسعار؟', 'بغيت نتعلم هندسة الأوامر، منين نبدا؟'] : language === 'es' ? ['¿Cuáles son las ofertas gratuitas?', '¿Cómo compro y cuáles son los precios?', '¿Cómo empiezo a aprender ingeniería de prompts?'] : ['What are the free offers?', 'How do I buy and what are the prices?', 'How do I start learning prompt engineering?']).map((q) => `<button class="mw-ai-chip" type="button">${q}</button>`).join('')}</div>
+    <div class="mw-ai-chips">${chipsByLang[language].map((q) => `<button class="mw-ai-chip" type="button">${q}</button>`).join('')}</div>
     <form class="mw-ai-form"><input class="mw-ai-input" maxlength="1400" autocomplete="off"><button class="mw-ai-send" type="submit"></button></form>`;
   panel.querySelector('.mw-ai-title').textContent = text.title;
   panel.querySelector('.mw-ai-subtitle').textContent = text.subtitle;
@@ -49,12 +59,12 @@
 
   function loadHistory() {
     try {
-      const saved = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
+      const saved = JSON.parse(sessionStorage.getItem(storageKey()) || '[]');
       history = Array.isArray(saved) ? saved.filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').slice(-12) : [];
     } catch { history = []; }
   }
   function saveHistory() {
-    try { sessionStorage.setItem(storageKey, JSON.stringify(history.slice(-12))); } catch { /* local storage is optional */ }
+    try { sessionStorage.setItem(storageKey(), JSON.stringify(history.slice(-12))); } catch { /* local storage is optional */ }
   }
   function addMessage(role, content, extraClass = '') {
     const item = document.createElement('div');
@@ -79,6 +89,7 @@
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    applyLanguage();
     const question = input.value.trim();
     if (!question) return;
     input.value = '';
@@ -117,6 +128,31 @@
       addMessage('assistant', answer);
     } finally { setBusy(false); input.focus(); }
   });
+
+  function applyLanguage() {
+    language = currentLanguage();
+    text = copyByLang[language] || copyByLang.en;
+    toggle.setAttribute('aria-label', text.open);
+    panel.setAttribute('aria-label', text.title);
+    panel.querySelector('.mw-ai-title').textContent = text.title;
+    panel.querySelector('.mw-ai-subtitle').textContent = text.subtitle;
+    panel.querySelector('.mw-ai-input').placeholder = text.placeholder;
+    panel.querySelector('.mw-ai-send').textContent = text.send;
+    panel.querySelector('.mw-ai-clear').setAttribute('aria-label', text.clear);
+    panel.querySelector('.mw-ai-close').setAttribute('aria-label', text.close);
+    panel.querySelectorAll('.mw-ai-chip').forEach((chip, i) => { chip.textContent = chipsByLang[language][i] || chip.textContent; });
+    if (!history.length) renderHistory();
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.lang-option')) setTimeout(applyLanguage, 0);
+  });
+  document.addEventListener('mw:languagechange', () => setTimeout(applyLanguage, 0));
+  if (document.body) {
+    new MutationObserver(() => applyLanguage()).observe(document.body, {
+      attributes: true, attributeFilter: ['data-lang']
+    });
+  }
+  window.addEventListener('storage', (e) => { if (e.key === 'mw_lang') applyLanguage(); });
 
   loadHistory();
   renderHistory();

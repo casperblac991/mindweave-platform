@@ -3,8 +3,17 @@
    Gumroad external disclosure, digital-cart dedupe (id or object carts). */
 (() => {
   'use strict';
-  const saved = (() => { try { return localStorage.getItem('mw_lang'); } catch (e) { return null; } })();
-  const lang = ['ar', 'en', 'es', 'fr'].includes(saved) ? saved : 'ar';
+  /* Language is dynamic: the homepage selector switches EN/ES/AR without a
+     reload, so never capture it once at load (that was the ES leak: the
+     observer kept re-applying the load-time language). */
+  function currentLang() {
+    let saved = null;
+    try { saved = localStorage.getItem('mw_lang'); } catch (e) { /* ignore */ }
+    if (['ar', 'en', 'es', 'fr'].includes(saved)) return saved;
+    const doc = (document.documentElement.lang || '').split('-')[0].toLowerCase();
+    return ['ar', 'en', 'es', 'fr'].includes(doc) ? doc : 'ar';
+  }
+  let lang = currentLang();
   /* [Arabic source, English, Spanish] — exact visible text nodes. */
   const pairs = [
     ['الرئيسية','Home','Inicio'],['المتجر','Store','Tienda'],['المكتبة المجانية','Free Library','Biblioteca gratuita'],
@@ -51,7 +60,7 @@
     ['عروض متاحة حسب موقعك','Offers available for your location','Ofertas disponibles según tu ubicación'],
     ['تُحمَّل العروض بحسب موقعك بعد الضغط على الزر. قد يحصل الموقع على عمولة عند إكمال إجراء مؤهل عبر أحد الروابط.','Offers load for your location after you tap the button. The site may earn a commission for a qualifying action through a link.','Las ofertas se cargan según tu ubicación al pulsar el botón. El sitio puede ganar una comisión por una acción válida a través de un enlace.'],
     ['العروض مقدمة من جهات خارجية وقد تتطلب تسجيلًا أو إكمال خطوات. راجع الشروط قبل المتابعة.','Offers come from external providers and may require sign-up or extra steps. Check the terms before continuing.','Las ofertas son de proveedores externos y pueden requerir registro o pasos extra. Revisa las condiciones antes de continuar.'],
-    ['اعرض العروض المناسبة لبلدك','Show offers for my country','Mostrar ofertas para mi país'],
+    ['اعرض العروض المناسبة لبلدك','Show offers for my location','Mostrar ofertas para mi ubicación'],
     ['بالضغط، يرسل متصفحك طلبًا إلى CPAGrip مع بيانات تقنية مثل عنوان IP ونوع المتصفح لتحديد العروض المناسبة لموقعك. كما يُنشأ معرّف عشوائي غير شخصي لتسجيل الإحالات واحتساب التحويلات.','By clicking, your browser requests offers from CPAGrip. Technical data such as your IP address and browser type may be sent to match offers to your location. A random, non-personal ID is also created for referral attribution and conversion tracking.','Al hacer clic, tu navegador solicita ofertas a CPAGrip. Se pueden enviar datos técnicos como tu IP y navegador para adaptar las ofertas a tu ubicación. También se crea un identificador aleatorio y no personal para atribuir referencias y registrar conversiones.'],
     
     ['بالضغط، يرسل متصفحك طلبًا إلى CPAGrip مع بيانات تقنية مثل عنوان IP ونوع المتصفح لتحديد العروض المناسبة لموقعك.','By tapping, your browser sends a request to CPAGrip with technical data such as IP address and browser type to find offers for your location.','Al pulsar, tu navegador envía una solicitud a CPAGrip con datos técnicos como la IP y el tipo de navegador para encontrar ofertas para tu ubicación.'],
@@ -298,18 +307,65 @@
     ['منتج رقمي · كمية واحدة · التسليم بعد تأكيد الدفع · لا حاجة لحساب للتصفح','Digital product · one copy · delivery after payment confirmation · no account needed to browse','Producto digital · una copia · entrega tras confirmar el pago · sin cuenta para navegar'],
     ['ابحث في المنتجات…','Search products…','Buscar productos…'],['بحث المنتجات','Search products','Buscar productos'],
     ['لا نتائج مطابقة لبحثك. جرّب كلمة أخرى أو اعرض كل المنتجات.','No products match your search. Try another word or show all products.','Ningún producto coincide con tu búsqueda. Prueba otra palabra o ver todos.'],
+    /* CPAGrip dynamic copy (exact strings from scripts/cpagrip-offers.js) */
+    ['جارٍ تحميل العروض…','Loading offers…','Cargando ofertas…'],
+    ['لا توجد عروض متاحة حاليًا لهذا الموقع الجغرافي.','No offers are available for your location right now.','No hay ofertas disponibles para tu ubicación en este momento.'],
+    ['تعذّر تحميل العروض. أعد تحميل الصفحة وحاول مرة أخرى.','Offers could not be loaded. Reload the page and try again.','No se pudieron cargar las ofertas. Recarga la página e inténtalo de nuevo.'],
+    ['اعرف تفاصيل العرض','View offer details','Ver detalles de la oferta'],
+    ['العرض من جهة خارجية وقد يتطلب تسجيلًا أو إكمال خطوات. راجع الشروط قبل المتابعة.','Third-party offers may require registration or additional steps. Review the terms before continuing.','Las ofertas de terceros pueden requerir registro u otros pasos. Revisa las condiciones antes de continuar.'],
+    ['تم تسجيل تحويل لهذا العرض.','A conversion has been recorded for this offer.','Se ha registrado una conversión para esta oferta.'],
+    /* Assistant labels (exact strings from ai-assistant.js) */
+    ['مساعد MindWeave','MindWeave Assistant','Asistente MindWeave'],
+    ['اسأل عن العروض والأسعار والمنتجات — أو أي سؤال.','Ask about products, the library, or the creator program.','Pregunta sobre productos, la biblioteca o el programa de creadores.'],
+    ['اكتب سؤالك…','Ask a question…','Escribe tu pregunta…'],['إرسال','Send','Enviar'],
+    ['مسح المحادثة','Clear chat','Limpiar chat'],['إغلاق','Close','Cerrar'],
+    ['شنو العروض المجانية؟','What are the free offers?','¿Cuáles son las ofertas gratuitas?'],
+    ['كيفاش نشري وشنو الأسعار؟','How do I buy and what are the prices?','¿Cómo compro y cuáles son los precios?'],
+    ['بغيت نتعلم هندسة الأوامر، منين نبدا؟','How do I start learning prompt engineering?','¿Cómo empiezo a aprender ingeniería de prompts?'],
+    /* Consent footer/dialog (exact strings from consent.js) */
+    ['قياس الزيارات (اختياري)','Visit measurement (optional)','Medición de visitas (opcional)'],
+    ['أوافق','I agree','Acepto'],['لا، شكراً','No thanks','No, gracias'],
+    /* Gumroad book section that was English-only */
+    ['🧩 كتاب البحث عن الكلمات والسودوكو بخط كبير','🧩 Large Print Word Search + Sudoku','🧩 Sopa de letras y sudoku en letra grande'],
+    ['120 صفحة · 90 لغزاً مع الحلول · درّب عقلك يومياً','120 pages · 90 puzzles with solutions · Train your brain daily','120 páginas · 90 puzles con soluciones · Entrena tu mente cada día'],
+    ['احصل على الكتاب — $7.49','Get the book — $7.49','Obtén el libro — $7.49'],
+    ['دليل الذكاء الاصطناعي','AI Guide','Guía de IA'],['المال والأعمال','Money & Business','Dinero y negocios'],
+    ['دليل العلوم','Science Guide','Guía de ciencia'],['دليل الثقافة','Culture Guide','Guía de cultura'],
+    ['دليل السياسة','Politics Guide','Guía de política'],
+    ['الفضاء ببساطة','Space Explained Simply','El espacio, explicado fácil'],
+    ['جسم الإنسان ببساطة','The Human Body Explained Simply','El cuerpo humano, explicado fácil'],
+    ['الأرض والمناخ ببساطة','Earth and Climate Explained Simply','La Tierra y el clima, explicado fácil'],
+    ['الكيمياء ببساطة','Chemistry Explained Simply','Química, explicado fácil'],
+    ['الفيزياء ببساطة','Physics Explained Simply','Física, explicado fácil'],
+    ['المحيطات ببساطة','Oceans Explained Simply','Océanos, explicado fácil'],
+    ['الأحياء ببساطة','Biology Explained Simply','Biología, explicado fácil'],
+    ['الطاقة ببساطة','Energy Explained Simply','Energía, explicado fácil'],
+    ['النباتات ببساطة','Plants Explained Simply','Plantas, explicado fácil'],
+    ['الحيوانات ببساطة','Animals Explained Simply','Animales, explicado fácil'],
   ];
-  const table = {};
-  pairs.concat(extraPairs, placeholders).forEach(([ar, en, es]) => { table[ar] = { en, es, fr: en }; });
+  /* Variant lookup: any of the AR/EN/ES forms maps to the full triple, so a
+     node first rendered in English (CPAGrip, assistant, product cards) can
+     still switch to Spanish/Arabic and back without a reload. */
+  const byVariant = {};
+  pairs.concat(extraPairs, placeholders).forEach(([ar, en, es]) => {
+    const entry = { ar, en, es, fr: en };
+    [ar, en, es].forEach((variant) => {
+      if (variant && !byVariant[variant]) byVariant[variant] = entry;
+    });
+  });
   const originals = new WeakMap();
   let applying = false;
+  /* Nodes rendered by scripts in the load language (not static bilingual
+     markup): in Arabic mode these must become Arabic, not stay English. */
+  const DYNAMIC_AR = '.mw-ai-panel,.mw-ai-toggle,[data-cpagrip-offers],#analytics-consent-link,#analytics-consent-dialog';
 
   function translateText(root) {
-    if (lang === 'ar' || !root) return;
+    if (!root) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const p = node.parentElement;
         if (!p || ['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE'].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+        if (p.closest('.mw-ai-messages,.lang-dropdown,.mw-langbar')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -318,41 +374,62 @@
     nodes.forEach((node) => {
       if (!originals.has(node)) originals.set(node, node.nodeValue);
       const raw = originals.get(node);
-      const key = raw.trim();
-      const hit = table[key] && table[key][lang];
-      if (hit !== undefined && hit !== key) {
-        const lead = raw.match(/^\s*/)[0];
-        const tail = raw.match(/\s*$/)[0];
-        node.nodeValue = hit === '' ? '' : lead + hit + tail;
+      const entry = byVariant[raw.trim()] || byVariant[node.nodeValue.trim()];
+      if (lang === 'ar') {
+        /* Restore the exact original (Arabic source, or originally-English
+           bilingual markup) instead of leaving EN/ES behind. */
+        const dynamic = node.parentElement && node.parentElement.closest(DYNAMIC_AR);
+        const target = dynamic && entry ? entry.ar : raw;
+        if (node.nodeValue !== target) node.nodeValue = target;
+        return;
       }
+      if (!entry) return;
+      const hit = entry[lang];
+      if (hit === undefined) return;
+      const cur = node.nodeValue;
+      const lead = cur.match(/^\s*/)[0];
+      const tail = cur.match(/\s*$/)[0];
+      const next = hit === '' ? '' : lead + hit + tail;
+      if (cur !== next) node.nodeValue = next;
     });
-    if (document.title && table[document.title.trim()] && table[document.title.trim()][lang]) document.title = table[document.title.trim()][lang];
-    root.querySelectorAll && root.querySelectorAll('[title],[aria-label],[alt]').forEach((el) => {
-      ['title','aria-label','alt'].forEach((attr) => {
+    if (document.title) {
+      const entry = byVariant[document.title.trim()];
+      if (entry && entry[lang] && document.title !== entry[lang]) document.title = entry[lang];
+    }
+    root.querySelectorAll && root.querySelectorAll('[title],[aria-label],[alt],[placeholder]').forEach((el) => {
+      if (el.closest('.lang-dropdown,.mw-langbar')) return;
+      ['title', 'aria-label', 'alt', 'placeholder'].forEach((attr) => {
         const cur = el.getAttribute(attr); if (!cur) return;
-        const keyName = 'mwOrig' + attr.replace('-','');
+        const keyName = 'mwOrig' + attr.replace('-', '');
         if (!el.dataset[keyName]) el.dataset[keyName] = cur;
-        const hit = table[el.dataset[keyName].trim()] && table[el.dataset[keyName].trim()][lang];
-        if (hit) el.setAttribute(attr, hit);
+        const entry = byVariant[el.dataset[keyName].trim()] || byVariant[cur.trim()];
+        if (lang === 'ar') {
+          const target = el.closest(DYNAMIC_AR) && entry ? entry.ar : el.dataset[keyName];
+          if (cur !== target) el.setAttribute(attr, target);
+          return;
+        }
+        const hit = entry && entry[lang];
+        if (hit && cur !== hit) el.setAttribute(attr, hit);
       });
-    });
-    root.querySelectorAll && root.querySelectorAll('[placeholder]').forEach((el) => {
-      if (!el.dataset.mwPh) el.dataset.mwPh = el.getAttribute('placeholder') || '';
-      const hit = table[el.dataset.mwPh] && table[el.dataset.mwPh][lang];
-      if (hit) el.setAttribute('placeholder', hit);
     });
   }
 
   function applyLanguage() {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    if (document.body) document.body.setAttribute('data-lang', lang);
+    lang = currentLang();
+    if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
+    const dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (document.documentElement.dir !== dir) document.documentElement.dir = dir;
+    if (document.body && document.body.getAttribute('data-lang') !== lang) document.body.setAttribute('data-lang', lang);
     document.querySelectorAll('.mw-langbar button').forEach((b) =>
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    const toggle = document.querySelector('.mw-menu-toggle');
+    if (toggle) toggle.setAttribute('aria-label', { ar: 'فتح القائمة', en: 'Open menu', es: 'Abrir menú', fr: 'Ouvrir le menu' }[lang]);
     applying = true;
     translateText(document.body);
     applying = false;
+    fixGumroad();
   }
+  window.__mwApplyLanguage = applyLanguage;
 
   function makeLangBar() {
     const bar = document.createElement('div');
@@ -489,6 +566,7 @@
   }
 
   function fixGumroad() {
+    lang = currentLang();
     const title = {
       ar: 'شراء خارجي على Gumroad — السعر النهائي يظهر هناك',
       en: 'External checkout on Gumroad — final price shown there',
@@ -498,7 +576,7 @@
     document.querySelectorAll('a[href*="gumroad.com"]').forEach((a) => {
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.title = title;
+      if (a.title !== title) a.title = title;
     });
   }
 
@@ -521,17 +599,27 @@
   function init() {
     fixSectionOrder();
     buildMenu();
-    fixGumroad();
     dedupeCart();
     applyLanguage();
-    /* Re-apply for dynamically rendered products/blog/assistant/auth modal. */
+    /* Re-apply for dynamically rendered products/blog/assistant/CPAGrip and
+       for no-reload language switches (EN->ES->EN->AR). The observer must
+       run in Arabic too, or switching away from Arabic leaks Arabic. */
     let timer = null;
-    const observer = new MutationObserver(() => {
-      if (applying || lang === 'ar') return;
+    const schedule = () => {
+      if (applying) return;
       clearTimeout(timer);
-      timer = setTimeout(() => { fixGumroad(); applyLanguage(); }, 120);
+      timer = setTimeout(applyLanguage, 60);
+    };
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ['data-lang']
     });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.lang-option')) setTimeout(applyLanguage, 0);
+    });
+    document.addEventListener('mw:languagechange', () => setTimeout(applyLanguage, 0));
+    window.addEventListener('storage', (e) => { if (e.key === 'mw_lang') schedule(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

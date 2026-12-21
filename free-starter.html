@@ -21,6 +21,6 @@
     const client=window.supabase?.createClient(window.ENV.SUPABASE_URL,window.ENV.SUPABASE_ANON_KEY); const form=document.getElementById('leadForm'); const status=document.getElementById('leadStatus');
     form.addEventListener('submit',async event=>{event.preventDefault();status.textContent='جارٍ الحفظ...';const email=document.getElementById('leadEmail').value;const consent=document.getElementById('leadConsent').checked;try{const {error}=await client.rpc('subscribe_to_newsletter',{p_email:email.trim().toLowerCase(),p_source:'free_starter',p_consent:consent});if(error)throw error;status.textContent='تم التسجيل. شكرًا لك!';if(window.mwTrack)window.mwTrack('newsletter_signup',{source:'free_starter'});form.reset();}catch(error){console.error(error);status.textContent='تعذر الحفظ الآن. حاول مرة أخرى.';}});
   </script><script src="analytics.js?v=20261221c"></script>
-  <script src="ai-assistant.js?v=20261221c"></script>
-<script src="mw-live-fixes.js?v=20261221d"></script></body>
+  <script src="ai-assistant.js?v=20261221f"></script>
+<script src="mw-live-fixes.js?v=20261221f"></script></body>
 </html>
