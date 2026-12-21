@@ -99,8 +99,11 @@
     var sig = lg + '|' + cards.length;
     if (grid.dataset.mwEnhanced === sig) return;
     grid.dataset.mwEnhanced = sig;
-    cards.forEach(function (card, i) {
-      var post = data.blog[i];
+    cards.forEach(function (card) {
+      var link = card.querySelector('a[href*="article.html?id=ai-"]');
+      var m = link && link.getAttribute('href').match(/id=ai-(\d+)/);
+      var post = m ? data.blog.find(function (p) { return String(p.id) === m[1]; }) : null;
+      if (!post) return;
       var meta = card.querySelector('.blog-meta');
       if (!meta || !post) return;
       var parsed = parseDate(post.publishedAt || post.publishedDate || post.date);

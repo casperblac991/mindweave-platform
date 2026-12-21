@@ -23,3 +23,7 @@ node_modules/
 # Local authentication diagnostics and one-time administrative helpers
 auth_debug_notes.md
 tools/
+
+# Cloudflare preview bundle (scripts/build-preview.js)
+dist/
+.wrangler/

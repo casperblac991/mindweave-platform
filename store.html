@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script src="consent.js?v=20261221b" data-ga-id="G-JPL2X4S8LJ"></script>
+<head><script src="consent.js?v=20261221c" data-ga-id="G-JPL2X4S8LJ"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المتجر | MindWeave</title>
@@ -16,7 +16,7 @@
       SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU"
     };
   </script>
-  <script src="config.js?v=20261221b"></script>
+  <script src="config.js?v=20261221c"></script>
   <script src="supabase-auth.js?v=20260812-5"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
@@ -93,7 +93,7 @@
     }
     @media (min-width: 520px) and (max-width: 768px) { .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .product-footer { align-items: stretch; flex-direction: column; } .btn-buy { flex: none; width: 100%; } }
   </style>
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221b"></head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221c"></head>
 <body>
   <nav>
     <a href="index.html" class="logo"><div class="logo-icon">🧠</div>Mind<span>Weave</span></a>
@@ -282,7 +282,7 @@
     function addToCart(id) {
       let cart = JSON.parse(localStorage.getItem('mw_cart') || '[]');
       const product = allProducts.find(p => p.id === id);
-      if (product && !cart.find(item => item.id === id)) {
+      if (product && !cart.find(item => Number(item && typeof item === 'object' ? item.id : item) === Number(id))) {
         cart.push(product);
         localStorage.setItem('mw_cart', JSON.stringify(cart));
         updateCartCount();
@@ -326,7 +326,7 @@
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     });
   </script>
-  <script src="ai-assistant.js?v=20261221b"></script>
-  <script src="analytics.js?v=20261218"></script>
-<script src="mw-live-fixes.js?v=20261221b"></script></body>
+  <script src="ai-assistant.js?v=20261221c"></script>
+  <script src="analytics.js?v=20261221c"></script>
+<script src="mw-live-fixes.js?v=20261221c"></script></body>
 </html>

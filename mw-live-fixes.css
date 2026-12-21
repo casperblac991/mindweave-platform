@@ -106,3 +106,10 @@ footer a:hover{color:#7dd3fc!important}
   #backToTop{bottom:calc(150px + env(safe-area-inset-bottom))!important;inset-inline-start:16px!important;left:auto!important}
 }
 @media (max-width:1024px){body nav .mw-langbar{display:none!important}.mw-mobile-menu .mw-langbar{display:inline-flex!important}body nav .lang-dropdown{inset-inline-end:0;right:auto;max-width:calc(100vw - 24px)}}
+/* 2026-12-21c: standalone language bar (pages without nav), overflow guards */
+.mw-langbar-standalone{position:sticky;top:0;z-index:1002;display:flex;justify-content:center;padding:.55rem;background:rgba(5,10,15,.96);border-bottom:1px solid rgba(0,212,255,.25)}
+pre,code{max-width:100%;overflow-x:auto;overflow-wrap:anywhere}
+table{display:block;max-width:100%;overflow-x:auto}
+.auth-card{max-width:min(450px,calc(100vw - 24px))!important}
+@media (max-width:520px){.auth-card{padding:1.4rem!important}}
+.mw-ai-panel{max-width:calc(100vw - 20px)}

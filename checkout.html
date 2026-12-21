@@ -10,22 +10,49 @@
     *{box-sizing:border-box}:root{--primary:#00D4FF;--bg:#050A0F;--card:#0A1628;--text:#E8F4FD;--muted:#7A9BB5;--border:rgba(0,212,255,.2)}
     body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,sans-serif;line-height:1.7}nav{height:68px;position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 1.2rem;background:rgba(5,10,15,.95);border-bottom:1px solid var(--border);z-index:2}.logo{color:var(--text);text-decoration:none;font-weight:900;font-size:1.2rem}.logo-mark{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),#7C3AED);border-radius:10px;margin-left:.4rem}.back{color:var(--primary);text-decoration:none}main{max-width:760px;margin:auto;padding:106px 1rem 3rem}.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.4rem}.summary{display:grid;gap:.8rem}.item{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--border)}.item:last-child{border-bottom:0}.muted{color:var(--muted);font-size:.9rem}.total{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:900;color:var(--primary);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}.notice{margin-top:1rem;padding:1rem;border:1px dashed var(--primary);border-radius:14px;background:rgba(0,212,255,.06)}.payment-box{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}.status{color:var(--muted);font-size:.88rem;margin-top:.75rem}.secondary{display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:.8rem;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text);border-radius:12px;text-decoration:none;font-weight:900}@media(max-width:520px){main{padding:92px .8rem 2rem}.card{padding:1rem;border-radius:18px}.item{align-items:flex-start;flex-direction:column;gap:.2rem}}
   </style>
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221b"></head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221c">  <script src="consent.js?v=20261221c" data-ga-id="G-JPL2X4S8LJ"></script>
+  <script src="config.js?v=20261221c"></script>
+</head>
 <body>
   <nav><a class="logo" href="index.html"><span class="logo-mark">🧠</span>MindWeave</a><a class="back" href="cart.html">العودة للسلة</a></nav>
   <main><div class="card"><h1>مراجعة الطلب</h1><p class="muted">تحقق من المنتجات قبل الانتقال إلى الدفع.</p><div id="summary" class="summary"></div><div id="notice" class="notice">جارٍ التحقق من إعدادات الدفع الآمنة… الأسعار النهائية تُحسب على الخادم من كتالوج المنتجات، لا من متصفحك.</div><div class="payment-box"><div id="paypal-button-container"></div><div id="paymentStatus" class="status"></div></div><div id="alternatives" class="notice" hidden>الدفع المباشر هنا متوقف مؤقتاً حتى يكتمل تفعيل PayPal الحي والتحقق منه على الخادم، ولم يتم خصم أي مبلغ. يمكنك شراء كتبنا الرقمية الآن من <a href="https://casperblac.gumroad.com/?utm_source=mindweave&amp;utm_medium=website&amp;utm_campaign=checkout_paused" rel="noopener">متجرنا على Gumroad</a>، أو <a href="contact.html">التواصل معنا</a> بخصوص أي منتج في سلتك.</div>
     <noscript><p class="notice">إتمام الشراء يحتاج تفعيل JavaScript. بديلاً عن ذلك، اشترِ كتبنا من <a href="https://casperblac.gumroad.com/">Gumroad</a> أو <a href="contact.html">تواصل معنا</a>.</p></noscript>
     <a class="secondary" href="store.html">متابعة التسوق</a></div></main>
   <script>
-    const cart = JSON.parse(localStorage.getItem('mw_cart') || '[]');
+    const cartLang=(()=>{try{const v=localStorage.getItem('mw_lang');return ['ar','en','es','fr'].includes(v)?v:'ar';}catch(e){return 'ar';}})();
+    let cart = (()=>{try{const c=JSON.parse(localStorage.getItem('mw_cart')||'[]');return Array.isArray(c)?c:[];}catch(e){return [];}})();
+    const cartItemId=item=>Number(item&&typeof item==='object'?item.id:item);
     const summary = document.getElementById('summary');
     const notice = document.getElementById('notice');
     const paymentStatus = document.getElementById('paymentStatus');
-    const price = item => Number.parseFloat(String(item.price || '0').replace(/[^0-9.]/g,'')) || 0;
+    const price = item => Number.parseFloat(String((item && item.price) || '0').replace(/[^0-9.]/g,'')) || 0;
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
-    const total = cart.reduce((sum,item)=>sum+price(item),0);
-    const productIds = cart.map(item => Number(item.id)).filter(Number.isInteger);
-    summary.innerHTML = cart.length ? cart.map(item => `<div class="item"><span>${escapeHtml(typeof item.name==='object' ? item.name.ar : item.name)}</span><strong>$${price(item).toFixed(2)}</strong></div>`).join('') + `<div class="total"><span>الإجمالي</span><span>$${total.toFixed(2)}</span></div>` : '<p class="muted">السلة فارغة. <a href="store.html">اختر منتجًا أولًا</a></p>';
+    let total = cart.reduce((sum,item)=>sum+price(item),0);
+    let productIds = [...new Set(cart.map(cartItemId).filter(Number.isInteger))];
+    function renderSummary(){
+      total = cart.reduce((sum,item)=>sum+price(item),0);
+      productIds = [...new Set(cart.map(cartItemId).filter(Number.isInteger))];
+      if (!cart.length) {
+        summary.innerHTML = '<p class="muted">السلة فارغة.</p><p><a href="store.html" style="color:var(--primary)">اختر منتجًا أولًا</a></p>';
+        return;
+      }
+      const items = cart.map(item => {
+        const label = typeof item.name === 'object' ? (item.name[cartLang] || item.name.en || item.name.ar) : item.name;
+        return '<div class="item"><span>' + escapeHtml(label || '') + '</span><strong>$' + price(item).toFixed(2) + '</strong></div>';
+      }).join('');
+      summary.innerHTML = items + '<div class="total"><span>الإجمالي</span><span>$' + total.toFixed(2) + '</span></div>';
+    }
+    renderSummary();
+    async function normaliseCart(){
+      const seen=new Set();cart=cart.filter(i=>{const id=cartItemId(i);if(!Number.isInteger(id)||seen.has(id))return false;seen.add(id);return true;});
+      if(cart.some(i=>!(i&&typeof i==='object'&&i.name&&i.price))){
+        try{const data=await fetch('content-data.json?v='+Date.now()).then(r=>r.json());
+          cart=cart.map(i=>(data.products||[]).find(x=>x.id===cartItemId(i))||i).filter(i=>i&&typeof i==='object'&&i.name);
+          localStorage.setItem('mw_cart',JSON.stringify(cart));
+        }catch(e){/* summary keeps legacy state; PayPal stays paused without ids */}
+      }
+      renderSummary();
+    }
 
     function loadPayPalSdk(clientId) {
       return new Promise((resolve, reject) => {
@@ -85,8 +112,9 @@
       }
     }
     window.supabaseClient = window.supabase?.createClient(window.ENV.SUPABASE_URL, window.ENV.SUPABASE_ANON_KEY);
-    startPayPal();
+    normaliseCart().then(startPayPal);
   </script>
-  <script src="analytics.js?v=20261113"></script>
-<script src="mw-live-fixes.js?v=20261221b"></script></body>
+  <script src="analytics.js?v=20261221c"></script>
+  <script src="ai-assistant.js?v=20261221c"></script>
+<script src="mw-live-fixes.js?v=20261221c"></script></body>
 </html>

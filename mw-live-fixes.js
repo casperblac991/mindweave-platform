@@ -146,7 +146,91 @@
     ['حفظ النتيجة','Save result','Guardar resultado'],['مشاركة','Share','Compartir'],
     ['اكتب مسودتك واضغط «حسّن الأمر الآن» لتظهر النتيجة هنا','Write your draft and tap “Improve my prompt now” to see the result here','Escribe tu borrador y pulsa «Mejorar mi prompt ahora» para ver el resultado aquí'],
     ['الخصوصية واللغة','Privacy and language','Privacidad e idioma'],
-    ['مسودتك تُحفظ محلياً في متصفحك فقط. لا تدخل كلمات مرور أو بيانات حساسة. يمكنك الكتابة بالعربية أو English أو Español؛ النتيجة تتبع لغة إدخالك قدر الإمكان. إذا كان الحقل فارغاً لن نولّد نتيجة وهمية.','Your draft is saved only locally in your browser. Do not enter passwords or sensitive data. You can write in Arabic, English, or Spanish; the result follows your input language where possible. If the field is empty we will not invent a fake result.','Tu borrador se guarda solo localmente en tu navegador. No introduzcas contraseñas ni datos sensibles. Puedes escribir en árabe, inglés o español; el resultado sigue el idioma de tu texto cuando es posible. Si el campo está vacío no inventaremos un resultado falso.']
+    ['مسودتك تُحفظ محلياً في متصفحك فقط. لا تدخل كلمات مرور أو بيانات حساسة. يمكنك الكتابة بالعربية أو English أو Español؛ النتيجة تتبع لغة إدخالك قدر الإمكان. إذا كان الحقل فارغاً لن نولّد نتيجة وهمية.','Your draft is saved only locally in your browser. Do not enter passwords or sensitive data. You can write in Arabic, English, or Spanish; the result follows your input language where possible. If the field is empty we will not invent a fake result.','Tu borrador se guarda solo localmente en tu navegador. No introduzcas contraseñas ni datos sensibles. Puedes escribir en árabe, inglés o español; el resultado sigue el idioma de tu texto cuando es posible. Si el campo está vacío no inventaremos un resultado falso.'],
+    ['راجع المنتجات قبل الدفع. الحساب اختياري — لا حاجة لتسجيل الدخول لعرض السلة. كل منتج رقمي بكمية واحدة فقط.','Review your products before checkout. An account is optional — no login is needed to view the cart. One copy per digital product.','Revisa tus productos antes de pagar. La cuenta es opcional: no necesitas iniciar sesión para ver el carrito. Una copia por producto digital.'],
+    ['الإجمالي','Total','Total'],['مراجعة الطلب والدفع','Review order & checkout','Revisar pedido y pagar'],
+    ['لن يتم خصم أي مبلغ قبل تفعيل مزود دفع حقيقي.','No amount will be charged before a real payment provider is activated.','No se cobrará nada antes de activar un proveedor de pago real.'],
+    ['السلة فارغة حالياً','Your cart is empty','Tu carrito está vacío'],['اكتشف المنتجات','Explore products','Explorar productos'],
+    ['منتج رقمي · كمية واحدة · التسليم بعد تأكيد الدفع','Digital product · one copy · delivered after payment confirmation','Producto digital · una copia · entrega tras confirmar el pago'],
+    ['العودة للسلة','Back to cart','Volver al carrito'],['تحقق من المنتجات قبل الانتقال إلى الدفع.','Check your products before moving to payment.','Comprueba tus productos antes de pasar al pago.'],
+    ['جارٍ التحقق من إعدادات الدفع الآمنة… الأسعار النهائية تُحسب على الخادم من كتالوج المنتجات، لا من متصفحك.','Checking secure payment settings… Final prices are calculated on the server from the product catalog, not from your browser.','Comprobando la configuración de pago seguro… Los precios finales se calculan en el servidor desde el catálogo, no desde tu navegador.'],
+    ['الدفع المباشر هنا متوقف مؤقتاً حتى يكتمل تفعيل PayPal الحي والتحقق منه على الخادم، ولم يتم خصم أي مبلغ. يمكنك شراء كتبنا الرقمية الآن من','Direct payment here is paused until live PayPal activation and server verification are complete, and no amount was charged. You can buy our digital books now from','El pago directo aquí está en pausa hasta completar la activación de PayPal en vivo y la verificación en el servidor; no se ha cobrado nada. Puedes comprar nuestros libros digitales ahora en'],
+    ['متجرنا على Gumroad','our Gumroad store','nuestra tienda de Gumroad'],['التواصل معنا','contact us','contáctanos'],['بخصوص أي منتج في سلتك.','about any product in your cart.','sobre cualquier producto de tu carrito.'],
+    ['السلة فارغة. أضف منتجًا أولاً.','Your cart is empty. Add a product first.','Tu carrito está vacío. Añade primero un producto.'],
+    ['السلة فارغة.','Your cart is empty.','Tu carrito está vacío.'],['اختر منتجًا أولًا','Choose a product first','Elige primero un producto'],
+    ['تعذر التحقق من إعدادات الدفع حالياً، ولم يتم خصم أي مبلغ.','Payment settings could not be verified right now, and no amount was charged.','No se pudo verificar la configuración de pago ahora y no se ha cobrado nada.'],
+    ['الدفع المباشر عبر PayPal متوقف مؤقتاً حتى يكتمل التفعيل الحي والتحقق على الخادم. لم يتم خصم أي مبلغ.','Direct PayPal payment is paused until live activation and server verification are complete. No amount was charged.','El pago directo con PayPal está en pausa hasta completar la activación en vivo y la verificación en el servidor. No se ha cobrado nada.'],
+    ['يسعدنا سماع استفساراتك واقتراحاتك','We are glad to hear your questions and suggestions','Nos alegra recibir tus preguntas y sugerencias'],
+    ['الرسالة','Message','Mensaje'],['تحقق وتجهيز الرسالة','Check & prepare message','Comprobar y preparar el mensaje'],
+    ['أو تواصل مباشرة عبر','Or contact us directly via','O contáctanos directamente por'],
+    ['نرد عبر البريد الذي تدخله. لا ترسل كلمات مرور أو بيانات دفع.','We reply to the email you enter. Do not send passwords or payment data.','Respondemos al correo que introduces. No envíes contraseñas ni datos de pago.'],
+    ['أدخل اسماً من حرفين على الأقل.','Enter a name of at least two characters.','Introduce un nombre de al menos dos caracteres.'],
+    ['أدخل بريداً إلكترونياً صحيحاً مثل example@mail.com.','Enter a valid email such as example@mail.com.','Introduce un correo válido, por ejemplo example@mail.com.'],
+    ['اكتب رسالة من 10 أحرف على الأقل حتى نفهم طلبك.','Write a message of at least 10 characters so we understand your request.','Escribe un mensaje de al menos 10 caracteres para entender tu solicitud.'],
+    ['راجع الحقول المعلّمة بالأحمر ثم حاول مرة أخرى.','Review the fields marked in red, then try again.','Revisa los campos marcados en rojo e inténtalo de nuevo.'],
+    ['تم التحقق من بياناتك وحفظ نسخة من الرسالة على جهازك. لإرسالها فعلياً، انسخها وأرسلها عبر إنستغرام أو فيسبوك من الروابط أسفل النموذج، وسنرد على بريدك المذكور.','Your details were checked and a copy of the message was saved on your device. To actually send it, copy it and send it via Instagram or Facebook from the links below the form, and we will reply to your email.','Tus datos se comprobaron y se guardó una copia del mensaje en tu dispositivo. Para enviarlo de verdad, cópialo y envíalo por Instagram o Facebook desde los enlaces bajo el formulario; responderemos a tu correo.'],
+    ['نسخ الرسالة','Copy message','Copiar mensaje'],['تم النسخ ✓','Copied ✓','Copiado ✓'],
+    ['أنشئ حساب','Create account','Crear cuenta'],
+    ['الحساب اختياري لتصفح المتجر والمكتبة والمدونة والسلة. تسجيل الدخول فقط لحسابك وطلباتك.','An account is optional for browsing the store, library, blog, and cart. Login is only for your account and orders.','La cuenta es opcional para explorar la tienda, la biblioteca, el blog y el carrito. El inicio de sesión es solo para tu cuenta y pedidos.'],
+    ['يرجى إدخال بريد إلكتروني صحيح.','Please enter a valid email.','Introduce un correo válido.'],
+    ['يرجى إدخال كلمة المرور.','Please enter your password.','Introduce tu contraseña.'],['جاري التحقق...','Checking...','Comprobando...'],
+    ['تم إنشاء الحساب. تحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها، ثم افتح رابط التفعيل قبل تسجيل الدخول.','Account created. Check your inbox and spam folder, then open the activation link before logging in.','Cuenta creada. Revisa tu bandeja de entrada y spam, y abre el enlace de activación antes de iniciar sesión.'],
+    ['إنشاء حساب جديد','Create a new account','Crear una cuenta nueva'],
+    ['أنشئ حسابك للوصول إلى لوحة التحكم وحفظ مشترياتك.','Create your account to access the dashboard and keep your purchases.','Crea tu cuenta para acceder al panel y guardar tus compras.'],
+    ['اختر كلمة مرور قوية من 6 أحرف على الأقل. بعد نجاح إنشاء الحساب ستصل رسالة التفعيل إلى بريدك.','Choose a strong password of at least 6 characters. After signup, an activation email will arrive.','Elige una contraseña segura de al menos 6 caracteres. Tras registrarte llegará un correo de activación.'],
+    ['إنشاء الحساب','Create account','Crear cuenta'],['لديك حساب بالفعل؟','Already have an account?','¿Ya tienes una cuenta?'],
+    ['إنشاء الحساب اختياري للتصفح. لا نطلب بيانات دفع هنا.','Creating an account is optional for browsing. We do not ask for payment data here.','Crear una cuenta es opcional para explorar. Aquí no pedimos datos de pago.'],
+    ['يرجى إدخال الاسم الكامل.','Please enter your full name.','Introduce tu nombre completo.'],
+    ['يرجى إدخال بريد إلكتروني صحيح، من دون مسافات أو رموز زائدة.','Please enter a valid email, without spaces or extra symbols.','Introduce un correo válido, sin espacios ni símbolos extra.'],
+    ['يجب أن تتكون كلمة المرور من 6 أحرف أو أكثر.','Password must be at least 6 characters.','La contraseña debe tener al menos 6 caracteres.'],
+    ['جاري إنشاء الحساب...','Creating account...','Creando cuenta...'],['حدث خطأ غير متوقع. حاول مرة أخرى.','An unexpected error occurred. Try again.','Ocurrió un error inesperado. Inténtalo de nuevo.'],
+    ['قدّم فكرتك','Submit your idea','Envía tu idea'],
+    ['اختر ما يعكس أفضل خبراتك الآن. يمكن لفكرتك أن تكون منتجاً رقمياً، حزمة أوامر، مادة تعليمية، أو سير عمل عملياً.','Choose what best reflects your experience now. Your idea can be a digital product, a prompt pack, learning material, or a practical workflow.','Elige lo que mejor refleja tu experiencia ahora. Tu idea puede ser un producto digital, un pack de prompts, material educativo o un flujo de trabajo práctico.'],
+    ['تخصصك الأساسي','Your main specialty','Tu especialidad principal'],['اختر التخصص','Choose specialty','Elige especialidad'],
+    ['تصميم الأوامر','Prompt design','Diseño de prompts'],['الأتمتة ووكلاء الذكاء الاصطناعي','Automation & AI agents','Automatización y agentes de IA'],
+    ['مرحلة جمهورك','Your audience stage','Etapa de tu audiencia'],['في البداية','Starting out','Empezando'],['ينمو باستمرار','Growing steadily','Creciendo'],['راسخ أو متخصص','Established or niche','Establecida o especializada'],
+    ['لغة تقديم المنتج أولاً','First product language','Idioma inicial del producto'],
+    ['رابط أعمالك أو ملفك','Portfolio or profile link','Enlace de portafolio o perfil'],['(اختياري)','(optional)','(opcional)'],
+    ['فكرة المنتج والنتيجة التي سيحصل عليها العميل','Product idea and the result the customer will get','Idea de producto y resultado para el cliente'],
+    ['إرسال طلب المبدع','Send creator application','Enviar solicitud de creador'],['جارٍ إرسال الطلب…','Sending application…','Enviando solicitud…'],
+    ['لديك طلب قائم','You have an existing application','Ya tienes una solicitud'],
+    ['لم ترسل طلباً بعد. املأ النموذج لبدء المراجعة.','You have not sent an application yet. Fill the form to start review.','Aún no has enviado una solicitud. Completa el formulario para iniciar la revisión.'],
+    ['سجّل دخولك لعرض حالة طلبك أو لإرسال طلب جديد.','Log in to view your application status or send a new one.','Inicia sesión para ver el estado de tu solicitud o enviar una nueva.'],
+    ['تم حفظ طلبك بشكل آمن. ستظهر أي ملاحظة أو تحديث في هذا القسم.','Your application was saved securely. Any note or update will appear in this section.','Tu solicitud se guardó de forma segura. Cualquier nota o actualización aparecerá aquí.'],
+    ['يرجى تفعيل بريدك الإلكتروني قبل إرسال طلب المبدع.','Please verify your email before sending the creator application.','Verifica tu correo antes de enviar la solicitud de creador.'],
+    ['اختر تخصصك واكتب فكرة واضحة من 30 حرفاً على الأقل.','Choose your specialty and write a clear idea of at least 30 characters.','Elige tu especialidad y escribe una idea clara de al menos 30 caracteres.'],
+    ['أدخل رابط أعمال صحيحاً يبدأ بـ https:// أو اتركه فارغاً.','Enter a valid portfolio link starting with https:// or leave it empty.','Introduce un enlace válido que empiece por https:// o déjalo vacío.'],
+    ['لديك طلب قائم بالفعل. ستظهر حالته في الجانب المقابل.','You already have an application. Its status will appear opposite.','Ya tienes una solicitud. Su estado aparecerá al lado.'],
+    ['تعذر إرسال الطلب حالياً. حاول مرة أخرى بعد لحظات.','The application could not be sent right now. Try again in a moment.','No se pudo enviar la solicitud ahora. Inténtalo en un momento.'],
+    ['تم إرسال طلبك بنجاح. يمكنك العودة إلى هذه الصفحة لمتابعة حالته.','Your application was sent successfully. Return to this page to follow its status.','Tu solicitud se envió correctamente. Vuelve a esta página para seguir su estado.'],
+    ['تم استلام الطلب','Application received','Solicitud recibida'],['قيد المراجعة','Under review','En revisión'],['تم القبول','Approved','Aprobada'],['يحتاج إلى تعديل','Needs revision','Necesita cambios'],['لم يُقبل حالياً','Not accepted for now','No aceptada por ahora'],
+    ['احصل على تحديثات وأمثلة جديدة','Get updates and new examples','Recibe novedades y ejemplos nuevos'],
+    ['أضف بريدك بموافقتك لنرسل موارد عملية فقط.','Add your email with your consent; we send practical resources only.','Añade tu correo con tu consentimiento; enviamos solo recursos prácticos.'],
+    ['أوافق على استلام موارد MindWeave ويمكنني إلغاء الاشتراك لاحقًا.','I agree to receive MindWeave resources and can unsubscribe later.','Acepto recibir recursos de MindWeave y puedo cancelar la suscripción después.'],
+    ['أرسل لي الموارد الجديدة','Send me the new resources','Envíame los recursos nuevos'],
+    ['الأوامر العشرة متاحة فوراً في هذه الصفحة دون بريد. البريد اختياري للتحديثات فقط ويمكن إلغاء الاشتراك.','The ten prompts are available right away on this page without email. Email is optional for updates only, and you can unsubscribe.','Los diez prompts están disponibles ahora en esta página sin correo. El correo es opcional solo para novedades y puedes cancelar.'],
+    ['أرسل لك موارد عملية جديدة','Send me new practical resources','Envíame recursos prácticos nuevos'],
+    ['أضف بريدك بموافقة واضحة. يمكنك إلغاء الاشتراك في أي وقت.','Add your email with clear consent. You can unsubscribe at any time.','Añade tu correo con consentimiento claro. Puedes cancelar en cualquier momento.'],
+    ['أوافق على استلام موارد MindWeave التسويقية والتعليمية.','I agree to receive MindWeave marketing and educational resources.','Acepto recibir recursos de marketing y educativos de MindWeave.'],
+    ['أرسل لي الموارد','Send me the resources','Envíame los recursos'],
+    ['404 — الصفحة غير موجودة','404 — Page not found','404 — Página no encontrada'],
+    ['الرابط الذي فتحته لا يقابل صفحة موجودة على MindWeave. ربما تغيّر عنوانها أو كُتب خطأ.','The link you opened does not match an existing MindWeave page. Its address may have changed or been typed incorrectly.','El enlace que abriste no coincide con una página existente de MindWeave. Puede haber cambiado o estar mal escrito.'],
+    ['← العودة للمتجر','← Back to store','← Volver a la tienda'],['منتجات MindWeave الرقمية','MindWeave digital products','Productos digitales de MindWeave'],['كل المنتجات في المتجر','All products in the store','Todos los productos de la tienda'],
+    ['مكتشف الأدوات','Tools Finder','Buscador de herramientas'],['موارد مجانية قابلة للتحميل مباشرة بصيغتي PDF ونص','Free resources downloadable directly as PDF and text','Recursos gratuitos para descargar en PDF y texto'],
+    ['تم استرجاع مسودة محفوظة على هذا الجهاز.','A saved draft was restored on this device.','Se restauró un borrador guardado en este dispositivo.'],
+    ['تم حفظ المسودة على هذا الجهاز.','Draft saved on this device.','Borrador guardado en este dispositivo.'],
+    ['تعذر حفظ المسودة محليًا في هذا المتصفح.','The draft could not be saved locally in this browser.','No se pudo guardar el borrador localmente en este navegador.'],
+    ['تم مسح الحقول والمسودة المحفوظة.','Fields and saved draft cleared.','Campos y borrador guardado borrados.'],
+    ['اكتب مسودة الأمر أولاً.','Write your prompt draft first.','Escribe primero el borrador de tu prompt.'],
+    ['تم إنشاء نسخة محلية في متصفحك لأن خدمة التحسين غير متاحة حالياً.','A local version was created in your browser because the improvement service is currently unavailable.','Se creó una versión local en tu navegador porque el servicio de mejora no está disponible ahora.'],
+    ['النتيجة جاهزة محلياً. يمكنك نسخها أو تعديل المسودة.','Your result is ready locally. You can copy it or edit the draft.','Tu resultado está listo localmente. Puedes copiarlo o editar el borrador.'],
+    ['تم تحسين الأمر بنجاح. يمكنك نسخه أو تعديل المسودة.','Prompt improved successfully. You can copy it or edit the draft.','Prompt mejorado correctamente. Puedes copiarlo o editar el borrador.'],
+    ['تعذر الاتصال بخدمة التحسين. حاول مرة أخرى.','Could not connect to the improvement service. Try again.','No se pudo conectar con el servicio de mejora. Inténtalo de nuevo.'],
+    ['تم حفظ النتيجة على هذا الجهاز.','Result saved on this device.','Resultado guardado en este dispositivo.'],
+    ['تعذر حفظ النتيجة محليًا.','The result could not be saved locally.','No se pudo guardar el resultado localmente.'],
+    ['تم نسخ النتيجة للمشاركة.','Result copied for sharing.','Resultado copiado para compartir.'],
+    ['تم إلغاء المشاركة أو تعذر تنفيذها.','Sharing was cancelled or could not be completed.','Se canceló compartir o no se pudo completar.'],
+    ['تعذر النسخ','Copy failed','No se pudo copiar'],
   ];
   const placeholders = [
     ['بحث...','Search...','Buscar...'],
@@ -155,7 +239,10 @@
     ['ابحث بالعنوان…','Search by title…','Buscar por título…'],
     ['مثال: أصحاب المشاريع الصغيرة','Example: small business owners','Ejemplo: dueños de pequeños negocios'],
     ['مثال: لغة عربية، مختصر، دون مبالغة','Example: clear language, brief, no hype','Ejemplo: lenguaje claro, breve, sin exagerar'],
-    ['مثال: اكتب لي مقالاً عن فوائد القهوة...','Example: write me an article about the benefits of coffee...','Ejemplo: escríbeme un artículo sobre los beneficios del café...']
+    ['مثال: اكتب لي مقالاً عن فوائد القهوة...','Example: write me an article about the benefits of coffee...','Ejemplo: escríbeme un artículo sobre los beneficios del café...'],
+    ['أدخل اسمك هنا','Enter your name','Introduce tu nombre'],['أدخل اسمك','Enter your name','Introduce tu nombre'],
+    ['كيف يمكننا مساعدتك؟ اذكر تفاصيل الطلب إن وجد.','How can we help? Include order details if any.','¿Cómo podemos ayudarte? Incluye detalles del pedido si los hay.'],
+    ['بريدك الإلكتروني','Your email','Tu correo electrónico']
   ];
   const table = {};
   pairs.concat(placeholders).forEach(([ar, en, es]) => { table[ar] = { en, es, fr: en }; });
@@ -235,7 +322,15 @@
 
   function buildMenu() {
     const nav = document.querySelector('nav');
-    if (!nav || nav.dataset.mwMenu) return;
+    if (!nav) {
+      if (!document.querySelector('.mw-langbar') && document.body) {
+        const bar = makeLangBar();
+        bar.classList.add('mw-langbar-standalone');
+        document.body.prepend(bar);
+      }
+      return;
+    }
+    if (nav.dataset.mwMenu) return;
     nav.dataset.mwMenu = '1';
     const holder = nav.querySelector('.nav-buttons') || nav;
     const nativeLang = document.getElementById('langBtn');

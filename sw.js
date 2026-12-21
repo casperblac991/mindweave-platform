@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mindweave-v8';
+const CACHE_NAME = 'mindweave-v9';
 const ASSETS = [
   '/',
   '/index.html',
@@ -47,25 +47,29 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch Event - Network-First for HTML, Cache-First for others
+// Fetch Event - Network-First for pages/data/code, Cache-First for images.
+// Only GET requests are cached; API and form POSTs always go to the network.
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  
-  // Strategy: Network-First for HTML files to ensure updates
-  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname.endsWith('/supabase-auth.js')) {
+  if (url.origin !== self.location.origin) return;
+  const networkFirst = event.request.mode === 'navigate'
+    || /\.(html|json|js|css|xml|txt)$/.test(url.pathname)
+    || url.pathname === '/';
+  if (networkFirst) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
           return response;
         })
         .catch(() => caches.match(event.request))
     );
     return;
   }
-
-  // Strategy: Cache-First for assets
   event.respondWith(
     caches.match(event.request).then((response) => {
       return response || fetch(event.request).then((res) => {

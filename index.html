@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="google-site-verification" content="Nty2TQol6DHlK-6nMikjqodx3-3MDH35vfXcNd2CtS8" />
-<script src="consent.js?v=20261221b" data-ga-id="G-JPL2X4S8LJ"></script>
+<script src="consent.js?v=20261221c" data-ga-id="G-JPL2X4S8LJ"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MindWeave | نَسِج العقول بالذكاء الاصطناعي</title>
@@ -36,7 +36,7 @@
   "url":"https://mindweave.store/",
   "logo":"https://mindweave.store/assets/icon-512.png",
   "description":"منصة عربية للأوامر والمنتجات الرقمية وأدوات الذكاء الاصطناعي العملية.",
-  "sameAs":["https://www.instagram.com/saidchaik2/","https://www.facebook.com/profile.php?id=100029434160376"]
+  "sameAs":["https://www.instagram.com/casperblac991/","https://www.facebook.com/profile.php?id=61597405543902","https://www.youtube.com/@weaverneomindweave","https://x.com/WeaverMindWeave"]
 }
 </script>
 <script type="application/ld+json">
@@ -66,7 +66,7 @@
   };
 </script>
 <!-- MindWeave Auth Guard -->
-<script src="config.js?v=20261221b"></script>
+<script src="config.js?v=20261221c"></script>
   <script src="supabase-auth.js" defer></script>
 <script>
     // Initialize Auth UI and handle navigation gating
@@ -1038,7 +1038,7 @@ body[data-lang="en"] .notification {
   main { padding: 84px 1rem 2rem; }
 }
 </style>
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221b"></head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221c"></head>
 <body data-lang="ar">
 
 <nav>
@@ -1113,7 +1113,7 @@ body[data-lang="en"] .notification {
   <div class="stats reveal">
     <div class="stat-item"><div class="stat-number" id="statProducts">3</div><div class="stat-label" data-i18n="stats.products">منتج رقمي</div></div>
     <div class="stat-item"><div class="stat-number" id="statSales">Free</div><div class="stat-label">موارد مجانية للتحميل · Free Downloads</div></div>
-    <div class="stat-item"><div class="stat-number" id="statRating">30</div><div class="stat-label">مقال عملي في المدونة · Blog Articles</div></div>
+    <div class="stat-item"><div class="stat-number" id="statRating">31</div><div class="stat-label">مقال عملي في المدونة · Blog Articles</div></div>
     <div class="stat-item"><div class="stat-number">AI</div><div class="stat-label" data-i18n="stats.support">مساعد داخل الموقع</div></div>
   </div>
 
@@ -1380,6 +1380,18 @@ async function loadProducts() {
     const data = await response.json();
     products = data.products || [];
     window.blogPosts = data.blog || [];
+    /* Normalise legacy numeric/string cart entries to product objects. */
+    const seenIds = new Set();
+    cart = cart.map(item => {
+      const pid = Number(item && typeof item === 'object' ? item.id : item);
+      return products.find(p => Number(p.id) === pid) || item;
+    }).filter(item => {
+      const pid = Number(item && typeof item === 'object' ? item.id : item);
+      if (!Number.isInteger(pid) || seenIds.has(pid)) return false;
+      seenIds.add(pid); return true;
+    });
+    try { localStorage.setItem('mw_cart', JSON.stringify(cart)); } catch (e) {}
+    updateCartCount();
     
     // تحديث الإحصائيات الحقيقية
     if (data.stats) {
@@ -1447,9 +1459,12 @@ function updateCartCount() {
   if (countEl) countEl.textContent = cart.length;
 }
 
+function cartHas(id) { return cart.some(item => Number(item && typeof item === 'object' ? item.id : item) === Number(id)); }
 function addToCart(id) {
-  if (!cart.includes(id)) {
-    cart.push(id);
+  id = Number(id);
+  if (!cartHas(id)) {
+    const product = products.find(p => Number(p.id) === id);
+    cart.push(product || { id });
     localStorage.setItem('mw_cart', JSON.stringify(cart));
     updateCartCount();
     showNotification('✅', currentLang === 'ar' ? 'تمت الإضافة للسلة!' : currentLang === 'en' ? 'Added to cart!' : currentLang === 'es' ? '¡Añadido al carrito!' : 'Ajouté au panier!');
@@ -1512,8 +1527,8 @@ function renderProducts() {
             </div>
             <div style="display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;justify-content:flex-end">
               <a class="btn-outline" href="product.html?id=${p.id}" style="padding:.55rem .7rem;text-decoration:none">${({ar:'التفاصيل',en:'Details',es:'Detalles',fr:'Détails'})[currentLang]}</a>
-              <button class="add-cart-btn ${cart.includes(p.id) ? 'added' : ''}" onclick="addToCart('${p.id}')">
-                ${cart.includes(p.id) ? ({ar:'✓ تمت الإضافة',en:'✓ Added',es:'✓ Añadido',fr:'✓ Ajouté'})[currentLang] : ({ar:'+ أضف للسلة',en:'+ Add to cart',es:'+ Añadir al carrito',fr:'+ Ajouter au panier'})[currentLang]}
+              <button class="add-cart-btn ${cartHas(p.id) ? 'added' : ''}" onclick="addToCart('${p.id}')">
+                ${cartHas(p.id) ? ({ar:'✓ تمت الإضافة',en:'✓ Added',es:'✓ Añadido',fr:'✓ Ajouté'})[currentLang] : ({ar:'+ أضف للسلة',en:'+ Add to cart',es:'+ Añadir al carrito',fr:'+ Ajouter au panier'})[currentLang]}
               </button>
             </div>
           </div>
@@ -1817,12 +1832,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 </script>
-  <script src="ai-assistant.js?v=20261221b"></script>
-  <script src="analytics.js?v=20261218"></script>
+  <script src="ai-assistant.js?v=20261221c"></script>
+  <script src="analytics.js?v=20261221c"></script>
   <script src="scripts/cpagrip-offers.js" defer></script>
 
 <a href="store.html" class="sticky-mobile-cta" style="display:none;position:fixed;bottom:14px;inset-inline:14px;z-index:9999;text-align:center;padding:1rem;border-radius:999px;background:#6d28d9;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">🛒 استكشف المتجر · Explore the Store</a>
 <style>@media (max-width:768px){.sticky-mobile-cta{display:block !important} body{padding-bottom:84px}}</style>
 
-<script src="mw-live-fixes.js?v=20261221b"></script></body>
+<script src="mw-live-fixes.js?v=20261221c"></script></body>
     </html>

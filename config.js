@@ -67,18 +67,18 @@
     }
     if (/مبدع|بيع|عمولة|creator|sell|commission/.test(q)) {
       return pick(
-        'برنامج المبدعين في creators.html: يمكنك تقديم طلب لبيع أوامرك وقوالبك، والنسبة والشروط الحالية موضحة في تلك الصفحة قبل التقديم.',
-        'The creator program is at creators.html: you can apply to sell your prompts and templates, and the current commission and terms are explained on that page before you apply.');
+        'برنامج المبدعين في creators.html قيد الإعداد: يمكنك تقديم طلب لبيع أوامرك وقوالبك، وتُحدد العمولة والشروط في اتفاق مكتوب قبل أي بيع.',
+        'The creator program at creators.html is in preparation: you can apply to sell your prompts and templates, and commission and terms are set in a written agreement before any sale.');
     }
     if (/استرداد|refund|استرجاع/.test(q)) {
       return pick(
-        'سياسة الاسترداد موضحة في terms.html: الشراء الرقمي نهائي من حيث المبدأ، مع إمكانية الاسترداد خلال 30 يوماً في حالات خاصة تُقيَّم من فريق الدعم. تواصل معنا من contact.html مع تفاصيل الطلب.',
-        'The refund policy is in terms.html: digital purchases are final in principle, with refunds possible within 30 days in special cases reviewed by support. Contact us via contact.html with your order details.');
+        'سياسة الاسترداد موضحة في terms.html: إذا لم يُسلَّم المنتج الرقمي أو كان به عيب تقني، نصلحه أو نسترد خلال 30 يوماً وفق الشروط. تواصل معنا من contact.html مع تفاصيل الطلب.',
+        'The refund policy is in terms.html: if a digital product is not delivered or has a technical defect, we repair or refund within 30 days, per the terms. Contact us via contact.html with your order details.');
     }
     if (/تواصل|اتصال|دعم|contact|support|email|بريد/.test(q)) {
       return pick(
-        'يمكنك مراسلتنا من صفحة التواصل contact.html، أو عبر إنستغرام @saidchaik2 وفيسبوك (الروابط في أسفل الصفحة الرئيسية).',
-        'You can reach us via contact.html, or on Instagram @saidchaik2 and Facebook (links at the bottom of the home page).');
+        'يمكنك مراسلتنا من صفحة التواصل contact.html، أو عبر إنستغرام @casperblac991 وفيسبوك (الروابط في أسفل الصفحة الرئيسية).',
+        'You can reach us via contact.html, or on Instagram @casperblac991 and Facebook (links at the bottom of the home page).');
     }
     if (/مقال|مدونة|blog|article/.test(q)) {
       return pick(

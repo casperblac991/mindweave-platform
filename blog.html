@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script src="consent.js?v=20261221b" data-ga-id="G-JPL2X4S8LJ"></script>
+<head><script src="consent.js?v=20261221c" data-ga-id="G-JPL2X4S8LJ"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المدونة | MindWeave</title>
@@ -16,7 +16,7 @@
       SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU"
     };
   </script>
-  <script src="config.js?v=20261221b"></script>
+  <script src="config.js?v=20261221c"></script>
   <script src="supabase-auth.js?v=20260812-5"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
@@ -54,8 +54,8 @@
     .footer-links { list-style: none; margin-top: 1rem; }
     @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
   </style>
-<link rel="stylesheet" href="assets/article-template.css?v=20261221">
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221b"></head>
+<link rel="stylesheet" href="assets/article-template.css?v=20261221c">
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221c"></head>
 <body>
   <nav>
     <a href="index.html" class="logo"><div class="logo-icon">🧠</div>Mind<span>Weave</span></a>
@@ -145,7 +145,7 @@
                 <a href="article.html?id=ai-${b.id}" style="color:var(--primary);font-weight:700;text-decoration:none;margin-bottom:1rem">${({ar:'اقرأ المقال كاملاً ←',en:'Read the full article →',es:'Leer el artículo completo →',fr:'Lire l’article complet →'})[currentLang]||'Read the full article →'}</a>
                 <div class="blog-meta">
                   <span>📅 <time datetime="${b.publishedDate||''}">${b.publishedDate ? new Intl.DateTimeFormat({ar:'ar',en:'en-GB',es:'es-ES',fr:'fr-FR'}[currentLang]||'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(b.publishedDate+'T00:00:00Z')) : b.date}</time></span>
-                  <span>✍️ ${b.author}</span><span>⏱️ ${b.readTime||b.readingTime||'5'} ${({ar:'دقائق قراءة',en:'min read',es:'min de lectura',fr:'min de lecture'})[currentLang]||'min read'}</span>
+                  <span>✍️ ${b.author}</span><span>⏱️ ${b.readTime||b.readingTime||Math.max(2,Math.round(String((b.content&&b.content.ar)||'').split(/\s+/).length/160))} ${({ar:'دقائق قراءة',en:'min read',es:'min de lectura',fr:'min de lecture'})[currentLang]||'min read'}</span>
                 </div>
               </div>
             </div>
@@ -170,8 +170,8 @@
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     });
   </script>
-  <script src="ai-assistant.js?v=20261221b"></script>
-  <script src="analytics.js?v=20261218"></script>
-<script src="assets/article-template.js?v=20261221b"></script>
-<script src="mw-live-fixes.js?v=20261221b"></script><script>document.getElementById('blogSearch')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.blog-card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none');});</script></body>
+  <script src="ai-assistant.js?v=20261221c"></script>
+  <script src="analytics.js?v=20261221c"></script>
+<script src="assets/article-template.js?v=20261221c"></script>
+<script src="mw-live-fixes.js?v=20261221c"></script><script>document.getElementById('blogSearch')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.blog-card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none');});</script></body>
 </html>

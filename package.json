@@ -7,7 +7,9 @@
     "start": "node server.js",
     "dev": "node server.js",
     "content:cycle": "node scripts/content-cycle.js",
-    "health": "node scripts/health-check.js"
+    "health": "node scripts/health-check.js",
+    "build": "node scripts/build-preview.js",
+    "sitemap": "node scripts/generate-sitemap.js"
   },
   "keywords": [
     "ai",

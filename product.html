@@ -61,7 +61,9 @@
       .actions { grid-template-columns:1fr; }
     }
   </style>
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221b"></head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221c">  <script src="consent.js?v=20261221c" data-ga-id="G-JPL2X4S8LJ"></script>
+  <script src="config.js?v=20261221c"></script>
+</head>
 <body>
   <nav>
     <a class="logo" href="index.html"><span class="logo-mark">🧠</span>MindWeave</a>
@@ -92,7 +94,7 @@
     function updateCart() { document.getElementById('cartCount').textContent = getCart().length; }
     function addToCart() {
       const cart = getCart();
-      if (!cart.some(item => item.id === product.id)) cart.push(product);
+      if (!cart.some(item => Number(item && typeof item === 'object' ? item.id : item) === Number(product.id))) cart.push(product);
       localStorage.setItem('mw_cart', JSON.stringify(cart));
       updateCart();
       const button = document.getElementById('addBtn');
@@ -102,7 +104,16 @@
     async function load() {
       const id = Number(new URLSearchParams(location.search).get('id')) || 1;
       const data = await fetch('content-data.json?v=' + Date.now()).then(r => r.json());
-      product = data.products.find(item => item.id === id) || data.products[0];
+      product = data.products.find(item => item.id === id);
+      if (!product) {
+        document.title = 'المنتج غير موجود | MindWeave';
+        const main = document.querySelector('main');
+        if (main) main.innerHTML = '<section style="text-align:center;padding:3rem 1rem"><h1>المنتج غير موجود</h1><p>هذا الرابط لا يقابل منتجاً موجوداً.</p><p><a href="store.html" style="color:var(--primary);font-weight:700">كل المنتجات في المتجر</a></p></section>';
+        return;
+      }
+      const canon = document.createElement('link'); canon.rel = 'canonical';
+      canon.href = 'https://mindweave.store/product.html?id=' + product.id;
+      document.head.appendChild(canon);
       const name = text(product.name), desc = text(product.description), cat = text(product.category), badge = text(product.badge), sales = text(product.sales);
       const productBenefits = product.benefits ? (product.benefits[lang] || product.benefits.ar) : (benefits[product.id] || benefits[1]);
       const productSample = product.sample ? text(product.sample) : (samples[product.id] || samples[1]);
@@ -134,6 +145,7 @@
     }
     load().catch(() => { document.getElementById('productPage').innerHTML = '<p>تعذر تحميل المنتج. <a href="store.html">العودة للمتجر</a></p>'; });
   </script>
-  <script src="analytics.js?v=20261113"></script>
-<script src="mw-live-fixes.js?v=20261221b"></script></body>
+  <script src="analytics.js?v=20261221c"></script>
+  <script src="ai-assistant.js?v=20261221c"></script>
+<script src="mw-live-fixes.js?v=20261221c"></script></body>
 </html>

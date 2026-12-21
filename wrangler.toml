@@ -1,0 +1,11 @@
+# MindWeave Cloudflare preview (front-end only). No custom domain / DNS here:
+# production stays on Render at mindweave.store until Said decides otherwise.
+# Build first:  node scripts/build-preview.js
+# The dashboard deploy command may pass --name/--assets/--compatibility-date;
+# those flags override the matching values below.
+name = "mindweave-platform-preview"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script src="consent.js?v=20261221b" data-ga-id="G-JPL2X4S8LJ"></script>
+<head><script src="consent.js?v=20261221c" data-ga-id="G-JPL2X4S8LJ"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prompt Lab | MindWeave</title>
@@ -64,8 +64,8 @@
     .spinner { width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.1); border-top-color: var(--bg); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
-  <script src="config.js?v=20261221b"></script>
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221b"></head>
+  <script src="config.js?v=20261221c"></script>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221c"></head>
 <body>
   <nav>
     <a href="index.html" class="logo"><div class="logo-icon">🧠</div>Mind<span>Weave</span></a>
@@ -258,6 +258,7 @@
         rawPrompt && `المسودة: ${rawPrompt}`
       ].filter(Boolean);
       const prompt = promptParts.join('\n');
+      if (!rawPrompt) { resultContent.textContent = 'اكتب مسودة الأمر أولاً.'; resultArea.style.display = 'block'; placeholderText.style.display = 'none'; promptInput.focus(); return; }
       if (!prompt) { resultContent.textContent = 'اكتب مسودة الأمر أولاً.'; resultArea.style.display = 'block'; return; }
       if (prompt.length > MAX_PROMPT_LENGTH) { resultContent.textContent = `الحد الأقصى ${MAX_PROMPT_LENGTH} حرف.`; resultArea.style.display = 'block'; return; }
 
@@ -310,7 +311,7 @@
       } catch (_) {
         copyButton.textContent = 'تعذر النسخ';
       }
-      setTimeout(() => { copyButton.textContent = 'نسخ'; }, 1800);
+      setTimeout(() => { copyButton.textContent = 'نسخ النتيجة'; }, 1800);
     });
     document.getElementById('retryBtn').addEventListener('click', () => testBtn.click());
     document.getElementById('saveResultBtn').addEventListener('click', () => {
@@ -328,7 +329,7 @@
       } catch (_) { draftStatus.textContent = 'تم إلغاء المشاركة أو تعذر تنفيذها.'; }
     });
   </script>
-  <script src="ai-assistant.js?v=20261221b"></script>
-  <script src="analytics.js?v=20261218"></script>
-<script src="mw-live-fixes.js?v=20261221b"></script><script>/*mwCounterInit*/document.querySelectorAll('textarea,input[type=text]').forEach(el=>{const upd=()=>{document.querySelectorAll('.char-count').forEach(c=>{if(c.id&&c.id.toLowerCase().includes(el.id.replace(/Input|Field/g,'').toLowerCase())&&el.id)c.textContent=el.value.length+'/'+(el.maxLength>0?el.maxLength:'∞');});};el.addEventListener('input',upd);upd();});</script></body>
+  <script src="ai-assistant.js?v=20261221c"></script>
+  <script src="analytics.js?v=20261221c"></script>
+<script src="mw-live-fixes.js?v=20261221c"></script><script>/*mwCounterInit*/document.querySelectorAll('textarea,input[type=text]').forEach(el=>{const upd=()=>{document.querySelectorAll('.char-count').forEach(c=>{if(c.id&&c.id.toLowerCase().includes(el.id.replace(/Input|Field/g,'').toLowerCase())&&el.id)c.textContent=el.value.length+'/'+(el.maxLength>0?el.maxLength:'∞');});};el.addEventListener('input',upd);upd();});</script></body>
 </html>

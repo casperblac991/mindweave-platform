@@ -14,7 +14,7 @@
 <meta property="og:title" content="مكتشف أدوات الذكاء الاصطناعي | AI Tools Finder — MindWeave">
 <meta property="og:description" content="أجب عن 4 أسئلة واحصل على أدوات AI مناسبة لمهمتك وميزانيتك، مع أمر بداية جاهز. Answer 4 questions and get a shortlist plus a starter prompt.">
 <meta property="og:url" content="https://mindweave.store/ai-tools-finder.html">
-<meta name="twitter:card" content="summary"><script src="consent.js?v=20261221b" data-ga-id="G-JPL2X4S8LJ"></script>
+<meta name="twitter:card" content="summary"><script src="consent.js?v=20261221c" data-ga-id="G-JPL2X4S8LJ"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","name":"MindWeave AI Tools Finder","url":"https://mindweave.store/ai-tools-finder.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free quiz and directory that shortlists AI tools by task, budget and skill level, with a copyable starter prompt."},
@@ -44,7 +44,8 @@ input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--l
 pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:inherit}
 .small{color:var(--mut);font-size:.9rem}footer{color:var(--mut);border-top:1px solid var(--line);margin-top:30px}
 </style>
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221b"></head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221c">  <script src="config.js?v=20261221c"></script>
+</head>
 <body>
 <header><nav>
 <a class="brand" href="index.html">🧠 MindWeave</a>
@@ -151,8 +152,8 @@ video:['اكتب سيناريو فيديو قصير 30 ثانية عن [المو
 productivity:['حوّل هذه المهام المبعثرة إلى خطة اليوم: رتّبها بالأولوية، قدّر وقت كل مهمة، واجمع المتشابه منها. المهام: [الصق المهام]','Turn these scattered tasks into today\'s plan: order by priority, estimate time for each, and group similar ones. Tasks: [paste tasks]'],
 automation:['صف لي أتمتة خطوة بخطوة: عندما يصل [حدث] في [تطبيق]، أريد أن يحدث [نتيجة] في [تطبيق آخر]. اذكر البيانات المطلوبة وأين يمكن أن تفشل.','Describe an automation step by step: when [event] happens in [app], I want [result] in [another app]. List the data needed and where it can fail.']};
 const langParam=new URLSearchParams(location.search).get('lang');
-let storedLang=null;try{storedLang=localStorage.getItem('mw-lang')}catch(e){}
-let lang=(langParam==='en'||langParam==='ar')?langParam:(storedLang==='en'?'en':'ar');
+let storedLang=null;try{storedLang=localStorage.getItem('mw_lang')||localStorage.getItem('mw-lang')}catch(e){}
+let lang=(langParam==='en'||langParam==='ar')?langParam:((storedLang==='en'||storedLang==='es'||storedLang==='fr')?'en':'ar');
 const sel={task:'writing',budget:'free',level:'beginner',arabic:'yes'};
 const BUDGETS={free:['مجاني فقط','Free only'],freemium:['مجاني أو اشتراك بسيط','Free or a small subscription'],any:['أي ميزانية','Any budget']};
 const PRICES={free:['يبدأ مجانًا','Free to start'],freemium:['مجاني + مدفوع','Free + paid'],paid:['مدفوع أساسًا','Mainly paid']};
@@ -188,7 +189,7 @@ function grid(){
 }
 $('search').oninput=grid;$('fCat').onchange=grid;$('fBudget').onchange=grid;
 $('resetDir').onclick=()=>{$('search').value='';$('fCat').value='all';$('fBudget').value='all';grid()};
-$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('mw-lang',lang)}catch(e){}try{const u=new URL(location.href);if(lang==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}render();$('result').innerHTML=''};
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('mw-lang',lang);localStorage.setItem('mw_lang',lang)}catch(e){}try{const u=new URL(location.href);if(lang==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}render();$('result').innerHTML=''};
 $('go').onclick=()=>{
  const scored=TOOLS.filter(t=>t.cat===sel.task)
   .map(t=>{const bs=budgetScore(t,sel.budget);return{t,s:bs===null?null:bs+(sel.level==='beginner'?(t.beginner?2:0):(t.beginner?0:2))}})
@@ -212,5 +213,6 @@ $('go').onclick=()=>{
 };
 render();
 </script>
-<script src="mw-live-fixes.js?v=20261221b"></script></body>
+  <script src="ai-assistant.js?v=20261221c"></script>
+<script src="mw-live-fixes.js?v=20261221c"></script></body>
 </html>
