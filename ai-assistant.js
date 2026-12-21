@@ -49,17 +49,17 @@
 
   function loadHistory() {
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
       history = Array.isArray(saved) ? saved.filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').slice(-12) : [];
     } catch { history = []; }
   }
   function saveHistory() {
-    try { localStorage.setItem(storageKey, JSON.stringify(history.slice(-12))); } catch { /* local storage is optional */ }
+    try { sessionStorage.setItem(storageKey, JSON.stringify(history.slice(-12))); } catch { /* local storage is optional */ }
   }
   function addMessage(role, content, extraClass = '') {
     const item = document.createElement('div');
     item.className = `mw-ai-message ${role}${extraClass ? ` ${extraClass}` : ''}`;
-    item.textContent = content;
+    item.innerHTML = String(content).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(https:\/\/[^\s]+|[a-z-]+\.html(?:\?[^\s]*)?)/g,'<a href="$1" style="color:#00d4ff">$1</a>');
     messages.appendChild(item);
     messages.scrollTop = messages.scrollHeight;
     return item;

@@ -90,7 +90,7 @@
     @media (max-width:900px) { .hero, .application-layout { grid-template-columns:1fr; } .steps-grid, .trend-grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:620px) { nav { padding:.75rem 1rem; } main { width:min(100% - 1.4rem,1180px); padding-top:2rem; } .hero-copy,.creator-value { padding:1.7rem; } .steps-grid,.trend-grid,.benefits-grid,.form-grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } .section-head { align-items:start; flex-direction:column; } .application-card,.status-panel { padding:1.3rem; } }
   </style>
-</head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221"></head>
 <body>
   <nav>
     <a href="index.html" class="logo"><span class="logo-icon">🧠</span>Mind<span>Weave</span></a>
@@ -189,7 +189,7 @@
         <details><summary>كيف أبدأ تحقيق قيمة أكبر؟</summary><p>ابدأ بمنتج واحد لنتيجة محددة، ثم أضف تحديثات، أمثلة تطبيقية، ومجتمعاً أو متابعة خفيفة حسب احتياج جمهورك.</p></details>
       </div>
     </section>
-  </main>
+  <section class="mw-disclosure" id="mw-creator-disclosure"><h2>حالة البرنامج</h2><p>برنامج المبدعين قيد الإعداد ولم يُفتح البيع بعد. تسجيل الدخول مطلوب فقط لإرسال طلب الانضمام، وليس لتصفح المنصة. لا عمولة مضمونة؛ أي نسبة تُكتب في اتفاق قبل إدراج أي منتج.</p></section></main>
 
   <script>
     const labels = { submitted: 'تم استلام الطلب', under_review: 'قيد المراجعة', approved: 'تم القبول', needs_revision: 'يحتاج إلى تعديل', declined: 'لم يُقبل حالياً' };
@@ -295,5 +295,5 @@
   </script>
   <script src="ai-assistant.js?v=20260812-1"></script>
   <script src="analytics.js?v=20261113"></script>
-</body>
+<script src="mw-live-fixes.js?v=20261221"></script></body>
 </html>

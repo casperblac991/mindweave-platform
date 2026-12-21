@@ -93,7 +93,7 @@
     }
     @media (min-width: 520px) and (max-width: 768px) { .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .product-footer { align-items: stretch; flex-direction: column; } .btn-buy { flex: none; width: 100%; } }
   </style>
-</head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221"></head>
 <body>
   <nav>
     <a href="index.html" class="logo"><div class="logo-icon">🧠</div>Mind<span>Weave</span></a>
@@ -129,7 +129,7 @@
     <div class="store-filters">
       <button class="filter-btn active" data-filter="all" data-i18n="filter.all">الكل</button>
       <button class="filter-btn" data-filter="prompts" data-i18n="filter.prompts">أوامر AI</button>
-      <button class="filter-btn" data-filter="design" data-i18n="filter.design">تصميم</button>
+      
       <button class="filter-btn" data-filter="notion" data-i18n="filter.notion">Notion</button>
       <button class="filter-btn" data-filter="ebooks" data-i18n="filter.ebooks">كتب إلكترونية</button>
     </div>
@@ -141,7 +141,11 @@
       </div>
   </main>
 
-  <footer>
+  <section class="mw-disclosure" id="mw-gumroad-books"><h2>كتب MindWeave على Gumroad</h2><p>روابط خارجية: إتمام الشراء والدفع والاسترداد يتم على Gumroad، والسعر النهائي هو المعروض هناك. لا حاجة لحساب MindWeave للشراء من Gumroad.</p><ul>
+ <li><a href="https://casperblac.gumroad.com/l/gvhffz?utm_source=mindweave&utm_medium=website&utm_campaign=gumroad_books">AI book — Gumroad</a></li>
+ <li><a href="https://casperblac.gumroad.com/l/ekcsvo?utm_source=mindweave&utm_medium=website&utm_campaign=gumroad_books">Science book — Gumroad</a></li>
+ <li><a href="https://casperblac.gumroad.com/l/iicdsa?utm_source=mindweave&utm_medium=website&utm_campaign=gumroad_books">Money book — Gumroad</a></li>
+ <li><a href="https://casperblac.gumroad.com/l/djcack?utm_source=mindweave&utm_medium=website&utm_campaign=gumroad_books">Puzzle book — Gumroad</a></li></ul></section><footer>
     <div class="footer-grid">
       <div><h3>MindWeave</h3><p data-i18n="footer.desc">منصة عربية متكاملة للذكاء الاصطناعي</p></div>
       <div><h4 data-i18n="footer.platform">المنصة</h4><ul class="footer-links"><li><a href="store.html" data-i18n="nav.store">المتجر</a></li><li><a href="library.html" data-i18n="nav.library">المكتبة</a></li></ul></div>
@@ -243,12 +247,12 @@
             <div class="product-body">
               <div class="product-category">${cat}</div>
               <div class="product-name">${name}</div>
-              <div class="product-desc">${desc}</div>
+              <div class="product-desc">${desc}</div><div class="product-desc">${p.audience?(typeof p.audience==='object'?p.audience[currentLang]:p.audience):''}</div><ul class="product-desc">${(p.benefits&&p.benefits[currentLang]?p.benefits[currentLang]:[]).map(x=>`<li>${x}</li>`).join('')}</ul><div class="product-category">${currentLang==='ar'?'منتج رقمي · كمية واحدة · التسليم بعد تأكيد الدفع · لا حاجة لحساب للتصفح':'Digital product · one copy · delivery after payment confirmation · no account needed to browse'}</div>
               <div class="product-footer">
                 <div class="product-price">${p.price}</div>
                 <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:flex-end">
                   <a class="btn-details" href="product.html?id=${p.id}">${currentLang === 'ar' ? 'التفاصيل' : 'Details'}</a>
-                  <button class="btn-buy" data-product-id="${p.id}" onclick="addToCart(${p.id})">${currentLang === 'ar' ? 'شراء الآن' : 'Buy Now'}</button>
+                  <button class="btn-buy" data-product-id="${p.id}" onclick="addToCart(${p.id})">${currentLang === 'ar' ? 'أضف إلى السلة' : 'Add to cart'}</button>
                 </div>
               </div>
             </div>
@@ -264,7 +268,7 @@
         cart.push(product);
         localStorage.setItem('mw_cart', JSON.stringify(cart));
         updateCartCount();
-        alert(currentLang === 'ar' ? 'تمت الإضافة للسلة!' : 'Added to cart!');
+        alert(currentLang === 'ar' ? 'أُضيف إلى السلة (كمية واحدة للمنتج الرقمي). الحساب اختياري.' : 'Added to cart (one copy per digital product). Account optional.');
       }
     }
 
@@ -306,5 +310,5 @@
   </script>
   <script src="ai-assistant.js?v=20261218"></script>
   <script src="analytics.js?v=20261218"></script>
-</body>
+<script src="mw-live-fixes.js?v=20261221"></script></body>
 </html>

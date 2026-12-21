@@ -1,0 +1,14 @@
+/* MindWeave live fixes 2026-12-21 */
+html{scroll-padding-top:84px}body{overflow-x:hidden}
+img,video{max-width:100%}
+@media(max-width:768px){nav,.navbar,header nav{flex-wrap:wrap;height:auto!important;min-height:56px;padding:.5rem .8rem!important}
+.nav-links,.nav-menu{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding:.4rem 0}
+footer .footer-grid,footer .footer-content{grid-template-columns:1fr!important;text-align:start}
+.sticky-banner,.promo-banner,.announcement-bar{position:static!important}
+main{padding-top:96px}
+.product-card,.blog-card{max-width:100%}
+button,a.btn,.btn-buy{min-height:44px}}
+.mw-disclosure{border:1px solid rgba(0,212,255,.35);background:rgba(0,212,255,.08);border-radius:12px;padding:.8rem 1rem;margin:1rem auto;max-width:900px;line-height:1.7}
+.mw-langbar{position:fixed;top:74px;inset-inline-end:12px;z-index:9997;display:flex;gap:.3rem}
+.mw-langbar button{min-height:36px;border-radius:999px;border:1px solid rgba(0,212,255,.5);background:#081322;color:#e8f4fd;padding:.3rem .7rem;cursor:pointer;font:inherit}
+.mw-langbar button[aria-pressed=true]{background:#00d4ff;color:#041018;font-weight:900}

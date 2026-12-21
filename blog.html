@@ -55,7 +55,7 @@
     @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
   </style>
 <link rel="stylesheet" href="assets/article-template.css?v=20261221">
-</head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261221"></head>
 <body>
   <nav>
     <a href="index.html" class="logo"><div class="logo-icon">🧠</div>Mind<span>Weave</span></a>
@@ -77,7 +77,7 @@
       <p data-i18n="blog.subtitle">أحدث المقالات والدروس في عالم الذكاء الاصطناعي</p>
     </div>
 
-    <div class="blog-grid" id="blogGrid">
+    <div class="mw-disclosure"><label>بحث في المقالات <input id="blogSearch" type="search" placeholder="ابحث بالعنوان…" style="width:100%;min-height:44px;margin-top:.5rem"></label></div><div class="blog-grid" id="blogGrid">
         <article class="blog-card"><h3><a href="article.html?id=ai-1">أفضل 10 أدوات ذكاء اصطناعي للكتابة الإبداعية</a></h3><p>Top 10 AI Tools for Creative Writing</p></article>
         <article class="blog-card"><h3><a href="article.html?id=ai-2">كيف تكتب كتاباً إلكترونياً باستخدام الذكاء الاصطناعي</a></h3><p>How to Write an E-book Using AI</p></article>
         <article class="blog-card"><h3><a href="article.html?id=ai-3">دليل رائد الأعمال: كيف تستخدم الذكاء الاصطناعي</a></h3><p>Entrepreneur&#x27;s Guide: How to Use AI</p></article>
@@ -130,7 +130,7 @@
         const data = await response.json();
         const grid = document.getElementById('blogGrid');
         
-        grid.innerHTML = data.blog.map(b => {
+        const sorted=[...data.blog].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||b.id-a.id); grid.innerHTML = sorted.map(b => {
           const title = typeof b.title === 'object' ? (b.title[currentLang] || b.title.en) : b.title;
           const excerpt = typeof b.excerpt === 'object' ? (b.excerpt[currentLang] || b.excerpt.en) : b.excerpt;
           const cat = typeof b.category === 'object' ? (b.category[currentLang] || b.category.en) : b.category;
@@ -145,7 +145,7 @@
                 <a href="article.html?id=ai-${b.id}" style="color:var(--primary);font-weight:700;text-decoration:none;margin-bottom:1rem">${currentLang === 'ar' ? 'اقرأ المقال كاملاً ←' : 'Read the full article →'}</a>
                 <div class="blog-meta">
                   <span>📅 ${b.date}</span>
-                  <span>✍️ ${b.author}</span>
+                  <span>✍️ ${b.author}</span><span>⏱️ ${b.readTime||b.readingTime||'5'} دقائق قراءة</span>
                 </div>
               </div>
             </div>
@@ -172,5 +172,5 @@
   <script src="ai-assistant.js?v=20261218"></script>
   <script src="analytics.js?v=20261218"></script>
 <script src="assets/article-template.js?v=20261221"></script>
-</body>
+<script src="mw-live-fixes.js?v=20261221"></script><script>document.getElementById('blogSearch')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.blog-card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none');});</script></body>
 </html>
