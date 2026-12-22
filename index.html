@@ -1244,16 +1244,18 @@ body[data-lang="en"] .notification {
   <!-- CTA -->
   <div class="cta-section reveal" id="newsletter-signup">
     <div style="font-size: 2.5rem;">🎁</div>
-    <h2 data-i18n="cta.title">احصل على <em style="color: var(--bg);">10 أوامر مجانية</em></h2>
-    <p style="color: rgba(5, 10, 15, 0.8);" data-i18n="cta.desc">اشترك في النشرة البريدية واحصل فوراً على مجموعة أوامر ChatGPT المختارة مجاناً</p>
+    <h2 data-i18n="cta.title">هدية رأس السنة: <em style="color: var(--bg);">10 أوامر مجانية</em></h2>
+    <p style="color: rgba(5, 10, 15, 0.8);" data-i18n="cta.desc">اشترك اختيارياً في النشرة وافتح فوراً هنا 10 أوامر ChatGPT مختارة + عيّنة قصة وألغاز للأطفال هدية</p>
     <div class="email-form">
       <input type="email" class="email-input" id="emailInput" autocomplete="email" inputmode="email" data-i18n-placeholder="cta.placeholder" placeholder="بريدك الإلكتروني...">
-      <button class="btn-primary" id="subscribeBtn" data-i18n="cta.button" style="background: white; color: var(--bg);">احصل عليها →</button>
+      <button class="btn-primary" id="subscribeBtn" data-i18n="cta.button" style="background: white; color: var(--bg);">افتح الهدية →</button>
     </div>
     <label style="display:flex;align-items:flex-start;justify-content:center;gap:.55rem;margin:.85rem auto 0;max-width:620px;font-size:.82rem;color:rgba(5,10,15,.85);cursor:pointer;text-align:right;">
       <input type="checkbox" id="newsletterConsent" style="margin-top:.3rem;accent-color:var(--bg);">
-      <span><span data-i18n="cta.consent">أوافق على استلام رسائل النشرة والتحديثات من MindWeave.</span> <a href="/privacy" style="color:inherit;text-decoration:underline;">سياسة الخصوصية</a></span>
+      <span><span data-i18n="cta.consent">أوافق على استلام رسائل النشرة والعروض من MindWeave، ويمكنني إلغاء الاشتراك في أي وقت.</span> <a href="/privacy" style="color:inherit;text-decoration:underline;">سياسة الخصوصية</a></span>
     </label>
+    <p id="newYearGift" hidden style="margin:1rem auto 0;max-width:680px;font-weight:700;color:rgba(5,10,15,.9)">🎁 هديتك جاهزة هنا / Your gift is ready here: <a href="/campaign-free-prompts?utm_source=mindweave_home&utm_medium=owned&utm_campaign=new_year_gift_2026">10 أوامر مجانية</a> · <a href="https://aifableforge.site/free-sample.html?utm_source=mindweave_home&utm_medium=owned&utm_campaign=new_year_gift_2026" target="_blank" rel="noopener">عيّنة قصة وألغاز للأطفال</a></p>
+    <p style="margin:.6rem auto 0;max-width:680px;font-size:.82rem;color:rgba(5,10,15,.8)">اختياري، بلا حساب. الهدية تظهر هنا فوراً. Optional, no account; the gift opens here instantly. <a href="/unsubscribe" style="color:inherit;text-decoration:underline">إلغاء الاشتراك / Unsubscribe</a></p>
   </div>
 </main>
 
@@ -1327,7 +1329,7 @@ const translations = {
     filter: { all: "الكل", prompts: "🧠 أوامر AI", design: "🎨 تصميم", notion: "📊 Notion", ebooks: "📚 كتب", coding: "💻 برمجة" },
     features: { badge: "✨ لماذا MindWeave؟", title: "ميزات عملية في مكان واحد", new: "جديد", feature1: "Prompt Lab", feature3: "برنامج المبدعين", feature5: "منتجات حقيقية", desc1: "اختبر وولّد أوامر احترافية مجاناً قبل الشراء", desc3: "بيع أوامرك وقوالبك وبرنامج المبدعين قيد الإعداد — تُحدد العمولة كتابةً قبل أي بيع", desc5: "منتجات رقمية تُسلَّم بعد إتمام الشراء وفق تفاصيل كل منتج" },
     creator: { badge: "💰 برنامج المبدعين", title1: "حوّل إبداعك", title2: "إلى دخل", desc: "انضم إلى مجتمع المبدعين في MindWeave — بيع أوامرك، قوالبك، وأدواتك الرقمية والعمولة تُحدد في اتفاق مكتوب قبل الإطلاق.", stat1: "عمولة المبدع", stat2: "مبدع نشط", cta: "انضم كمبدع →", step1: "سجّل حساب مجاناً", step1Desc: "أنشئ حساب مبدع في أقل من دقيقة", step2: "ارفع منتجك الرقمي", step2Desc: "أوامر AI، قوالب، كتب إلكترونية", step3: "ابدأ الكسب", step3Desc: "لا بيع ولا عمولة قبل اتفاق مكتوب وإطلاق رسمي" },
-    cta: { title: "احصل على 10 أوامر مجانية", desc: "اشترك في النشرة البريدية واحصل فوراً على مجموعة أوامر ChatGPT المختارة مجاناً", button: "احصل عليها →", consent: "أوافق على استلام رسائل النشرة والتحديثات من MindWeave.", placeholder: "بريدك الإلكتروني..." },
+    cta: { title: "هدية رأس السنة: 10 أوامر مجانية", desc: "اشترك اختيارياً في النشرة وافتح فوراً هنا 10 أوامر ChatGPT مختارة + عيّنة قصة وألغاز للأطفال هدية", button: "افتح الهدية →", consent: "أوافق على استلام رسائل النشرة والعروض من MindWeave، ويمكنني إلغاء الاشتراك في أي وقت.", placeholder: "بريدك الإلكتروني..." },
     footer: { desc: "منصة عربية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، والكتب الإلكترونية.", platform: "المنصة", support: "الدعم", legal: "قانوني", about: "من نحن", contact: "تواصل معنا", faq: "الأسئلة الشائعة", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", copyright: "© 2026 MindWeave — منصة عربية للذكاء الاصطناعي 🧠" }
   },
   en: {
@@ -1341,7 +1343,7 @@ const translations = {
     filter: { all: "All", prompts: "🧠 AI Prompts", design: "🎨 Design", notion: "📊 Notion", ebooks: "📚 Books", coding: "💻 Coding" },
     features: { badge: "✨ Why MindWeave?", title: "Practical Features in One Place", new: "New", feature1: "Prompt Lab", feature3: "Creator Program", feature5: "Real Products", desc1: "Test and generate professional prompts for free before buying", desc3: "Sell your prompts and templates. The creator program is in preparation — commission is set in writing before any sale", desc5: "Digital products delivered after checkout, as described on each product page" },
     creator: { badge: "💰 Creator Program", title1: "Turn Creativity", title2: "Into Income", desc: "Join the MindWeave creator community — sell your prompts, templates, and digital tools. Commission is set in a written agreement before launch.", stat1: "Creator Commission", stat2: "Active Creators", cta: "Join as Creator →", step1: "Create Free Account", step1Desc: "Sign up as a creator in under a minute", step2: "Upload Your Product", step2Desc: "AI prompts, templates, e-books", step3: "Start Earning", step3Desc: "No sale or commission before a written agreement and official launch" },
-    cta: { title: "Get 10 Free Prompts", desc: "Subscribe to our newsletter and instantly get curated ChatGPT prompts for free", button: "Get It →", consent: "I agree to receive newsletter messages and updates from MindWeave.", placeholder: "Your email..." },
+    cta: { title: "New Year Gift: 10 Free Prompts", desc: "Optionally subscribe and instantly open 10 curated ChatGPT prompts plus a free kids story + puzzle sample here", button: "Open my gift →", consent: "I agree to receive MindWeave newsletter messages and offers; unsubscribe anytime.", placeholder: "Your email..." },
     footer: { desc: "A comprehensive Arabic platform for AI prompts, digital templates, and e-books.", platform: "Platform", support: "Support", legal: "Legal", about: "About", contact: "Contact", faq: "FAQ", privacy: "Privacy Policy", terms: "Terms of Service", copyright: "© 2026 MindWeave — Arabic AI Platform 🧠" }
   },
   es: {
@@ -1369,7 +1371,7 @@ const translations = {
     filter: { all: "Tous", prompts: "🧠 Prompts IA", design: "🎨 Design", notion: "📊 Notion", ebooks: "📚 Livres", coding: "💻 Programmation" },
     features: { badge: "✨ Pourquoi MindWeave?", title: "Fonctionnalités Pratiques", new: "Nouveau", feature1: "Prompt Lab", feature3: "Programme Créateurs", feature5: "Produits Réels", desc1: "Testez et générez des prompts professionnels gratuitement", desc3: "Vendez vos prompts et templates. Le programme créateurs est en préparation — la commission est fixée par écrit avant toute vente", desc5: "Produits numériques livrés après l'achat, selon chaque page produit" },
     creator: { badge: "💰 Programme Créateurs", title1: "Transformez la Créativité", title2: "en Revenus", desc: "Rejoignez la communauté de créateurs MindWeave — vendez vos prompts, templates et outils numériques. La commission est fixée par écrit avant le lancement.", stat1: "Commission", stat2: "Créateurs Actifs", cta: "Rejoindre comme Créateur →", step1: "Créez un Compte Gratuit", step1Desc: "Inscrivez-vous comme créateur en moins d'une minute", step2: "Téléchargez Votre Produit", step2Desc: "Prompts IA, templates, livres", step3: "Commencez à Gagner", step3Desc: "Aucune vente ni commission avant un accord écrit et le lancement officiel" },
-    cta: { title: "Obtenez 10 Prompts Gratuits", desc: "Abonnez-vous à notre newsletter et obtenez instantanément des prompts ChatGPT sélectionnés gratuitement", button: "Obtenir →", consent: "J’accepte de recevoir la newsletter et les actualités de MindWeave.", placeholder: "Votre e-mail..." },
+    cta: { title: "Cadeau du Nouvel An : 10 prompts gratuits", desc: "Abonnez-vous facultativement et ouvrez ici 10 prompts ChatGPT et un échantillon gratuit d’histoire et d’énigmes pour enfants", button: "Ouvrir mon cadeau →", consent: "J’accepte de recevoir la newsletter et les offres de MindWeave ; désinscription à tout moment.", placeholder: "Votre e-mail..." },
     footer: { desc: "Plateforme arabe complète pour les prompts IA, templates numériques et livres électroniques.", platform: "Plateforme", support: "Support", legal: "Juridique", about: "À propos", contact: "Contact", faq: "FAQ", privacy: "Politique de Confidentialité", terms: "Conditions d'Utilisation", copyright: "© 2026 MindWeave — Plateforme Arabe d'IA 🧠" }
   }
 };
@@ -1689,11 +1691,11 @@ async function subscribeEmail() {
 
   try {
     const result = typeof subscribeToNewsletter === 'function'
-      ? await subscribeToNewsletter(email, 'homepage', true)
+      ? await subscribeToNewsletter(email, 'homepage-new-year-gift', true)
       : { success: false, queued: true };
 
     if (result.success) {
-      showNotification('🎁', text.success);
+      showNotification('🎁', text.success); document.getElementById('newYearGift')?.removeAttribute('hidden');
       input.value = '';
       if (consent) consent.checked = false;
     } else if (result.queued) {
