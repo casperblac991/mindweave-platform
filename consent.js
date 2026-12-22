@@ -30,11 +30,17 @@
   // Migrate Fable's earlier key so a prior parent choice is honoured.
   if (!choice) { try { choice = localStorage.getItem('fable_ga_consent'); } catch (e) {} }
   function loadGA() {
-    if (window.__analyticsLoaded) return;
+    if (window.__analyticsLoaded || window.__mwGaConfigured) {
+      window.__analyticsLoaded = true;
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      return;
+    }
     window.__analyticsLoaded = true;
+    window.__mwGaConfigured = true;
     window.gtag('consent', 'update', { analytics_storage: 'granted' });
     var s = document.createElement('script');
     s.async = true;
+    s.dataset.mindweaveGa = GA_ID;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(s);
     window.gtag('js', new Date());
