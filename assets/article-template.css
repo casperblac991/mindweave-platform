@@ -8,7 +8,7 @@
 .article-meta{flex-wrap:wrap;row-gap:.4rem}
 .article-meta time{white-space:nowrap}
 .mw-source-line{font-size:.85rem;color:var(--text-muted,#7A9BB5);margin-top:.5rem;text-align:center}
-.mw-toc{background:var(--bg-card,#0A1628);border:1px solid var(--border,rgba(0,212,255,.2));border-radius:18px;padding:1rem 1.25rem;margin:1.5rem 0}
+.mw-toc{position:static;inset:auto;height:auto;display:block;z-index:auto;backdrop-filter:none;background:var(--bg-card,#0A1628);border:1px solid var(--border,rgba(0,212,255,.2));border-radius:18px;padding:1rem 1.25rem;margin:1.5rem 0}
 .mw-toc h2{font-size:1.05rem;color:var(--primary,#00D4FF);margin-bottom:.6rem}
 .mw-toc ol{margin:0;padding-inline-start:1.4rem;display:grid;gap:.35rem}
 .mw-toc a{color:var(--text,#E8F4FD);text-decoration:none}
