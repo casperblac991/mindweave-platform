@@ -21,6 +21,8 @@
     'save_prompt',
     'search',
     'newsletter_signup',
+    'generate_lead',
+    'product_click',
     'sign_up',
     'login',
     'creator_application_submit',
@@ -124,6 +126,10 @@
       const linkUrl = href.slice(0, MAX_VALUE_LENGTH);
       if (/gumroad\.com\//i.test(href)) {
         track('purchase_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
+        track('product_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
+        track('begin_checkout', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
+      } else if (/product\.html\?id=/i.test(href)) {
+        track('product_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
       } else if (/paypal\.com|checkout\.html/i.test(href)) {
         track('checkout_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
       } else if (/free-sample/i.test(href)) {
@@ -139,10 +145,17 @@
       const eventById = {
         generateBtn: 'generate_prompt',
         copyBtn: 'copy_prompt',
-        saveBtn: 'save_prompt',
-        subscribeBtn: 'newsletter_signup'
+        saveBtn: 'save_prompt'
       };
       if (eventById[id]) track(eventById[id], { page_type: pageType() });
+      if (id === 'subscribeBtn') {
+        const email = document.getElementById('emailInput')?.value.trim() || '';
+        const consent = document.getElementById('newsletterConsent');
+        if (/^\S+@\S+\.\S+$/.test(email) && (!consent || consent.checked)) {
+          track('newsletter_signup', { page_type: pageType() });
+          track('generate_lead', { page_type: pageType(), lead_source: 'newsletter' });
+        }
+      }
     });
 
     document.addEventListener('submit', (event) => {
@@ -153,6 +166,8 @@
         creatorApplicationForm: 'creator_application_submit'
       };
       if (eventByForm[id]) track(eventByForm[id], { page_type: pageType() });
+      const leadForms = { leadForm: 'free_starter', campaignLeadForm: 'campaign_free_prompts', newsletterForm: 'newsletter' };
+      if (leadForms[id]) track('generate_lead', { page_type: pageType(), lead_source: leadForms[id] });
     });
 
     const searchInput = document.getElementById('globalSearch');
