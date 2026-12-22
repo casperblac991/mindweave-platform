@@ -137,3 +137,6 @@ table{display:block;max-width:100%;overflow-x:auto}
   .filter-btn{flex:0 0 auto}
   .product-thumb{height:132px!important}
 }
+
+.mw-lang-note{border:1px solid rgba(0,212,255,.35);background:rgba(0,212,255,.08);border-radius:12px;padding:.8rem 1rem;margin:0 0 1.2rem;line-height:1.7}
+.cpagrip-feed-note{opacity:.85;line-height:1.7;font-size:.92em;margin:0 0 14px}

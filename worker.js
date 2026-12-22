@@ -295,7 +295,9 @@ const STATIC_PAGES = {
   '/free-starter': { langs: ['ar'] },
   '/campaign-free-prompts': { langs: ['ar'] },
   '/about': { langs: ['ar'] },
-  '/privacy': { langs: ['ar'] },
+  '/privacy': { langs: ['ar', 'en', 'es'],
+    title: { en: 'Privacy Policy | MindWeave', es: 'Política de privacidad | MindWeave' },
+    desc: { en: 'MindWeave privacy policy: Google Analytics only with your consent, Supabase for the optional newsletter and accounts, external Gumroad purchases, PayPal stopped, CPAGrip offers, and your right to request deletion.', es: 'Política de privacidad de MindWeave: Google Analytics solo con tu consentimiento, Supabase para el boletín y las cuentas opcionales, compras externas en Gumroad, PayPal detenido, ofertas de CPAGrip y tu derecho a solicitar la eliminación.' } },
   '/terms': { langs: ['ar'] },
 };
 const NOINDEX_PATHS = new Set(['/login', '/signup', '/cart', '/checkout',

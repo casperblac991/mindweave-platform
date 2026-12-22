@@ -547,7 +547,7 @@ footer {
 </style>
   <script src="config.js?v=20261222a"></script>
 <link rel="stylesheet" href="assets/article-template.css?v=20261222a">
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261221d"></head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261222c"></head>
 <body data-lang="ar">
 
 <nav>
@@ -1178,7 +1178,15 @@ async function renderArticle() {
   document.getElementById('articleDate').textContent = `📅 ${pick(post.date)}`;
   document.getElementById('articleReadTime').textContent = `⏱️ ${pick(post.readTime)}`;
   document.getElementById('articleIcon').textContent = post.icon;
-  document.getElementById('articleContent').innerHTML = pick(post.content);
+  /* Honest language notice for every path (incl. legacy numeric posts whose
+     bodies exist only in ar/en): ES/FR readers see the English body, labelled. */
+  let bodyHtml = pick(post.content);
+  if ((currentLang === 'es' || currentLang === 'fr') && post.content && typeof post.content === 'object' && !post.content[currentLang] && !bodyHtml.includes('mw-lang-note')) {
+    bodyHtml = '<p class="mw-lang-note">' + (currentLang === 'es'
+      ? 'ℹ️ El cuerpo de este artículo aún no está traducido al español; se muestra en inglés.'
+      : "ℹ️ Le corps de cet article n'est pas encore traduit en français ; il est affiché en anglais.") + '</p>' + bodyHtml;
+  }
+  document.getElementById('articleContent').innerHTML = bodyHtml;
   
   document.title = `${pick(post.title)} | MindWeave`;
   
@@ -1251,5 +1259,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   <script src="ai-assistant.js?v=20261221f"></script>
   <script src="analytics.js?v=20261222a"></script>
 <script src="assets/article-template.js?v=20261222b"></script>
-<script src="mw-live-fixes.js?v=20261222b"></script></body>
+<script src="mw-live-fixes.js?v=20261222c"></script></body>
 </html>
