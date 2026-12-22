@@ -1,0 +1,13 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إلغاء الاشتراك | Unsubscribe</title></head>
+<body style="font-family:system-ui;max-width:640px;margin:3rem auto;padding:1rem;text-align:center">
+<h1>إلغاء الاشتراك / Unsubscribe</h1>
+<p>أدخل بريدك لإلغاء اشتراكك من نشرات Weaver NEO MindWeave وFable للوالدين. Enter your email to unsubscribe. No account or login needed.</p>
+<form id="f"><input id="email" type="email" required autocomplete="email" placeholder="بريدك الإلكتروني / Your email" style="width:min(100%,420px);padding:.8rem">
+<button style="padding:.8rem 1.2rem;cursor:pointer">إلغاء الاشتراك / Unsubscribe</button><p id="m" role="status"></p></form>
+<script>
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU';
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('m');
+try{const r=await fetch('https://mtirzcuntupkuavmjtcv.supabase.co/rest/v1/rpc/unsubscribe_from_newsletter',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_email:document.getElementById('email').value.trim().toLowerCase()})});
+if(!r.ok)throw 0;m.textContent='تم إلغاء الاشتراك ✅ Unsubscribed';e.target.reset();}
+catch(_){m.textContent='تعذر الإلغاء تلقائياً الآن؛ راسلنا من صفحة التواصل وسنحذف بريدك. Automatic unsubscribe is not active yet; contact us and we will remove your email.';}});
+</script></body></html>
