@@ -24,6 +24,15 @@
 <meta property="twitter:description" content="أوامر AI احترافية وPrompt Lab مجاني باللغة العربية.">
 <meta property="twitter:image" content="https://mindweave.store/assets/og-image.png">
 <link rel="canonical" href="https://mindweave.store/">
+<link rel="alternate" hreflang="ar" href="https://mindweave.store/">
+<link rel="alternate" hreflang="en" href="https://mindweave.store/?lang=en">
+<link rel="alternate" hreflang="es" href="https://mindweave.store/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://mindweave.store/?lang=fr">
+<link rel="alternate" hreflang="x-default" href="https://mindweave.store/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="scripts/cpagrip-offers.css">
@@ -45,8 +54,8 @@
   "@type":"WebSite",
   "name":"MindWeave",
   "url":"https://mindweave.store/",
-  "inLanguage":"ar",
-  "potentialAction":{"@type":"SearchAction","target":"https://mindweave.store/store.html?search={search_term_string}","query-input":"required name=search_term_string"}
+  "inLanguage":["ar","en","es","fr"],
+  "potentialAction":{"@type":"SearchAction","target":"https://mindweave.store/store?search={search_term_string}","query-input":"required name=search_term_string"}
 }
 </script>
 <script>
@@ -1365,7 +1374,7 @@ const translations = {
 };
 
 // ========== App State ==========
-let currentLang = localStorage.getItem('mw_lang') || 'ar';
+let currentLang = (()=>{const q=new URLSearchParams(location.search).get('lang');const v=['ar','en','es','fr'].includes(q)?q:(localStorage.getItem('mw_lang')||'ar');return ['ar','en','es','fr'].includes(v)?v:'ar';})();
 let cart = JSON.parse(localStorage.getItem('mw_cart') || '[]');
 let currentFilter = 'all';
 let products = [];
@@ -1843,5 +1852,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <a href="store.html" class="sticky-mobile-cta" style="display:none;position:fixed;bottom:14px;inset-inline:14px;z-index:9999;text-align:center;padding:1rem;border-radius:999px;background:#6d28d9;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">🛒 استكشف المتجر · Explore the Store</a>
 <style>@media (max-width:768px){.sticky-mobile-cta{display:block !important} body{padding-bottom:84px}}</style>
 
-<script src="mw-live-fixes.js?v=20261221f"></script></body>
+<script src="mw-live-fixes.js?v=20261222b"></script></body>
     </html>

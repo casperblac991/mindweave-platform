@@ -194,6 +194,14 @@
     }).join('');
   }
 
+  function bodyLangs(post) {
+    var c = post && post.content;
+    if (c && typeof c === 'object') {
+      var langs = ['ar', 'en', 'es', 'fr'].filter(function (l) { return c[l]; });
+      if (langs.length) return langs;
+    }
+    return ['ar', 'en'];
+  }
   function applyJsonLd(post, canonical, parsed, lg) {
     var old = document.getElementById('mwArticleLd');
     if (old) old.remove();
@@ -203,7 +211,7 @@
       '@type': 'Article',
       headline: pick(post.title, lg),
       description: pick(post.excerpt, lg),
-      inLanguage: lg,
+      inLanguage: bodyLangs(post).includes(lg) ? lg : (bodyLangs(post).includes('en') ? 'en' : bodyLangs(post)[0]),
       mainEntityOfPage: canonical,
       image: ORIGIN + '/' + ((post.image || post.heroImage || FALLBACK_IMAGE).replace(/^\//, '')),
       author: { '@type': 'Organization', name: authorLabel(post.author, lg) },
@@ -249,10 +257,25 @@
       }
     }
 
-    /* Canonical: clean URL only (no lang/utm duplicates). */
+    /* Canonical/hreflang: claim only languages whose article BODY exists
+       (ES/FR bodies exist for a minority of articles; the rest render the
+       English body with a note, so they are not claimed as ES/FR). */
+    var langs = valid && !duplicateOf ? bodyLangs(post) : [];
+    var claimed = langs.includes(lg);
+    var selfCanonical = claimed && lg !== 'ar' ? canonical + '&lang=' + lg : canonical;
     var link = document.head.querySelector('link[rel="canonical"]');
     if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
-    link.href = valid ? canonical : ORIGIN + '/blog.html';
+    link.href = valid ? selfCanonical : ORIGIN + '/blog';
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (el) { el.remove(); });
+    if (valid && !duplicateOf && langs.length > 1) {
+      langs.concat(['x-default']).forEach(function (l) {
+        var a = document.createElement('link');
+        a.rel = 'alternate'; a.hreflang = l;
+        a.href = (l === 'ar' || l === 'x-default') ? canonical : canonical + '&lang=' + l;
+        document.head.appendChild(a);
+      });
+    }
+    canonical = selfCanonical;
 
     /* noindex only for invalid/duplicate-less unknown ids — never for real articles. */
     var robots = document.head.querySelector('meta[name="robots"]');

@@ -4,7 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المتجر | MindWeave</title>
-<link rel="canonical" href="https://mindweave.store/store.html">
+<link rel="canonical" href="https://mindweave.store/store">
+<link rel="alternate" hreflang="ar" href="https://mindweave.store/store">
+<link rel="alternate" hreflang="en" href="https://mindweave.store/store?lang=en">
+<link rel="alternate" hreflang="es" href="https://mindweave.store/store?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://mindweave.store/store">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
   
   <!-- SEO Meta Tags -->
   <meta name="description" content="متجر MindWeave للمنتجات الرقمية وأوامر الذكاء الاصطناعي.">
@@ -171,7 +178,7 @@
   </footer>
 
   <script>
-    let currentLang = localStorage.getItem('mw_lang') || 'ar';
+    let currentLang = (()=>{const q=new URLSearchParams(location.search).get('lang');const v=['ar','en','es','fr'].includes(q)?q:(localStorage.getItem('mw_lang')||'ar');return ['ar','en','es','fr'].includes(v)?v:'ar';})();
     let allProducts = [];
 
     const storeTranslations = {
@@ -342,5 +349,5 @@
   </script>
   <script src="ai-assistant.js?v=20261221f"></script>
   <script src="analytics.js?v=20261221c"></script>
-<script src="mw-live-fixes.js?v=20261221f"></script></body>
+<script src="mw-live-fixes.js?v=20261222b"></script></body>
 </html>

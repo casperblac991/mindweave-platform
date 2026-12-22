@@ -7,6 +7,10 @@
      reload, so never capture it once at load (that was the ES leak: the
      observer kept re-applying the load-time language). */
   function currentLang() {
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (['ar', 'en', 'es', 'fr'].includes(q)) return q;
+    } catch (e) { /* ignore */ }
     let saved = null;
     try { saved = localStorage.getItem('mw_lang'); } catch (e) { /* ignore */ }
     if (['ar', 'en', 'es', 'fr'].includes(saved)) return saved;
@@ -424,6 +428,22 @@
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     const toggle = document.querySelector('.mw-menu-toggle');
     if (toggle) toggle.setAttribute('aria-label', { ar: 'فتح القائمة', en: 'Open menu', es: 'Abrir menú', fr: 'Ouvrir le menu' }[lang]);
+    /* Canonical/og:locale follow the claimed hreflang alternate for this
+       language only; pages without an alternate for it keep the Arabic
+       canonical, so untranslated variants are never claimed as indexed
+       translations. */
+    try {
+      const alt = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+      if (alt) {
+        const canon = document.querySelector('link[rel="canonical"]');
+        if (canon && canon.href !== alt.href) canon.href = alt.href;
+        const ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.setAttribute('content', alt.href);
+      }
+      const locales = { ar: 'ar_EG', en: 'en_US', es: 'es_ES', fr: 'fr_FR' };
+      const ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale && locales[lang]) ogLocale.setAttribute('content', locales[lang]);
+    } catch (e) { /* ignore */ }
     applying = true;
     translateText(document.body);
     applying = false;

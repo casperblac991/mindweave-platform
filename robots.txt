@@ -1,33 +1,14 @@
 # MindWeave Platform - robots.txt
-# تم إنشاؤه: 2026-07-17
+# International: Arabic original at the bare URL, claimed translations at
+# ?lang=en|es|fr only where real translated content exists (see hreflang).
 
-# السماح لجميع محركات البحث
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /private/
+Disallow: /api/
 Disallow: /config.json
+Disallow: /mw-meta.json
 Disallow: /*.md$
 
-# Google
-User-agent: Googlebot
-Allow: /
-
-# Bing
-User-agent: Bingbot
-Allow: /
-
-# معدل الزحف
-User-agent: *
-Crawl-delay: 1
-
-# خريطة الموقع
 Sitemap: https://mindweave.store/sitemap.xml
-
-# الصفحات المهمة
-# يجب أن تكون مرئية لمحركات البحث
-Allow: /index.html
-Allow: /store.html
-Allow: /blog.html
-Allow: /library.html
-Allow: /creators.html

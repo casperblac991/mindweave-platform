@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المقال | MindWeave</title>
 <link rel="canonical" href="https://mindweave.store/article.html">
-<script>(function(){var id=new URLSearchParams(location.search).get('id');document.querySelector('link[rel="canonical"]').href="https://mindweave.store/article.html"+(id?"?id="+encodeURIComponent(id):"");})();</script>
+<script>(function(){var p=new URLSearchParams(location.search);var id=p.get('id');var lang=p.get('lang');document.querySelector('link[rel="canonical"]').href="https://mindweave.store/article.html"+(id?"?id="+encodeURIComponent(id)+(lang&&lang!=="ar"?"&lang="+encodeURIComponent(lang):""):"");})();</script>
   <meta name="description" id="metaDescription" content="اقرأ أحدث المقالات والدروس التعليمية في عالم الذكاء الاصطناعي">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   
@@ -1158,7 +1158,7 @@ async function renderArticle() {
     ['metaOgTitle', 'metaTwTitle'].forEach((id) => { const el = document.getElementById(id); if (el) el.setAttribute('content', msg.title); });
     ['metaOgDesc', 'metaTwDesc'].forEach((id) => { const el = document.getElementById(id); if (el) el.setAttribute('content', msg.desc); });
     const canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.href = 'https://mindweave.store/blog.html';
+    if (canon) canon.href = 'https://mindweave.store/blog';
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
     robots.content = 'noindex,follow';
@@ -1250,6 +1250,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 </script>
   <script src="ai-assistant.js?v=20261221f"></script>
   <script src="analytics.js?v=20261222a"></script>
-<script src="assets/article-template.js?v=20261222a"></script>
-<script src="mw-live-fixes.js?v=20261221f"></script></body>
+<script src="assets/article-template.js?v=20261222b"></script>
+<script src="mw-live-fixes.js?v=20261222b"></script></body>
 </html>

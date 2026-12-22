@@ -98,13 +98,17 @@ try {
   };
   const meta = { articles: {}, products: {} };
   for (const post of data.blog || []) {
-    const entry = { title: clip(post.title), desc: clip(post.excerpt) };
+    const bodyLangs = ['ar', 'en', 'es', 'fr'].filter(
+      (lang) => post.content && typeof post.content === 'object' && post.content[lang]);
+    const entry = { title: clip(post.title), desc: clip(post.excerpt), langs: bodyLangs.length ? bodyLangs : ['ar', 'en'] };
     meta.articles['ai-' + post.id] = entry;
     meta.articles[String(post.id)] = entry;
   }
   for (const product of data.products || []) {
     meta.products[String(product.id)] = {
       title: clip(product.name), desc: clip(product.description),
+      langs: ['ar', 'en', 'es', 'fr'].filter(
+        (lang) => product.name && typeof product.name === 'object' && product.name[lang]),
     };
   }
   fs.writeFileSync(path.join(dist, 'mw-meta.json'), JSON.stringify(meta));

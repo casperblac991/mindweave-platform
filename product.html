@@ -86,7 +86,7 @@
 <p><a href="store.html">كل المنتجات في المتجر</a></p></main>
   <script>
     let product;
-    const lang = localStorage.getItem('mw_lang') || 'ar';
+    const lang = (()=>{const q=new URLSearchParams(location.search).get('lang');const v=['ar','en','es','fr'].includes(q)?q:(localStorage.getItem('mw_lang')||'ar');return ['ar','en','es','fr'].includes(v)?v:'ar';})();
     const samples = {
       1: 'اكتب خطة عمل عملية لمشروع رقمي جديد، مع تحليل الجمهور، عرض القيمة، خطة تسويق لمدة 30 يوماً، ومؤشرات قياس واضحة.',
       2: 'لوحة مشاريع أسبوعية تحتوي على الأهداف، المهام ذات الأولوية، المخاطر، ومراجعة نهاية الأسبوع.',
@@ -118,9 +118,9 @@
       let robots = document.querySelector('meta[name="robots"]');
       if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
       robots.content = 'noindex,follow';
-      const canon = document.createElement('link'); canon.rel = 'canonical';
-      canon.href = 'https://mindweave.store/store.html';
-      document.head.appendChild(canon);
+      let canon = document.querySelector('link[rel="canonical"]');
+      if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
+      canon.href = 'https://mindweave.store/store';
       const main = document.querySelector('main');
       if (main) main.innerHTML = '<section style="text-align:center;padding:3rem 1rem"><h1>المنتج غير موجود</h1><p>هذا الرابط لا يقابل منتجاً موجوداً.</p><p><a href="store.html" style="color:var(--primary);font-weight:700">كل المنتجات في المتجر</a></p></section>';
     }
@@ -133,9 +133,9 @@
       const data = await fetch('content-data.json?v=' + Date.now()).then(r => r.json());
       product = data.products.find(item => item.id === id);
       if (!product) { showProductNotFound(); return; }
-      const canon = document.createElement('link'); canon.rel = 'canonical';
-      canon.href = 'https://mindweave.store/product.html?id=' + product.id;
-      document.head.appendChild(canon);
+      let canon = document.querySelector('link[rel="canonical"]');
+      if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
+      canon.href = 'https://mindweave.store/product.html?id=' + product.id + (lang !== 'ar' ? '&lang=' + lang : '');
       const name = text(product.name), desc = text(product.description), cat = text(product.category), badge = text(product.badge), sales = text(product.sales);
       const productBenefits = product.benefits ? (product.benefits[lang] || product.benefits.ar) : (benefits[product.id] || benefits[1]);
       const productSample = product.sample ? text(product.sample) : (samples[product.id] || samples[1]);
@@ -149,7 +149,7 @@
       if (metaDescEl && desc) metaDescEl.setAttribute('content', desc);
       const productSchema = document.createElement('script');
       productSchema.type = 'application/ld+json';
-      productSchema.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'Product', name, description:desc, category:cat, brand:{ '@type':'Brand', name:'MindWeave' }, offers:{ '@type':'Offer', url:location.href.split('#')[0], price:String(product.price || '').replace(/[^0-9.]/g,''), priceCurrency:'USD', availability:'https://schema.org/InStock' } });
+      productSchema.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'Product', name, description:desc, category:cat, brand:{ '@type':'Brand', name:'MindWeave' }, inLanguage:lang, offers:{ '@type':'Offer', url:canon.href, price:String(product.price || '').replace(/[^0-9.]/g,''), priceCurrency:'USD', availability:'https://schema.org/InStock' } });
       document.head.appendChild(productSchema);
       document.getElementById('productPage').innerHTML = `
         <div class="breadcrumbs"><a href="store.html">المتجر</a> <span>›</span> ${safeName}</div>
@@ -171,5 +171,5 @@
   </script>
   <script src="analytics.js?v=20261221c"></script>
   <script src="ai-assistant.js?v=20261221f"></script>
-<script src="mw-live-fixes.js?v=20261221f"></script></body>
+<script src="mw-live-fixes.js?v=20261222b"></script></body>
 </html>

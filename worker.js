@@ -162,8 +162,20 @@ async function pageWithMeta(kind, req, env) {
   const name = entry ? pick(entry.title, lang) : nf[0];
   const desc = entry ? pick(entry.desc, lang) : nf[1];
   const title = name + ' | MindWeave';
-  const canonical = 'https://mindweave.store/' + kind + '.html'
+  /* International visibility, truthfully: claim a language only where the
+     real content exists in it. entry.langs comes from build-preview.js
+     (article BODY languages / product name languages). Most articles have
+     no ES/FR body (the page renders the English body with a note), so
+     ?lang=es/fr for them canonicalises to the Arabic original and gets no
+     hreflang claim. Products are fully translated ar/en/es/fr. */
+  const langs = entry && Array.isArray(entry.langs) && entry.langs.length
+    ? entry.langs.filter((l) => ['ar', 'en', 'es', 'fr'].includes(l))
+    : (kind === 'article' ? ['ar', 'en'] : ['ar', 'en', 'es', 'fr']);
+  const claimed = !!entry && langs.includes(lang);
+  const baseCanonical = 'https://mindweave.store/' + kind + '.html'
     + (entry && id !== null ? '?id=' + encodeURIComponent(id) : '');
+  const langUrl = (l) => baseCanonical + (l === 'ar' ? '' : (baseCanonical.includes('?') ? '&' : '?') + 'lang=' + l);
+  const canonical = claimed ? langUrl(lang) : baseCanonical;
   let out = html.replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>');
   out = setMeta(out, 'metaDescription', desc);
   out = setMeta(out, 'metaOgTitle', title);
@@ -187,6 +199,23 @@ async function pageWithMeta(kind, req, env) {
   } else {
     out = out.replace('</head>', '<link rel="canonical" href="' + esc(canonical) + '"></head>');
   }
+  /* hreflang alternates + og:locale + html lang/dir, server-side so
+     crawlers see them without JS. Replaces any static alternates. */
+  out = out.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*/g, '');
+  out = out.replace(/<meta property="og:locale(?::alternate)?" content="[^"]*">\s*/g, '');
+  if (entry && langs.length > 1) {
+    const locales = { ar: 'ar_EG', en: 'en_US', es: 'es_ES', fr: 'fr_FR' };
+    const intlHead = langs.map((l) =>
+      '<link rel="alternate" hreflang="' + l + '" href="' + esc(langUrl(l)) + '">').join('')
+      + '<link rel="alternate" hreflang="x-default" href="' + esc(langUrl('ar')) + '">'
+      + '<meta property="og:locale" content="' + locales[claimed ? lang : 'ar'] + '">'
+      + langs.filter((l) => l !== (claimed ? lang : 'ar')).map((l) =>
+        '<meta property="og:locale:alternate" content="' + locales[l] + '">').join('')
+      + '<meta property="og:url" content="' + esc(canonical) + '">';
+    out = out.replace('</head>', intlHead + '</head>');
+  }
+  out = out.replace(/<html lang="[^"]*"( dir="[^"]*")?>/,
+    '<html lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">');
   if (!entry && !out.includes('name="robots"')) {
     out = out.replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
   }
