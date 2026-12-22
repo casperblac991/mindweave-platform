@@ -5,6 +5,12 @@
 # disabled PayPal config), /favicon.ico (direct 200) and article/product
 # pages with server-side title/meta/h1 + honest 404 for unknown ids;
 # everything else is static assets from dist/.
+# Indexing fix 2026-12-22: run_worker_first also covers the static pages
+# (server-side ?lang canonical/hreflang/title), sitemap/robots (typed),
+# utility pages (X-Robots-Tag noindex), legacy /mindweave/* and *.html
+# (301 to clean canonical paths), and www/http host canonicalisation.
+# Without these patterns the asset layer answers first and the Worker
+# redirects/rewrites never run.
 # Secrets Said pastes in Cloudflare (never commit values): GROQ_API_KEY
 # Optional: NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, OPENAI_API_KEY
 name = "mindweave-platform-preview"
@@ -15,4 +21,4 @@ compatibility_date = "2025-01-01"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/api/*", "/favicon.ico", "/article", "/article.html", "/product", "/product.html"]
+run_worker_first = ["/api/*", "/favicon.ico", "/article", "/article.html", "/product", "/product.html", "/", "/store", "/store/", "/library", "/library/", "/prompt-lab", "/prompt-lab/", "/ai-tools-finder", "/ai-tools-finder/", "/blog", "/blog/", "/contact", "/contact/", "/faq", "/faq/", "/creators", "/creators/", "/free-starter", "/free-starter/", "/campaign-free-prompts", "/campaign-free-prompts/", "/about", "/about/", "/privacy", "/privacy/", "/terms", "/terms/", "/sitemap.xml", "/robots.txt", "/login", "/signup", "/cart", "/checkout", "/dashboard", "/ai-ops", "/auth-callback", "/live_index", "/original-blog", "/unsubscribe", "/mindweave", "/mindweave/*", "/*.html", "/campaign-assets/*.html"]
