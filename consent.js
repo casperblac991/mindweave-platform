@@ -93,6 +93,22 @@
       : (/free-sample/i.test(h) ? 'free_sample_click'
       : (/paypal\.com/i.test(h) ? 'checkout_click' : null));
     if (ev) window.gtag('event', ev, { link_url: h.slice(0, 120), page_path: location.pathname });
+    /* Internal CTA measurement without UTM: a UTM on a same-site link starts
+       a new GA4 campaign session and overwrites the real acquisition source,
+       so internal links carry data-cta and fire an event instead. */
+    var cta = a.getAttribute && a.getAttribute('data-cta');
+    if (cta) {
+      try {
+        var u = new URL(h, location.href);
+        if (u.origin === location.origin) {
+          window.gtag('event', 'internal_cta_click', {
+            cta: String(cta).slice(0, 80),
+            link_url: u.pathname,
+            page_path: location.pathname
+          });
+        }
+      } catch (err) {}
+    }
   }, true);
 })();
 
@@ -115,7 +131,30 @@
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) {
       var v = q.get(k); if (v) utm[k] = String(v).toLowerCase().slice(0, 100);
     });
-    if (Object.keys(utm).length) sessionStorage.setItem('wnw_utm', JSON.stringify(utm));
+    /* First-touch only, and never from an internal link: overwriting the
+       landing campaign with utm_medium=internal made qualify_lead report
+       "homepage/internal" instead of the real source that brought the lead. */
+    if (Object.keys(utm).length && utm.utm_medium !== 'internal' &&
+        !sessionStorage.getItem('wnw_utm')) {
+      sessionStorage.setItem('wnw_utm', JSON.stringify(utm));
+    }
+    /* Safety net for templates that still emit UTMs on same-site links:
+       strip them before any click so GA4 keeps the original session source.
+       External links (Gumroad, sister platforms) keep their UTMs. */
+    var stripInternalUtm = function () {
+      document.querySelectorAll('a[href*="utm_"]').forEach(function (a) {
+        try {
+          var u = new URL(a.getAttribute('href'), location.href);
+          if (u.origin !== location.origin) return;
+          ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']
+            .forEach(function (k) { u.searchParams.delete(k); });
+          a.setAttribute('href', u.pathname + u.search + u.hash);
+        } catch (err) {}
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', stripInternalUtm);
+    } else { stripInternalUtm(); }
   } catch (e) {}
   window.wnwInternalTraffic = function () {
     try { return localStorage.getItem('wnw_internal_traffic') === '1' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
