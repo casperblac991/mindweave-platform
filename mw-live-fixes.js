@@ -520,9 +520,9 @@
         menu.appendChild(link);
       });
       if (!seen.size) {
-        [['index.html','الرئيسية'],['store.html','المتجر'],['library.html','المكتبة المجانية'],
-         ['campaign-free-prompts.html','🎁 10 أوامر مجانية'],['prompt-lab.html','Prompt Lab ✨'],
-         ['creators.html','برنامج المبدعين'],['blog.html','المدونة']].forEach(([href, label]) => {
+        [['/','الرئيسية'],['/store','المتجر'],['/library','المكتبة المجانية'],
+         ['/campaign-free-prompts','🎁 10 أوامر مجانية'],['/prompt-lab','Prompt Lab ✨'],
+         ['/creators','برنامج المبدعين'],['/blog','المدونة']].forEach(([href, label]) => {
           const link = document.createElement('a');
           link.href = href;
           link.textContent = label;
@@ -530,24 +530,24 @@
         });
       }
       const signup = document.createElement('a');
-      signup.href = 'signup.html';
+      signup.href = '/signup';
       signup.className = 'mw-menu-signup';
       signup.textContent = '🚀 سجّل حساب مجاناً';
       const login = document.createElement('a');
-      login.href = 'login.html';
+      login.href = '/login';
       login.className = 'mw-menu-login';
       login.textContent = '🔐 دخول';
       menu.append(signup, login, makeLangBar());
       nav.after(menu);
     } else {
       menu.classList.add('mw-mobile-menu');
-      if (!menu.querySelector('a[href="signup.html"]')) {
+      if (!menu.querySelector('a[href="/signup"]')) {
         const signup = document.createElement('a');
-        signup.href = 'signup.html';
+        signup.href = '/signup';
         signup.className = 'mw-menu-signup';
         signup.textContent = '🚀 سجّل حساب مجاناً';
         const login = document.createElement('a');
-        login.href = 'login.html';
+        login.href = '/login';
         login.className = 'mw-menu-login';
         login.textContent = '🔐 دخول';
         menu.append(signup, login, makeLangBar());

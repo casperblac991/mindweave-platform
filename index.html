@@ -86,7 +86,7 @@
         await updateUIAfterAuth();
         
         // Gate internal links for unauthenticated users
-        document.querySelectorAll('a[href="creators.html"]').forEach(link => {
+        document.querySelectorAll('a[href="/creators"]').forEach(link => {
           link.addEventListener('click', (e) => {
             if (!authStatus.authenticated) {
               e.preventDefault();
@@ -1051,19 +1051,19 @@ body[data-lang="en"] .notification {
 <body data-lang="ar">
 
 <nav>
-  <a href="index.html" class="logo">
+  <a href="/" class="logo">
     <div class="logo-icon">🧠</div>
     Mind<span>Weave</span>
   </a>
 
   <ul class="nav-links">
-    <li><a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a></li>
-    <li><a href="store.html" data-i18n="nav.store">المتجر</a></li>
-    <li><a href="library.html" data-i18n="nav.library">المكتبة المجانية</a></li>
-    <li><a href="campaign-free-prompts.html" data-i18n="nav.free">🎁 10 أوامر مجانية</a></li>
-    <li><a href="prompt-lab.html" data-i18n="nav.promptlab">Prompt Lab ✨</a></li>
-    <li><a href="creators.html" data-i18n="nav.creators">برنامج المبدعين</a></li>
-    <li><a href="blog.html" data-i18n="nav.blog">المدونة</a></li>
+    <li><a href="/" class="active" data-i18n="nav.home">الرئيسية</a></li>
+    <li><a href="/store" data-i18n="nav.store">المتجر</a></li>
+    <li><a href="/library" data-i18n="nav.library">المكتبة المجانية</a></li>
+    <li><a href="/campaign-free-prompts" data-i18n="nav.free">🎁 10 أوامر مجانية</a></li>
+    <li><a href="/prompt-lab" data-i18n="nav.promptlab">Prompt Lab ✨</a></li>
+    <li><a href="/creators" data-i18n="nav.creators">برنامج المبدعين</a></li>
+    <li><a href="/blog" data-i18n="nav.blog">المدونة</a></li>
   </ul>
 
   <div class="nav-buttons">
@@ -1084,12 +1084,12 @@ body[data-lang="en"] .notification {
         <div class="lang-option" data-lang="fr">🇫🇷 Français</div>
       </div>
     </div>
-    <a href="cart.html" class="cart-btn">
+    <a href="/cart" class="cart-btn">
       🛒 <span data-i18n="nav.cart">السلة</span>
       <span class="cart-count" id="cartCount">0</span>
     </a>
-    <a href="signup.html" class="btn-primary" data-i18n="nav.signup">🚀 سجّل حساب مجاناً</a>
-    <a href="login.html" class="btn-outline" data-i18n="nav.login">🔐 دخول</a>
+    <a href="/signup" class="btn-primary" data-i18n="nav.signup">🚀 سجّل حساب مجاناً</a>
+    <a href="/login" class="btn-outline" data-i18n="nav.login">🔐 دخول</a>
   </div>
 </nav>
 
@@ -1100,9 +1100,9 @@ body[data-lang="en"] .notification {
     <h1><span data-i18n="hero.title1">نَسِج العقول</span> <span class="gradient" data-i18n="hero.title2">بالذكاء الاصطناعي</span></h1>
     <p class="hero-sub" data-i18n="hero.subtitle">منصة عربية متكاملة لأوامر AI، القوالب الرقمية، والكتب الإلكترونية — مع Prompt Lab مجاني لاختبار أوامرك قبل الشراء</p>
     <div class="hero-actions">
-      <a href="store.html" class="btn-primary" data-i18n="hero.cta1">🛒 استكشف المتجر</a>
-      <a href="prompt-lab.html" class="btn-outline" data-i18n="hero.cta2">⚗️ جرّب Prompt Lab مجاناً</a>
-      <a href="campaign-free-prompts.html?utm_source=homepage&utm_medium=owned&utm_campaign=free_prompts" class="btn-outline" data-i18n="hero.cta3">🎁 احصل على 10 أوامر مجانية</a>
+      <a href="/store" class="btn-primary" data-i18n="hero.cta1">🛒 استكشف المتجر</a>
+      <a href="/prompt-lab" class="btn-outline" data-i18n="hero.cta2">⚗️ جرّب Prompt Lab مجاناً</a>
+      <a href="/campaign-free-prompts?utm_source=homepage&utm_medium=owned&utm_campaign=free_prompts" class="btn-outline" data-i18n="hero.cta3">🎁 احصل على 10 أوامر مجانية</a>
     </div>
   </div>
 
@@ -1111,8 +1111,8 @@ body[data-lang="en"] .notification {
     <h2 id="clear-offers-title" style="margin-bottom:.5rem">🎁 عروض MindWeave الواضحة</h2>
     <p style="opacity:.9;max-width:760px;margin:0 auto 1.2rem">ابدأ مجاناً، وادفع فقط إذا اخترت منتجاً مدفوعاً. اسأل مساعد الذكاء الاصطناعي في أسفل الصفحة عن أي عرض أو سؤال.</p>
     <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center">
-      <div style="flex:1 1 220px;max-width:320px;border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1.2rem"><h3>مجاني</h3><p>10 أوامر جاهزة + مكتبة تحميلات + Prompt Lab</p><a class="btn-primary" href="campaign-free-prompts.html">احصل على المجاني</a></div>
-      <div style="flex:1 1 220px;max-width:320px;border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1.2rem"><h3>منتجات رقمية</h3><p>حزمة أوامر $19.99 · قالب Notion $29.99 · دليل هندسة الأوامر $14.99</p><a class="btn-primary" href="store.html">شاهد المتجر</a></div>
+      <div style="flex:1 1 220px;max-width:320px;border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1.2rem"><h3>مجاني</h3><p>10 أوامر جاهزة + مكتبة تحميلات + Prompt Lab</p><a class="btn-primary" href="/campaign-free-prompts">احصل على المجاني</a></div>
+      <div style="flex:1 1 220px;max-width:320px;border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1.2rem"><h3>منتجات رقمية</h3><p>حزمة أوامر $19.99 · قالب Notion $29.99 · دليل هندسة الأوامر $14.99</p><a class="btn-primary" href="/store">شاهد المتجر</a></div>
       <div style="flex:1 1 220px;max-width:320px;border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1.2rem"><h3>اسأل الذكاء الاصطناعي</h3><p>أسئلة عن العروض، الأسعار، أو تعلّم الأوامر — جواب فوري داخل الموقع</p><button class="btn-outline" type="button" onclick="document.querySelector('.mw-ai-toggle')?.click()">💬 اسأل المساعد</button></div>
     </div>
     <p style="margin-top:1rem;font-size:.85rem;opacity:.75">عروض الشركاء أسفل الصفحة خارجية وقد تدفع عمولة للموقع عند إكمال إجراء مؤهل؛ راجع شروط كل عرض قبل المتابعة.</p>
@@ -1188,7 +1188,7 @@ body[data-lang="en"] .notification {
     <div class="products-grid" id="productsGrid">
       <!-- المنتجات ستُحمّل من products.json -->
     </div>
-    <div style="text-align: center; margin-top: 2rem;"><a href="store.html" class="btn-outline" data-i18n="store.viewAll">عرض جميع المنتجات →</a></div>
+    <div style="text-align: center; margin-top: 2rem;"><a href="/store" class="btn-outline" data-i18n="store.viewAll">عرض جميع المنتجات →</a></div>
   </div>
 
   <!-- Affiliate offers from CPAGrip, personalized by visitor location -->
@@ -1251,7 +1251,7 @@ body[data-lang="en"] .notification {
     </div>
     <label style="display:flex;align-items:flex-start;justify-content:center;gap:.55rem;margin:.85rem auto 0;max-width:620px;font-size:.82rem;color:rgba(5,10,15,.85);cursor:pointer;text-align:right;">
       <input type="checkbox" id="newsletterConsent" style="margin-top:.3rem;accent-color:var(--bg);">
-      <span><span data-i18n="cta.consent">أوافق على استلام رسائل النشرة والتحديثات من MindWeave.</span> <a href="privacy.html" style="color:inherit;text-decoration:underline;">سياسة الخصوصية</a></span>
+      <span><span data-i18n="cta.consent">أوافق على استلام رسائل النشرة والتحديثات من MindWeave.</span> <a href="/privacy" style="color:inherit;text-decoration:underline;">سياسة الخصوصية</a></span>
     </label>
   </div>
 </main>
@@ -1273,13 +1273,13 @@ body[data-lang="en"] .notification {
 <!-- SOCIAL-UNIFIED --><section class="mw-social" style="font-family:sans-serif;background:#0b0620;color:#fff;padding:22px 16px;text-align:center"><h3 style="margin:0 0 6px">Weaver NEO MindWeave</h3><p style="opacity:.85;margin:0 0 14px">🌙 تفسير الأحلام | 🛒 عروض تقنية | 🤖 أدوات AI | 📚 قصص أطفال عربية مجانية — Barcelona</p><div class="mw-social-grid" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a href="https://www.facebook.com/profile.php?id=61597405543902" target="_blank" rel="noopener" style="background:#1d1445;color:#fff;border:1px solid #7c3aed;border-radius:999px;padding:8px 16px;text-decoration:none">فيسبوك</a><a href="https://www.instagram.com/casperblac991/" target="_blank" rel="noopener" style="background:#1d1445;color:#fff;border:1px solid #7c3aed;border-radius:999px;padding:8px 16px;text-decoration:none">إنستغرام</a><a href="https://www.threads.com/@casperblac991" target="_blank" rel="noopener" style="background:#1d1445;color:#fff;border:1px solid #7c3aed;border-radius:999px;padding:8px 16px;text-decoration:none">Threads</a><a href="https://bsky.app/profile/weaverneomindweave.bsky.social" target="_blank" rel="noopener" style="background:#1d1445;color:#fff;border:1px solid #7c3aed;border-radius:999px;padding:8px 16px;text-decoration:none">Bluesky</a><a href="https://www.youtube.com/@CasperBlack-sz2ji" target="_blank" rel="noopener" style="background:#1d1445;color:#fff;border:1px solid #7c3aed;border-radius:999px;padding:8px 16px;text-decoration:none">يوتيوب</a><a href="https://www.pinterest.com/weaverneomindweave/" target="_blank" rel="noopener" style="background:#1d1445;color:#fff;border:1px solid #7c3aed;border-radius:999px;padding:8px 16px;text-decoration:none">Pinterest</a><a href="https://x.com/casperblac099" target="_blank" rel="noopener" style="background:#1d1445;color:#fff;border:1px solid #7c3aed;border-radius:999px;padding:8px 16px;text-decoration:none">X</a><a href="https://www.tiktok.com/@casper.black07" target="_blank" rel="noopener" style="background:#1d1445;color:#fff;border:1px solid #7c3aed;border-radius:999px;padding:8px 16px;text-decoration:none">TikTok</a></div></section><!-- /SOCIAL-UNIFIED -->
 <footer>
   <div class="footer-grid">
-    <div><a href="index.html" class="logo" style="margin-bottom: 1rem; display: inline-flex;"><div class="logo-icon">🧠</div>Mind<span>Weave</span></a><p style="color: var(--text-muted); margin-top: 1rem;" data-i18n="footer.desc">منصة عربية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، والكتب الإلكترونية.</p></div>
-    <div><h4 data-i18n="footer.platform">المنصة</h4><ul class="footer-links"><li><a href="store.html" data-i18n="nav.store">المتجر</a></li><li><a href="library.html" data-i18n="nav.library">المكتبة المجانية</a></li><li><a href="creators.html" data-i18n="nav.creators">برنامج المبدعين</a></li><li><a href="blog.html" data-i18n="nav.blog">المدونة</a></li></ul></div>
-    <div><h4 data-i18n="footer.support">الدعم</h4><ul class="footer-links"><li><a href="about.html" data-i18n="footer.about">من نحن</a></li><li><a href="contact.html" data-i18n="footer.contact">تواصل معنا</a></li><li><a href="faq.html" data-i18n="footer.faq">الأسئلة الشائعة</a></li></ul></div>
-    <div><h4 data-i18n="footer.legal">قانوني</h4><ul class="footer-links"><li><a href="privacy.html" data-i18n="footer.privacy">سياسة الخصوصية</a></li><li><a href="terms.html" data-i18n="footer.terms">شروط الاستخدام</a></li></ul></div>
+    <div><a href="/" class="logo" style="margin-bottom: 1rem; display: inline-flex;"><div class="logo-icon">🧠</div>Mind<span>Weave</span></a><p style="color: var(--text-muted); margin-top: 1rem;" data-i18n="footer.desc">منصة عربية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، والكتب الإلكترونية.</p></div>
+    <div><h4 data-i18n="footer.platform">المنصة</h4><ul class="footer-links"><li><a href="/store" data-i18n="nav.store">المتجر</a></li><li><a href="/library" data-i18n="nav.library">المكتبة المجانية</a></li><li><a href="/creators" data-i18n="nav.creators">برنامج المبدعين</a></li><li><a href="/blog" data-i18n="nav.blog">المدونة</a></li></ul></div>
+    <div><h4 data-i18n="footer.support">الدعم</h4><ul class="footer-links"><li><a href="/about" data-i18n="footer.about">من نحن</a></li><li><a href="/contact" data-i18n="footer.contact">تواصل معنا</a></li><li><a href="/faq" data-i18n="footer.faq">الأسئلة الشائعة</a></li></ul></div>
+    <div><h4 data-i18n="footer.legal">قانوني</h4><ul class="footer-links"><li><a href="/privacy" data-i18n="footer.privacy">سياسة الخصوصية</a></li><li><a href="/terms" data-i18n="footer.terms">شروط الاستخدام</a></li></ul></div>
   </div>
   <div class="footer-bottom"><p data-i18n="footer.copyright">© 2026 MindWeave — منصة عربية للذكاء الاصطناعي 🧠 <small style="opacity: 0.5;">v2.1.0</small></p></div>
-<p style="text-align:center"><a href="unsubscribe.html">إلغاء الاشتراك / Unsubscribe</a> · اختياري، بلا حساب / Optional, no account needed</p></footer>
+<p style="text-align:center"><a href="/unsubscribe">إلغاء الاشتراك / Unsubscribe</a> · اختياري، بلا حساب / Optional, no account needed</p></footer>
 
   <div class="notification" id="notification"><span id="notifIcon">✅</span><span id="notifText"></span></div>
   <button id="backToTop" title="العودة للأعلى" style="position: fixed; bottom: 2rem; left: 2rem; background: var(--primary); color: var(--bg); border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: none; z-index: 999; font-size: 1.5rem; box-shadow: 0 5px 15px rgba(0,212,255,0.4);">↑</button>
@@ -1304,7 +1304,7 @@ body[data-lang="en"] .notification {
       </div>
       <button type="submit" id="authSubmitBtn" class="btn-primary" style="width: 100%; padding: 14px; font-weight: bold;">دخول</button>
     </form>
-    <p id="toggleAuthMode" style="text-align: center; margin-top: 20px; color: var(--text-muted);">ليس لديك حساب؟ <a href="signup.html" onclick="showAuthModal('signup'); return false;" style="color: var(--primary); text-decoration: none;">إنشاء حساب</a></p>
+    <p id="toggleAuthMode" style="text-align: center; margin-top: 20px; color: var(--text-muted);">ليس لديك حساب؟ <a href="/signup" onclick="showAuthModal('signup'); return false;" style="color: var(--primary); text-decoration: none;">إنشاء حساب</a></p>
   </div>
 </div>
 
@@ -1655,7 +1655,7 @@ function savePrompt() {
 }
 
 function sellPrompt() {
-  window.location.href = 'creators.html';
+  window.location.href = '/creators';
 }
 
 async function subscribeEmail() {
@@ -1796,7 +1796,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.products) {
         window.products.forEach(p => {
           if (p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query)) {
-            results.push({ title: p.name, desc: p.category, icon: p.emoji || '🛍️', link: `store.html?id=${p.id}` });
+            results.push({ title: p.name, desc: p.category, icon: p.emoji || '🛍️', link: `/store?id=${p.id}` });
           }
         });
       }
@@ -1849,7 +1849,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <script src="analytics.js?v=20261221c"></script>
   <script src="scripts/cpagrip-offers.js?v=20261221f" defer></script>
 
-<a href="store.html" class="sticky-mobile-cta" style="display:none;position:fixed;bottom:14px;inset-inline:14px;z-index:9999;text-align:center;padding:1rem;border-radius:999px;background:#6d28d9;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">🛒 استكشف المتجر · Explore the Store</a>
+<a href="/store" class="sticky-mobile-cta" style="display:none;position:fixed;bottom:14px;inset-inline:14px;z-index:9999;text-align:center;padding:1rem;border-radius:999px;background:#6d28d9;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">🛒 استكشف المتجر · Explore the Store</a>
 <style>@media (max-width:768px){.sticky-mobile-cta{display:block !important} body{padding-bottom:84px}}</style>
 
 <script src="mw-live-fixes.js?v=20261222b"></script></body>

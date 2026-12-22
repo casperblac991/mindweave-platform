@@ -95,7 +95,7 @@
 </head>
 <body>
   <nav>
-    <a href="index.html" class="logo"><span class="logo-icon">🧠</span>Mind<span>Weave</span></a>
+    <a href="/" class="logo"><span class="logo-icon">🧠</span>Mind<span>Weave</span></a>
     <div id="authButtons"></div>
   </nav>
 
@@ -240,7 +240,7 @@
       event.preventDefault();
       currentUser = await getCurrentUser();
       if (!currentUser) {
-        window.location.href = 'signup.html?next=creators.html';
+        window.location.href = '/signup?next=/creators';
         return;
       }
       if (!currentUser.email_confirmed_at) {

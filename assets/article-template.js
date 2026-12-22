@@ -285,7 +285,7 @@
       var content = document.getElementById('articleContent');
       if (content && id) {
         titleEl.textContent = L[lg].notFound;
-        content.innerHTML = '<div class="mw-not-found"><p>' + esc(L[lg].notFound) + '</p><p><a href="blog.html">' + esc(L[lg].backBlog) + '</a></p></div>';
+        content.innerHTML = '<div class="mw-not-found"><p>' + esc(L[lg].notFound) + '</p><p><a href="/blog">' + esc(L[lg].backBlog) + '</a></p></div>';
       }
       lastSignature = signature;
       return;

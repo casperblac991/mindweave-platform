@@ -76,14 +76,14 @@
 </head>
 <body>
   <nav>
-    <a class="logo" href="index.html"><span class="logo-mark">🧠</span>MindWeave</a>
-    <div class="nav-actions"><a class="nav-link" href="store.html">← العودة للمتجر</a><a class="cart-link" href="cart.html" aria-label="السلة">🛒 <span id="cartCount">0</span></a></div>
+    <a class="logo" href="/"><span class="logo-mark">🧠</span>MindWeave</a>
+    <div class="nav-actions"><a class="nav-link" href="/store">← العودة للمتجر</a><a class="cart-link" href="/cart" aria-label="السلة">🛒 <span id="cartCount">0</span></a></div>
   </nav>
   <main id="productPage"><h1>منتجات MindWeave الرقمية</h1>
         <article class="product-card"><h3>حزمة أوامر ChatGPT الاحترافية</h3><p>Professional ChatGPT Prompt Bundle</p><p><strong>$19.99</strong></p><p><a href="product.html?id=1">التفاصيل · Details</a></p></article>
         <article class="product-card"><h3>قالب Notion لإدارة المشاريع بالذكاء الاصطناعي</h3><p>AI Project Management Notion Template</p><p><strong>$29.99</strong></p><p><a href="product.html?id=2">التفاصيل · Details</a></p></article>
         <article class="product-card"><h3>دليل هندسة الأوامر (Prompt Engineering)</h3><p>Prompt Engineering Guide</p><p><strong>$14.99</strong></p><p><a href="product.html?id=3">التفاصيل · Details</a></p></article>
-<p><a href="store.html">كل المنتجات في المتجر</a></p></main>
+<p><a href="/store">كل المنتجات في المتجر</a></p></main>
   <script>
     let product;
     const lang = (()=>{const q=new URLSearchParams(location.search).get('lang');const v=['ar','en','es','fr'].includes(q)?q:(localStorage.getItem('mw_lang')||'ar');return ['ar','en','es','fr'].includes(v)?v:'ar';})();
@@ -122,7 +122,7 @@
       if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
       canon.href = 'https://mindweave.store/store';
       const main = document.querySelector('main');
-      if (main) main.innerHTML = '<section style="text-align:center;padding:3rem 1rem"><h1>المنتج غير موجود</h1><p>هذا الرابط لا يقابل منتجاً موجوداً.</p><p><a href="store.html" style="color:var(--primary);font-weight:700">كل المنتجات في المتجر</a></p></section>';
+      if (main) main.innerHTML = '<section style="text-align:center;padding:3rem 1rem"><h1>المنتج غير موجود</h1><p>هذا الرابط لا يقابل منتجاً موجوداً.</p><p><a href="/store" style="color:var(--primary);font-weight:700">كل المنتجات في المتجر</a></p></section>';
     }
     async function load() {
       const rawId = new URLSearchParams(location.search).get('id');
@@ -152,14 +152,14 @@
       productSchema.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'Product', name, description:desc, category:cat, brand:{ '@type':'Brand', name:'MindWeave' }, inLanguage:lang, offers:{ '@type':'Offer', url:canon.href, price:String(product.price || '').replace(/[^0-9.]/g,''), priceCurrency:'USD', availability:'https://schema.org/InStock' } });
       document.head.appendChild(productSchema);
       document.getElementById('productPage').innerHTML = `
-        <div class="breadcrumbs"><a href="store.html">المتجر</a> <span>›</span> ${safeName}</div>
+        <div class="breadcrumbs"><a href="/store">المتجر</a> <span>›</span> ${safeName}</div>
         <section class="product-hero">
           <div class="visual"><span class="visual-emoji">${safeEmoji}</span>${badge ? `<span class="badge">${safeBadge}</span>` : ''}</div>
           <div class="detail-card">
             <div class="category">${safeCategory}</div><h1>${safeName}</h1><p class="description">${safeDescription}</p>
             <div class="rating-row">${hasRating ? `<span class="stars" aria-label="تقييم ${escapeHtml(product.rating)} من 5">${stars}</span><strong>${escapeHtml(product.rating)}/5</strong>` : '<span class="sales">لا توجد تقييمات موثقة بعد</span>'}<span class="sales">${safeSales || 'لا توجد مبيعات مسجلة بعد'}</span></div>
             <div class="price-row"><span class="price">${money(product.price)}</span><span class="sales">منتج رقمي — وصول فوري بعد تفعيل الدفع</span></div>
-            <div class="actions"><button id="addBtn" class="btn btn-primary" type="button">أضف إلى السلة</button><a class="btn btn-secondary" href="prompt-lab.html?product=${product.id}">جرّبه في Prompt Lab</a></div>
+            <div class="actions"><button id="addBtn" class="btn btn-primary" type="button">أضف إلى السلة</button><a class="btn btn-secondary" href="/prompt-lab?product=${product.id}">جرّبه في Prompt Lab</a></div>
           </div>
         </section>
         <section class="section-grid"><article class="info-card"><h2>ماذا ستحصل عليه؟</h2><ul>${safeBenefits}</ul></article><article class="info-card"><h2>عينة من المنتج</h2><div class="sample-box">${safeSample}</div></article></section>
@@ -167,7 +167,7 @@
       document.getElementById('addBtn').addEventListener('click', addToCart);
       updateCart();
     }
-    load().catch(() => { document.getElementById('productPage').innerHTML = '<p>تعذر تحميل المنتج. <a href="store.html">العودة للمتجر</a></p>'; });
+    load().catch(() => { document.getElementById('productPage').innerHTML = '<p>تعذر تحميل المنتج. <a href="/store">العودة للمتجر</a></p>'; });
   </script>
   <script src="analytics.js?v=20261221c"></script>
   <script src="ai-assistant.js?v=20261221f"></script>

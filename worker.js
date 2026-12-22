@@ -246,6 +246,137 @@ async function favicon(req, env) {
   });
 }
 
+
+/* --- Indexing fix 2026-12-22 ---
+   Search Console showed indexed 1 / not indexed 12, sitemap "Couldn't
+   fetch" (last read 28 Oct, pre-Cloudflare), /mindweave/ + /mindweave/
+   index.html blocked by the old robots.txt, 9 discovered-not-indexed.
+   Causes fixed here, server-side so crawlers see them without JS:
+   1. www and http served duplicate 200s -> 301 to https://mindweave.store.
+   2. Legacy /mindweave/* (old subpath) 404/blocked -> 301 to /.
+   3. Internal .html URLs 307'd to clean paths while canonicals/sitemap
+      use clean paths -> 301 .html -> clean (article/product keep .html?id=
+      as their canonical form).
+   4. Static ?lang=en|es|fr pages listed in sitemap + hreflang but served
+      Arabic HTML canonicalising to the bare URL (hreflang alternates must
+      self-canonicalise, so Google ignored the claims and filed them as
+      duplicates). Now claimed languages get self-canonical, matching
+      hreflang set, html lang/dir, translated title/description/og:locale.
+      Unclaimed languages canonicalise to the Arabic original, no claim.
+   5. Utility pages get X-Robots-Tag: noindex (incl. /unsubscribe, which
+      had no meta robots). They stay crawlable so Google can see noindex.
+   6. /sitemap.xml and /robots.txt served with explicit content types. */
+const STATIC_PAGES = {
+  '/': { langs: ['ar', 'en', 'es', 'fr'],
+    title: { en: 'MindWeave | Weaving Minds with AI', es: 'MindWeave | Tejiendo mentes con IA', fr: 'MindWeave | Tisser les esprits avec l\u2019IA' },
+    desc: { en: 'MindWeave is an AI prompt and digital-products platform with a free Prompt Lab to test and improve prompts.', es: 'MindWeave es una plataforma de prompts de IA y productos digitales con un Prompt Lab gratuito para probar y mejorar prompts.', fr: 'MindWeave est une plateforme de prompts IA et de produits num\u00e9riques avec un Prompt Lab gratuit pour tester et am\u00e9liorer vos prompts.' } },
+  '/store': { langs: ['ar', 'en', 'es'],
+    title: { en: 'Store | MindWeave', es: 'Tienda | MindWeave' },
+    desc: { en: 'The MindWeave store for digital products and AI prompts.', es: 'La tienda de MindWeave de productos digitales y prompts de IA.' } },
+  '/library': { langs: ['ar', 'en', 'es'],
+    title: { en: 'Free Library | MindWeave', es: 'Biblioteca gratuita | MindWeave' },
+    desc: { en: 'Free resources and tools to help you on your AI journey.', es: 'Recursos y herramientas gratuitos para ayudarte en tu camino con la IA.' } },
+  '/prompt-lab': { langs: ['ar', 'en', 'es'],
+    title: { en: 'Prompt Lab | MindWeave', es: 'Prompt Lab | MindWeave' },
+    desc: { en: 'MindWeave Prompt Lab: design and improve AI prompts in Arabic, English or Spanish, with a locally saved draft and a copy-ready result.', es: 'Prompt Lab de MindWeave: dise\u00f1a y mejora prompts de IA en \u00e1rabe, ingl\u00e9s o espa\u00f1ol, con borrador guardado localmente y resultado listo para copiar.' } },
+  '/ai-tools-finder': { langs: ['ar', 'en'],
+    title: { en: 'Free AI Tools Finder | MindWeave' },
+    desc: { en: 'Pick your task, budget and skill level and get a short list of suitable AI tools with a ready-to-copy starter prompt.' } },
+  '/blog': { langs: ['ar', 'en', 'es', 'fr'],
+    title: { en: 'Blog | MindWeave', es: 'Blog | MindWeave', fr: 'Blog | MindWeave' },
+    desc: { en: 'The latest articles and tutorials from the world of AI.', es: 'Los \u00faltimos art\u00edculos y tutoriales del mundo de la IA.', fr: 'Les derniers articles et tutoriels du monde de l\u2019IA.' } },
+  '/contact': { langs: ['ar', 'en', 'es'],
+    title: { en: 'Contact Us | MindWeave', es: 'Cont\u00e1ctanos | MindWeave' },
+    desc: { en: 'Contact MindWeave about digital products, the library, Prompt Lab and the creators program. Never send passwords or payment details.', es: 'Contacta con MindWeave sobre productos digitales, la biblioteca, Prompt Lab y el programa de creadores. Nunca env\u00edes contrase\u00f1as ni datos de pago.' } },
+  '/faq': { langs: ['ar', 'en', 'es'],
+    title: { en: 'FAQ | MindWeave', es: 'Preguntas frecuentes | MindWeave' },
+    desc: { en: 'MindWeave FAQ about the platform, digital product delivery after purchase, and the creators program in preparation.', es: 'Preguntas frecuentes de MindWeave sobre la plataforma, la entrega de productos digitales tras la compra y el programa de creadores en preparaci\u00f3n.' } },
+  '/creators': { langs: ['ar'] },
+  '/free-starter': { langs: ['ar'] },
+  '/campaign-free-prompts': { langs: ['ar'] },
+  '/about': { langs: ['ar'] },
+  '/privacy': { langs: ['ar'] },
+  '/terms': { langs: ['ar'] },
+};
+const NOINDEX_PATHS = new Set(['/login', '/signup', '/cart', '/checkout',
+  '/dashboard', '/ai-ops', '/auth-callback', '/live_index', '/original-blog',
+  '/unsubscribe', '/404']);
+function redirect301(req, target) {
+  return new Response(null, {
+    status: 301,
+    headers: { Location: target, 'Cache-Control': 'public, max-age=86400' },
+  });
+}
+async function staticPage(req, env, path) {
+  const page = STATIC_PAGES[path];
+  const url = new URL(req.url);
+  const langParam = url.searchParams.get('lang');
+  const requested = ['ar', 'en', 'es', 'fr'].includes(langParam) ? langParam : 'ar';
+  const claimed = page.langs.includes(requested);
+  const lang = claimed ? requested : 'ar';
+  const html = await assetHtml(env, req, path);
+  if (!html) return env.ASSETS.fetch(req);
+  const base = 'https://mindweave.store' + path;
+  const langUrl = (l) => base + (l === 'ar' ? '' : '?lang=' + l);
+  const canonical = langUrl(lang);
+  let out = html;
+  if (lang !== 'ar' && page.title && page.title[lang]) {
+    out = out.replace(/<title>[^<]*<\/title>/, '<title>' + esc(page.title[lang]) + '</title>');
+    out = out.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + esc(page.title[lang]) + '$2');
+    out = out.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + esc(page.title[lang]) + '$2');
+  }
+  if (lang !== 'ar' && page.desc && page.desc[lang]) {
+    out = out.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(page.desc[lang]) + '$2');
+    out = out.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + esc(page.desc[lang]) + '$2');
+    out = out.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + esc(page.desc[lang]) + '$2');
+  }
+  if (/<link rel="canonical" href="[^"]*">/.test(out)) {
+    out = out.replace(/<link rel="canonical" href="[^"]*">/,
+      '<link rel="canonical" href="' + esc(canonical) + '">');
+  } else {
+    out = out.replace('</head>', '<link rel="canonical" href="' + esc(canonical) + '"></head>');
+  }
+  out = out.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*/g, '');
+  out = out.replace(/<meta property="og:locale(?::alternate)?" content="[^"]*">\s*/g, '');
+  out = out.replace(/<meta property="og:url" content="[^"]*">\s*/g, '');
+  const locales = { ar: 'ar_EG', en: 'en_US', es: 'es_ES', fr: 'fr_FR' };
+  let head = '<meta property="og:url" content="' + esc(canonical) + '">'
+    + '<meta property="og:locale" content="' + locales[lang] + '">';
+  if (page.langs.length > 1) {
+    head += page.langs.map((l) =>
+      '<link rel="alternate" hreflang="' + l + '" href="' + esc(langUrl(l)) + '">').join('')
+      + '<link rel="alternate" hreflang="x-default" href="' + esc(langUrl('ar')) + '">'
+      + page.langs.filter((l) => l !== lang).map((l) =>
+        '<meta property="og:locale:alternate" content="' + locales[l] + '">').join('');
+  }
+  out = out.replace('</head>', head + '</head>');
+  out = out.replace(/<html lang="[^"]*"( dir="[^"]*")?>/,
+    '<html lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">');
+  return new Response(req.method === 'HEAD' ? null : out, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'public, max-age=300',
+    },
+  });
+}
+async function noindexAsset(req, env) {
+  const r = await env.ASSETS.fetch(req);
+  const headers = new Headers(r.headers);
+  headers.set('X-Robots-Tag', 'noindex, follow');
+  return new Response(req.method === 'HEAD' ? null : r.body,
+    { status: r.status, headers });
+}
+async function typedAsset(req, env, contentType) {
+  const r = await env.ASSETS.fetch(req);
+  if (!r.ok) return r;
+  const headers = new Headers(r.headers);
+  headers.set('Content-Type', contentType);
+  headers.set('Cache-Control', 'public, max-age=3600');
+  return new Response(req.method === 'HEAD' ? null : r.body,
+    { status: 200, headers });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -266,6 +397,32 @@ export default {
       return json(req, { error: 'NOT_FOUND' }, 404);
     }
     if (req.method === 'GET' || req.method === 'HEAD') {
+      if (url.hostname === 'www.mindweave.store' || url.protocol === 'http:') {
+        return redirect301(req,
+          'https://mindweave.store' + url.pathname + url.search);
+      }
+      if (url.pathname === '/mindweave' || url.pathname.startsWith('/mindweave/')) {
+        return redirect301(req, 'https://mindweave.store/');
+      }
+      const htmlMatch = url.pathname.match(/^\/(?:([a-z0-9-]+)\/)?([a-z0-9-]+)\.html$/);
+      if (htmlMatch && htmlMatch[2] !== 'article' && htmlMatch[2] !== 'product') {
+        const clean = htmlMatch[2] === 'index' && !htmlMatch[1]
+          ? '/' : '/' + (htmlMatch[1] ? htmlMatch[1] + '/' : '') + htmlMatch[2];
+        return redirect301(req, 'https://mindweave.store' + clean + url.search);
+      }
+      if (url.pathname.length > 1 && url.pathname.endsWith('/')
+          && STATIC_PAGES[url.pathname.slice(0, -1)]) {
+        return redirect301(req,
+          'https://mindweave.store' + url.pathname.slice(0, -1) + url.search);
+      }
+      if (url.pathname === '/sitemap.xml') {
+        return typedAsset(req, env, 'application/xml; charset=utf-8');
+      }
+      if (url.pathname === '/robots.txt') {
+        return typedAsset(req, env, 'text/plain; charset=utf-8');
+      }
+      if (STATIC_PAGES[url.pathname]) return staticPage(req, env, url.pathname);
+      if (NOINDEX_PATHS.has(url.pathname)) return noindexAsset(req, env);
       if (url.pathname === '/favicon.ico') return favicon(req, env);
       if (url.pathname === '/article' || url.pathname === '/article.html') {
         return pageWithMeta('article', req, env);
