@@ -53,6 +53,8 @@
     .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
     .footer-links { list-style: none; margin-top: 1rem; }
     @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @media (max-width: 1200px) and (pointer: coarse), (max-width: 1200px) and (hover: none) { .blog-grid { grid-template-columns: 1fr !important; } .blog-title { font-size: 1.15rem; } }
+    body.touch-1col .blog-grid { grid-template-columns: 1fr !important; }
   </style>
 <link rel="stylesheet" href="assets/article-template.css?v=20261222a">
 <link rel="stylesheet" href="mw-live-fixes.css?v=20261221d"></head>
@@ -122,7 +124,9 @@
   </footer>
 
   <script>
-    let currentLang = localStorage.getItem('mw_lang') || 'ar';
+    let currentLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('mw_lang') || 'ar';
+    if (!['ar','en','es','fr'].includes(currentLang)) currentLang = 'ar';
+    if (('ontouchstart' in window || navigator.maxTouchPoints > 0) && window.innerWidth <= 1200) document.body.classList.add('touch-1col');
 
     async function loadBlog() {
       try {
@@ -145,7 +149,7 @@
                 <a href="article.html?id=ai-${b.id}" style="color:var(--primary);font-weight:700;text-decoration:none;margin-bottom:1rem">${({ar:'اقرأ المقال كاملاً ←',en:'Read the full article →',es:'Leer el artículo completo →',fr:'Lire l’article complet →'})[currentLang]||'Read the full article →'}</a>
                 <div class="blog-meta">
                   <span>📅 <time datetime="${b.publishedDate||''}">${b.publishedDate ? new Intl.DateTimeFormat({ar:'ar',en:'en-GB',es:'es-ES',fr:'fr-FR'}[currentLang]||'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(b.publishedDate+'T00:00:00Z')) : b.date}</time></span>
-                  <span>✍️ ${b.author}</span><span>⏱️ ${b.readTime||b.readingTime||Math.max(2,Math.round(String((b.content&&b.content.ar)||'').split(/\s+/).length/160))} ${({ar:'دقائق قراءة',en:'min read',es:'min de lectura',fr:'min de lecture'})[currentLang]||'min read'}</span>
+                  <span>✍️ ${({ar:'فريق MindWeave',en:'MindWeave Team',es:'Equipo MindWeave',fr:'Équipe MindWeave'})[currentLang]||'MindWeave Team'}</span><span>⏱️ ${b.readTime||b.readingTime||Math.max(2,Math.round(String((b.content&&b.content.ar)||'').split(/\s+/).length/160))} ${({ar:'دقائق قراءة',en:'min read',es:'min de lectura',fr:'min de lecture'})[currentLang]||'min read'}</span>
                 </div>
               </div>
             </div>
@@ -162,15 +166,28 @@
       document.getElementById('cartCount').textContent = cart.length;
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      loadBlog();
-      updateCartCount();
+    function applyBlogLang() {
       document.body.setAttribute('data-lang', currentLang);
       const searchText = {ar:['بحث في المقالات','ابحث بالعنوان…'],en:['Search articles','Search by title…'],es:['Buscar artículos','Buscar por título…'],fr:['Rechercher des articles','Rechercher par titre…']}[currentLang] || ['Search articles','Search by title…'];
       const sl = document.getElementById('blogSearchLabel'); if (sl) sl.textContent = searchText[0];
       const si = document.getElementById('blogSearch'); if (si) si.placeholder = searchText[1];
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    }
+    function setBlogLang(code) {
+      if (!['ar','en','es','fr'].includes(code) || code === currentLang) { applyBlogLang(); return; }
+      currentLang = code;
+      try { localStorage.setItem('mw_lang', code); } catch (e) {}
+      applyBlogLang();
+      loadBlog();
+    }
+    document.addEventListener('mw:languagechange', (e) => setBlogLang((e.detail && (e.detail.lang || e.detail.code)) || localStorage.getItem('mw_lang')));
+    window.addEventListener('storage', (e) => { if (e.key === 'mw_lang') setBlogLang(e.newValue); });
+    new MutationObserver(() => { const l = document.body.getAttribute('data-lang'); if (l && l !== currentLang) setBlogLang(l); }).observe(document.body, { attributes: true, attributeFilter: ['data-lang'] });
+    document.addEventListener('DOMContentLoaded', () => {
+      applyBlogLang();
+      loadBlog();
+      updateCartCount();
     });
   </script>
   <script src="ai-assistant.js?v=20261221f"></script>
