@@ -294,6 +294,7 @@ const STATIC_PAGES = {
   '/creators': { langs: ['ar'] },
   '/free-starter': { langs: ['ar'] },
   '/campaign-free-prompts': { langs: ['ar'] },
+  '/free-arabic-prompts': { langs: ['ar'] },
   '/about': { langs: ['ar'] },
   '/privacy': { langs: ['ar', 'en', 'es'],
     title: { en: 'Privacy Policy | MindWeave', es: 'Política de privacidad | MindWeave' },
