@@ -22,6 +22,8 @@
     'search',
     'newsletter_signup',
     'generate_lead',
+    'qualify_lead',
+    'lead_attempt',
     'product_click',
     'sign_up',
     'login',
@@ -78,7 +80,7 @@
     );
     if (existingGaScript) window.__mwGaConfigured = true;
     if (!window.__mwGaConfigured) {
-      window.gtag('config', MEASUREMENT_ID);
+      window.gtag('config', MEASUREMENT_ID, window.wnwGaConfig ? window.wnwGaConfig({}) : {});
       window.__mwGaConfigured = true;
     }
     if (!existingGaScript) {
@@ -153,7 +155,7 @@
         const consent = document.getElementById('newsletterConsent');
         if (/^\S+@\S+\.\S+$/.test(email) && (!consent || consent.checked)) {
           track('newsletter_signup', { page_type: pageType() });
-          track('generate_lead', { page_type: pageType(), lead_source: 'newsletter' });
+          track('lead_attempt', { page_type: pageType(), lead_source: 'newsletter' });
         }
       }
     });
@@ -167,7 +169,7 @@
       };
       if (eventByForm[id]) track(eventByForm[id], { page_type: pageType() });
       const leadForms = { leadForm: 'free_starter', campaignLeadForm: 'campaign_free_prompts', newsletterForm: 'newsletter' };
-      if (leadForms[id]) track('generate_lead', { page_type: pageType(), lead_source: leadForms[id] });
+      if (leadForms[id]) track('lead_attempt', { page_type: pageType(), lead_source: leadForms[id] });
     });
 
     const searchInput = document.getElementById('globalSearch');
