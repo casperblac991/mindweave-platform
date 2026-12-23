@@ -44,7 +44,7 @@
 
   function track(eventName, parameters = {}) {
     if (!ALLOWED_EVENTS.has(eventName) || typeof window.gtag !== 'function') return;
-    if (!analyticsConsented() && !window.__analyticsLoaded) return; // consent-gated: never queue events pre-consent
+    if (!analyticsConsented()) return; // strict: current consent only, even if GA was loaded earlier
     const attribution = window.__mwAttribution || {};
     const safeParameters = Object.fromEntries(
       Object.entries({ ...attribution, ...parameters }).filter(([, value]) => value !== undefined && value !== null && value !== '')
