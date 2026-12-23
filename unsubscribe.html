@@ -1,13 +1,43 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>إلغاء الاشتراك | Unsubscribe</title></head>
 <body style="font-family:system-ui;max-width:640px;margin:3rem auto;padding:1rem;text-align:center">
-<h1>إلغاء الاشتراك / Unsubscribe</h1>
-<p>أدخل بريدك لإلغاء اشتراكك من نشرات Weaver NEO MindWeave وFable للوالدين. Enter your email to unsubscribe. No account or login needed.</p>
-<form id="f"><input id="email" type="email" required autocomplete="email" placeholder="بريدك الإلكتروني / Your email" style="width:min(100%,420px);padding:.8rem">
-<button style="padding:.8rem 1.2rem;cursor:pointer">إلغاء الاشتراك / Unsubscribe</button><p id="m" role="status"></p></form>
+<h1 id="h">إلغاء الاشتراك / Unsubscribe</h1>
+<p id="intro"></p>
+<button id="confirm" type="button" hidden style="padding:.8rem 1.2rem;cursor:pointer"></button>
+<p id="m" role="status"></p>
+<p><a id="contact" href="/contact"></a></p>
 <script>
+/* Token-based unsubscribe (2026-12-23): the link in each email carries a
+   one-time random token (/unsubscribe?token=...). Knowing someone's email
+   address alone can no longer unsubscribe them, so there is no email form
+   here. Without a token we point to the contact page instead. */
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU';
-document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('m');
-try{const r=await fetch('https://mtirzcuntupkuavmjtcv.supabase.co/rest/v1/rpc/unsubscribe_from_newsletter',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_email:document.getElementById('email').value.trim().toLowerCase()})});
-if(!r.ok)throw 0;m.textContent='تم إلغاء الاشتراك ✅ Unsubscribed';e.target.reset();}
-catch(_){m.textContent='تعذر الإلغاء تلقائياً الآن؛ راسلنا من صفحة التواصل وسنحذف بريدك. Automatic unsubscribe is not active yet; contact us and we will remove your email.';}});
+const T={
+ar:{dir:'rtl',h:'إلغاء الاشتراك',withToken:'اضغط الزر لتأكيد إلغاء اشتراكك من نشرات Weaver NEO MindWeave وFable للوالدين. لا حاجة لحساب أو تسجيل دخول.',noToken:'لإلغاء الاشتراك، افتح رابط «إلغاء الاشتراك» الموجود أسفل أي بريد وصل إليك منا — الرابط يحمل رمزاً خاصاً ببريدك لحمايتك. إذا لم يصلك أي بريد، راسلنا من صفحة التواصل وسنحذف بريدك.',btn:'تأكيد إلغاء الاشتراك',working:'جارٍ الإلغاء…',done:'تم إلغاء الاشتراك ✅ لن تصلك نشراتنا بعد الآن.',invalid:'هذا الرابط غير صالح أو استُعمل من قبل. افتح رابط إلغاء الاشتراك من أحدث بريد، أو راسلنا من صفحة التواصل.',error:'تعذر الإلغاء تلقائياً الآن؛ راسلنا من صفحة التواصل وسنحذف بريدك.',contact:'صفحة التواصل'},
+en:{dir:'ltr',h:'Unsubscribe',withToken:'Press the button to confirm unsubscribing from Weaver NEO MindWeave and Fable parents newsletters. No account or login needed.',noToken:'To unsubscribe, open the “Unsubscribe” link at the bottom of any email we sent you — it carries a private token for your address, for your protection. If you never received an email, contact us and we will remove your address.',btn:'Confirm unsubscribe',working:'Unsubscribing…',done:'Unsubscribed ✅ You will no longer receive our newsletters.',invalid:'This link is invalid or was already used. Open the unsubscribe link from our latest email, or contact us.',error:'Automatic unsubscribe is not available right now; contact us and we will remove your email.',contact:'Contact page'},
+es:{dir:'ltr',h:'Cancelar suscripción',withToken:'Pulsa el botón para confirmar la cancelación de los boletines de Weaver NEO MindWeave y Fable para padres. Sin cuenta ni inicio de sesión.',noToken:'Para cancelar, abre el enlace «Cancelar suscripción» al final de cualquier correo que te hayamos enviado: lleva un token privado de tu dirección para protegerte. Si nunca recibiste un correo, contáctanos y eliminaremos tu dirección.',btn:'Confirmar cancelación',working:'Cancelando…',done:'Suscripción cancelada ✅ Ya no recibirás nuestros boletines.',invalid:'Este enlace no es válido o ya se usó. Abre el enlace del correo más reciente o contáctanos.',error:'La cancelación automática no está disponible ahora; contáctanos y eliminaremos tu correo.',contact:'Página de contacto'},
+fr:{dir:'ltr',h:'Se désinscrire',withToken:'Appuyez sur le bouton pour confirmer la désinscription des newsletters Weaver NEO MindWeave et Fable parents. Aucun compte ni connexion requis.',noToken:'Pour vous désinscrire, ouvrez le lien « Se désinscrire » en bas de tout e-mail que nous vous avons envoyé : il contient un jeton privé lié à votre adresse, pour votre protection. Si vous n’avez jamais reçu d’e-mail, contactez-nous et nous supprimerons votre adresse.',btn:'Confirmer la désinscription',working:'Désinscription…',done:'Désinscription confirmée ✅ Vous ne recevrez plus nos newsletters.',invalid:'Ce lien est invalide ou déjà utilisé. Ouvrez le lien du dernier e-mail ou contactez-nous.',error:'La désinscription automatique n’est pas disponible pour le moment ; contactez-nous et nous supprimerons votre e-mail.',contact:'Page de contact'}};
+let lang='ar';
+try{const q=new URLSearchParams(location.search).get('lang');const saved=localStorage.getItem('mw_lang');if(T[q])lang=q;else if(T[saved])lang=saved;}catch(e){}
+const t=T[lang];
+document.documentElement.lang=lang;document.documentElement.dir=t.dir;
+document.title=t.h+' | MindWeave';
+document.getElementById('h').textContent=t.h;
+document.getElementById('contact').textContent=t.contact;
+const token=new URLSearchParams(location.search).get('token')||'';
+const intro=document.getElementById('intro'),btn=document.getElementById('confirm'),m=document.getElementById('m');
+if(token.length>=32){
+  intro.textContent=t.withToken;btn.textContent=t.btn;btn.hidden=false;
+  btn.addEventListener('click',async()=>{
+    btn.disabled=true;m.textContent=t.working;
+    try{
+      const r=await fetch('https://mtirzcuntupkuavmjtcv.supabase.co/rest/v1/rpc/unsubscribe_with_token',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token})});
+      if(!r.ok)throw new Error('rpc');
+      const ok=await r.json();
+      if(ok===true){m.textContent=t.done;btn.hidden=true;intro.textContent='';}
+      else{m.textContent=t.invalid;btn.hidden=true;}
+    }catch(_){m.textContent=t.error;btn.disabled=false;}
+  });
+}else{
+  intro.textContent=t.noToken;
+}
 </script></body></html>

@@ -270,39 +270,168 @@ async function getCurrentUser() {
 // ============================================
 
 /**
+ * Newsletter retry queue (2026-12-23).
+ * A consented signup that cannot reach Supabase is stored on this device
+ * ONLY after the local write actually succeeds, then retried on page load
+ * and when connectivity returns: dedupe by email, cap 20, max 5 attempts
+ * with exponential backoff, removed only after the RPC succeeds (or after
+ * the attempt budget is exhausted). "queued" is never reported for an
+ * email that was not really saved.
+ */
+const MW_PENDING_KEY = 'mw_pending_subscribers';
+const MW_PENDING_CAP = 20;
+const MW_PENDING_MAX_ATTEMPTS = 5;
+let mwPendingProcessing = false;
+let mwPendingTimer = null;
+
+function mwNormalizeSource(source) {
+    return String(source || 'website').toLowerCase().replace(/[^a-z0-9_-]/g, '_').slice(0, 80) || 'website';
+}
+
+function mwReadPendingQueue() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(MW_PENDING_KEY) || '[]');
+        if (!Array.isArray(raw)) return [];
+        const seen = new Set();
+        const queue = [];
+        for (const item of raw) {
+            const email = String(item?.email || '').trim().toLowerCase();
+            if (!/^\S+@\S+\.\S+$/.test(email) || item?.consent !== true || seen.has(email)) continue;
+            seen.add(email);
+            queue.push({
+                email,
+                source: mwNormalizeSource(item.source),
+                consent: true,
+                date: item.date || new Date().toISOString(),
+                attempts: Math.min(Math.max(parseInt(item.attempts, 10) || 0, 0), MW_PENDING_MAX_ATTEMPTS),
+                nextRetryAt: Number(item.nextRetryAt) || 0
+            });
+            if (queue.length >= MW_PENDING_CAP) break;
+        }
+        return queue;
+    } catch (e) {
+        return [];
+    }
+}
+
+function mwWritePendingQueue(queue) {
+    try {
+        localStorage.setItem(MW_PENDING_KEY, JSON.stringify(queue.slice(0, MW_PENDING_CAP)));
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+/** Returns true only when the email is really stored in the local queue. */
+function mwEnqueuePendingSubscriber(email, source) {
+    const queue = mwReadPendingQueue();
+    const existing = queue.find(item => item.email === email);
+    if (existing) {
+        existing.source = mwNormalizeSource(source);
+        existing.attempts = 0;
+        existing.nextRetryAt = 0;
+        return mwWritePendingQueue(queue);
+    }
+    if (queue.length >= MW_PENDING_CAP) return false;
+    queue.push({
+        email,
+        source: mwNormalizeSource(source),
+        consent: true,
+        date: new Date().toISOString(),
+        attempts: 0,
+        nextRetryAt: 0
+    });
+    return mwWritePendingQueue(queue);
+}
+
+function mwRemovePendingSubscriber(email) {
+    const queue = mwReadPendingQueue().filter(item => item.email !== email);
+    mwWritePendingQueue(queue);
+}
+
+function mwSchedulePendingRetry() {
+    if (mwPendingTimer) { clearTimeout(mwPendingTimer); mwPendingTimer = null; }
+    const queue = mwReadPendingQueue().filter(item => item.attempts < MW_PENDING_MAX_ATTEMPTS);
+    if (!queue.length) return;
+    const nextAt = Math.min(...queue.map(item => item.nextRetryAt || 0));
+    const delay = Math.max(0, Math.min(nextAt - Date.now(), 30 * 60 * 1000));
+    mwPendingTimer = setTimeout(() => { mwProcessPendingSubscribers(); }, delay + 250);
+}
+
+async function mwSubscribeRpc(email, source) {
+    const { data, error } = await supabaseClient.rpc('subscribe_to_newsletter', {
+        p_email: email,
+        p_source: mwNormalizeSource(source),
+        p_consent: true
+    });
+    if (error) throw error;
+    return data;
+}
+
+/** Retry due queue items; delete each only after its RPC succeeds. */
+async function mwProcessPendingSubscribers() {
+    if (mwPendingProcessing) return;
+    mwPendingProcessing = true;
+    try {
+        let queue = mwReadPendingQueue();
+        const now = Date.now();
+        for (const item of [...queue]) {
+            if (item.attempts >= MW_PENDING_MAX_ATTEMPTS) continue;
+            if (item.nextRetryAt && item.nextRetryAt > now) continue;
+            try {
+                await mwSubscribeRpc(item.email, item.source);
+                queue = queue.filter(entry => entry.email !== item.email);
+            } catch (error) {
+                item.attempts += 1;
+                // 30s, 60s, 120s, 240s, then the attempt budget ends.
+                item.nextRetryAt = Date.now() + Math.min(30 * 1000 * Math.pow(2, item.attempts - 1), 30 * 60 * 1000);
+                if (item.attempts >= MW_PENDING_MAX_ATTEMPTS) {
+                    queue = queue.filter(entry => entry.email !== item.email);
+                }
+            }
+            mwWritePendingQueue(queue);
+        }
+        // Drop exhausted leftovers from older queue formats.
+        mwWritePendingQueue(queue.filter(item => item.attempts < MW_PENDING_MAX_ATTEMPTS));
+    } finally {
+        mwPendingProcessing = false;
+        mwSchedulePendingRetry();
+    }
+}
+
+if (typeof window !== 'undefined') {
+    window.addEventListener('online', () => { mwProcessPendingSubscribers(); });
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => { mwProcessPendingSubscribers(); });
+    } else {
+        mwProcessPendingSubscribers();
+    }
+}
+
+/**
  * Subscribe user to newsletter
  */
 async function subscribeToNewsletter(email, source = 'website', consent = false) {
     const normalizedEmail = String(email || '').trim().toLowerCase().replace(/\s+/g, '');
+    if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
+        return { success: false, message: 'يرجى إدخال بريد إلكتروني صحيح.' };
+    }
+    if (consent !== true) {
+        return { success: false, message: 'يرجى الموافقة على استلام رسائل النشرة أولاً.' };
+    }
     try {
-        if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
-            return { success: false, message: 'يرجى إدخال بريد إلكتروني صحيح.' };
-        }
-        if (consent !== true) {
-            return { success: false, message: 'يرجى الموافقة على استلام رسائل النشرة أولاً.' };
-        }
-
-        const { data, error } = await supabaseClient.rpc('subscribe_to_newsletter', {
-            p_email: normalizedEmail,
-            p_source: String(source || 'website').toLowerCase().replace(/[^a-z0-9_-]/g, '_').slice(0, 80) || 'website',
-            p_consent: true
-        });
-
-        if (error) {
-            console.error('Newsletter subscription error:', error.message);
-            // Keep a retry queue on this device instead of silently losing a consented lead.
-            const pending = JSON.parse(localStorage.getItem('mw_pending_subscribers') || '[]');
-            if (!pending.some(item => item.email === normalizedEmail)) {
-                pending.push({ email: normalizedEmail, source, consent: true, date: new Date().toISOString() });
-                localStorage.setItem('mw_pending_subscribers', JSON.stringify(pending));
-            }
-            return { success: false, queued: true, message: 'تعذر الاتصال بقاعدة البيانات؛ تم حفظ طلبك مؤقتاً وسيعاد إرساله لاحقاً.' };
-        }
-
+        const data = await mwSubscribeRpc(normalizedEmail, source);
+        mwRemovePendingSubscriber(normalizedEmail);
         return { success: true, message: 'شكراً! تم تسجيل بريدك الإلكتروني بنجاح.', email: data?.[0]?.email || normalizedEmail };
     } catch (error) {
-        console.error('Newsletter subscription error:', error);
-        return { success: false, message: 'تعذر حفظ البريد حالياً. حاول مرة أخرى.' };
+        console.error('Newsletter subscription error:', error?.message || error);
+        if (mwEnqueuePendingSubscriber(normalizedEmail, source)) {
+            mwSchedulePendingRetry();
+            return { success: false, queued: true, message: 'تعذر الاتصال بقاعدة البيانات؛ تم حفظ طلبك مؤقتاً وسيعاد إرساله لاحقاً.' };
+        }
+        // Local save failed too: say so honestly and let the form keep the email.
+        return { success: false, queued: false, message: 'تعذر حفظ البريد حالياً. حاول مرة أخرى.' };
     }
 }
 

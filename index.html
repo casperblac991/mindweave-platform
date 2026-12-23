@@ -1674,6 +1674,26 @@ function sellPrompt() {
   window.location.href = '/creators';
 }
 
+/* Fallback when supabase-auth.js has not loaded: really save the consented
+   email to the same retry queue (mw_pending_subscribers, dedupe, cap 20)
+   that supabase-auth.js drains on load/online. Returns false when the
+   local save fails so the form keeps the email and shows an honest error
+   instead of claiming it was queued. */
+function queuePendingLead(email, source) {
+  try {
+    const queue = JSON.parse(localStorage.getItem('mw_pending_subscribers') || '[]');
+    if (!Array.isArray(queue)) return false;
+    const existing = queue.find(item => item && item.email === email);
+    if (existing) { existing.source = source; existing.consent = true; existing.attempts = 0; existing.nextRetryAt = 0; }
+    else {
+      if (queue.length >= 20) return false;
+      queue.push({ email, source, consent: true, date: new Date().toISOString(), attempts: 0, nextRetryAt: 0 });
+    }
+    localStorage.setItem('mw_pending_subscribers', JSON.stringify(queue));
+    return true;
+  } catch (e) { return false; }
+}
+
 async function subscribeHeroLead(event) {
   event.preventDefault();
   const input = document.getElementById('heroLeadEmail');
@@ -1687,7 +1707,7 @@ async function subscribeHeroLead(event) {
   try {
     const result = typeof subscribeToNewsletter === 'function'
       ? await subscribeToNewsletter(email, 'homepage-hero-arabic-prompts', true)
-      : { success: false, queued: true };
+      : { success: false, queued: queuePendingLead(email, 'homepage-hero-arabic-prompts') };
     if (result.success) { status.textContent = M.success; input.value = ''; consent.checked = false; }
     else if (result.queued) { status.textContent = M.queued; input.value = ''; }
     else { status.textContent = M.error; }
@@ -1726,7 +1746,7 @@ async function subscribeEmail() {
   try {
     const result = typeof subscribeToNewsletter === 'function'
       ? await subscribeToNewsletter(email, 'homepage-new-year-gift', true)
-      : { success: false, queued: true };
+      : { success: false, queued: queuePendingLead(email, 'homepage-new-year-gift') };
 
     if (result.success) {
       showNotification('🎁', text.success); document.getElementById('newYearGift')?.removeAttribute('hidden');
