@@ -1,4 +1,7 @@
 /* Analytics consent — NO popup/banner on load.
+   Cloudflare Web Analytics is cookieless (no cookies, no fingerprinting,
+   aggregate counts only) and is injected automatically by Cloudflare at
+   the zone level — do NOT add a beacon snippet here (would double count).
    Google Analytics stays OFF (not loaded, no analytics cookies) until the
    visitor explicitly agrees via the small "Privacy settings" footer link.
    Rejecting is one click and never blocks content. */
@@ -59,9 +62,9 @@
     d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : isEs() ? 'Configuración de medición' : 'Analytics settings');
     d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + ((window.innerWidth <= 768 || (window.innerWidth <= 1200 && window.matchMedia('(pointer:coarse)').matches)) ? '156px' : '12px') + ';z-index:10002;max-height:calc(100dvh - 176px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
     d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : isEs() ? 'Medición de visitas (opcional)' : 'Visit measurement (optional)') + '</strong> ' +
-      (ar ? 'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم. بلا موافقة لا يُحمَّل القياس أبداً ولا تتأثر المنصة. '
-          : isEs() ? 'Usamos Google Analytics para contar visitas de forma agregada solo si aceptas. Sin consentimiento nunca se carga y el sitio funciona igual. '
-          : 'We use Google Analytics for aggregate visit counts only if you agree. Without consent it is never loaded and the site works the same. ') +
+      (ar ? 'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم، وبلا موافقة لا يُحمَّل أبداً. عدّاد Cloudflare Web Analytics يعمل بدون كوكيز وبدون تتبع فردي لأعداد مجمّعة فقط. الرفض لا يحجب أي محتوى. '
+          : isEs() ? 'Usamos Google Analytics para contar visitas de forma agregada solo si aceptas; sin consentimiento nunca se carga. Cloudflare Web Analytics cuenta visitas agregadas sin cookies ni seguimiento individual. Rechazar nunca bloquea el contenido. '
+          : 'We use Google Analytics for aggregate visit counts only if you agree; without consent it is never loaded. Cloudflare Web Analytics counts aggregate visits cookielessly, with no individual tracking. Refusing never blocks content. ') +
       '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">' +
       '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : isEs() ? 'Acepto' : 'I agree') + '</button>' +
       '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : isEs() ? 'No, gracias' : 'No thanks') + '</button></div>';
