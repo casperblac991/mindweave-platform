@@ -306,7 +306,7 @@ const STATIC_PAGES = {
 };
 const NOINDEX_PATHS = new Set(['/login', '/signup', '/cart', '/checkout',
   '/dashboard', '/ai-ops', '/auth-callback', '/live_index', '/original-blog',
-  '/unsubscribe', '/404']);
+  '/unsubscribe', '/confirm', '/404']);
 function redirect301(req, target) {
   return new Response(null, {
     status: 301,
