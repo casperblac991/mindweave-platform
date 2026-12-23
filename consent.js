@@ -95,10 +95,10 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || !window.__analyticsLoaded || typeof window.gtag !== 'function') return;
     var h = a.href || '';
-    var ev = /gumroad\.com\//i.test(h) ? 'purchase_click'
-      : (/free-sample/i.test(h) ? 'free_sample_click'
-      : (/paypal\.com/i.test(h) ? 'checkout_click' : null));
-    if (ev) window.gtag('event', ev, { link_url: h.slice(0, 120), page_path: location.pathname });
+    /* External purchase/checkout/sample clicks are measured once, in
+       analytics.js (purchase_click/product_click/begin_checkout/
+       free_sample_click/checkout_click). Firing them here too duplicated
+       every Gumroad/free-sample/PayPal click in GA4. */
     /* Internal CTA measurement without UTM: a UTM on a same-site link starts
        a new GA4 campaign session and overwrites the real acquisition source,
        so internal links carry data-cta and fire an event instead. */

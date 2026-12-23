@@ -15,6 +15,8 @@
     'purchase_click',
     'checkout_click',
     'free_sample_click',
+    'hero_cta_click',
+    'sample_copy',
     'affiliate_click',
     'generate_prompt',
     'copy_prompt',
@@ -42,6 +44,7 @@
 
   function track(eventName, parameters = {}) {
     if (!ALLOWED_EVENTS.has(eventName) || typeof window.gtag !== 'function') return;
+    if (!analyticsConsented() && !window.__analyticsLoaded) return; // consent-gated: never queue events pre-consent
     const attribution = window.__mwAttribution || {};
     const safeParameters = Object.fromEntries(
       Object.entries({ ...attribution, ...parameters }).filter(([, value]) => value !== undefined && value !== null && value !== '')
@@ -125,6 +128,14 @@
         track('add_to_cart', { item_id: cartMatch[1], page_type: pageType() });
       }
 
+      const cta = target.getAttribute('data-cta') || '';
+      if (cta.startsWith('hero:')) {
+        track('hero_cta_click', { cta: cta.slice(0, 80), page_type: pageType(), transport_type: 'beacon' });
+      }
+      const copyTarget = target.getAttribute('data-copy');
+      if (copyTarget) {
+        track('sample_copy', { content_type: 'free_arabic_sample', prompt_id: copyTarget.slice(0, 40), page_type: pageType() });
+      }
       const href = target.getAttribute('href') || '';
       const linkUrl = href.slice(0, MAX_VALUE_LENGTH);
       if (/gumroad\.com\//i.test(href)) {
@@ -155,7 +166,8 @@
         const email = document.getElementById('emailInput')?.value.trim() || '';
         const consent = document.getElementById('newsletterConsent');
         if (/^\S+@\S+\.\S+$/.test(email) && (!consent || consent.checked)) {
-          track('newsletter_signup', { page_type: pageType() });
+          // Attempt only. generate_lead/qualify_lead fire after the server
+          // stores the consented signup (consent.js fetch wrapper).
           track('lead_attempt', { page_type: pageType(), lead_source: 'newsletter' });
         }
       }
@@ -169,7 +181,9 @@
         creatorApplicationForm: 'creator_application_submit'
       };
       if (eventByForm[id]) track(eventByForm[id], { page_type: pageType() });
-      const leadForms = { leadForm: 'free_starter', campaignLeadForm: 'campaign_free_prompts', newsletterForm: 'newsletter' };
+      const leadForms = { campaignLeadForm: 'campaign_free_prompts', newsletterForm: 'newsletter', heroLeadForm: 'homepage_hero_arabic_prompts' };
+      // leadForm id is shared by /free-starter and /free-arabic-prompts: tag by page.
+      if (id === 'leadForm') track('lead_attempt', { page_type: pageType(), lead_source: pageType() });
       if (leadForms[id]) track('lead_attempt', { page_type: pageType(), lead_source: leadForms[id] });
     });
 
