@@ -1115,12 +1115,12 @@ body[data-lang="en"] .notification {
       <div style="flex:1 1 220px;max-width:320px;border:1px solid rgba(0,212,255,.3);border-radius:16px;padding:1.2rem"><h3>٣ · الدليل المدفوع</h3><p>AI Guide — دليل عملي بالإنجليزية عن الذكاء الاصطناعي · $7.49 · الدفع والتسليم عبر Gumroad</p><a class="btn-primary" href="https://casperblac.gumroad.com/l/gvhffz?utm_source=mindweave&utm_medium=website&utm_campaign=hero_ai_guide" target="_blank" rel="noopener" data-offer="ai-guide">اشترِ من Gumroad — $7.49</a></div>
     </div>
     <form id="heroLeadForm" style="max-width:560px;margin:1.4rem auto 0;text-align:start">
-      <label for="heroLeadEmail" style="font-weight:700">تريد أوامر وموارد عربية جديدة؟ (اختياري، بلا حساب)</label>
+      <label for="heroLeadEmail" style="font-weight:700" data-i18n="lead.label">تريد أوامر وموارد عربية جديدة؟ (اختياري، بلا حساب)</label>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem">
-        <input id="heroLeadEmail" type="email" autocomplete="email" inputmode="email" placeholder="بريدك الإلكتروني (اختياري)" style="flex:1 1 220px;min-height:48px;border-radius:12px;padding:.7rem 1rem;font:inherit">
-        <button type="submit" class="btn-primary" style="min-height:48px">أرسل لي الموارد</button>
+        <input id="heroLeadEmail" type="email" autocomplete="email" inputmode="email" data-i18n-placeholder="lead.placeholder" placeholder="بريدك الإلكتروني (اختياري)" style="flex:1 1 220px;min-height:48px;border-radius:12px;padding:.7rem 1rem;font:inherit">
+        <button type="submit" class="btn-primary" style="min-height:48px" data-i18n="lead.button">أرسل لي الموارد</button>
       </div>
-      <label style="display:flex;gap:.55rem;align-items:flex-start;margin-top:.7rem;font-size:.85rem;cursor:pointer"><input id="heroLeadConsent" type="checkbox" style="margin-top:.3rem"> <span>أوافق على استلام موارد وعروض MindWeave بالبريد، ويمكنني <a href="/unsubscribe">إلغاء الاشتراك</a> في أي وقت. هذا ليس تسجيل دخول ولا ينشئ حساباً.</span></label>
+      <label style="display:flex;gap:.55rem;align-items:flex-start;margin-top:.7rem;font-size:.85rem;cursor:pointer"><input id="heroLeadConsent" type="checkbox" style="margin-top:.3rem"> <span><span data-i18n="lead.consentPre">أوافق على استلام موارد وعروض MindWeave بالبريد، ويمكنني </span><a href="/unsubscribe" data-i18n="lead.unsubscribe">إلغاء الاشتراك</a><span data-i18n="lead.consentPost"> في أي وقت. هذا ليس تسجيل دخول ولا ينشئ حساباً.</span></span></label>
       <p id="heroLeadStatus" role="status" style="margin:.6rem 0 0;font-size:.9rem"></p>
     </form>
     <p style="margin-top:1rem;font-size:.85rem;opacity:.75">بقية الكتب والمنتجات وعروض الشركاء أسفل الصفحة؛ عروض الشركاء خارجية وقد تدفع عمولة للموقع عند إكمال إجراء مؤهل — راجع شروط كل عرض قبل المتابعة.</p>
@@ -1339,6 +1339,7 @@ const translations = {
     features: { badge: "✨ لماذا MindWeave؟", title: "ميزات عملية في مكان واحد", new: "جديد", feature1: "Prompt Lab", feature3: "برنامج المبدعين", feature5: "منتجات حقيقية", desc1: "اختبر وولّد أوامر احترافية مجاناً قبل الشراء", desc3: "بيع أوامرك وقوالبك وبرنامج المبدعين قيد الإعداد — تُحدد العمولة كتابةً قبل أي بيع", desc5: "منتجات رقمية تُسلَّم بعد إتمام الشراء وفق تفاصيل كل منتج" },
     creator: { badge: "💰 برنامج المبدعين", title1: "حوّل إبداعك", title2: "إلى دخل", desc: "انضم إلى مجتمع المبدعين في MindWeave — بيع أوامرك، قوالبك، وأدواتك الرقمية والعمولة تُحدد في اتفاق مكتوب قبل الإطلاق.", stat1: "عمولة المبدع", stat2: "مبدع نشط", cta: "انضم كمبدع →", step1: "سجّل حساب مجاناً", step1Desc: "أنشئ حساب مبدع في أقل من دقيقة", step2: "ارفع منتجك الرقمي", step2Desc: "أوامر AI، قوالب، كتب إلكترونية", step3: "ابدأ الكسب", step3Desc: "لا بيع ولا عمولة قبل اتفاق مكتوب وإطلاق رسمي" },
     cta: { title: "هدية رأس السنة: 10 أوامر مجانية", desc: "اشترك اختيارياً في النشرة وافتح فوراً هنا 10 أوامر ChatGPT مختارة + عيّنة قصة وألغاز للأطفال هدية", button: "افتح الهدية →", consent: "أوافق على استلام رسائل النشرة والعروض من MindWeave، ويمكنني إلغاء الاشتراك في أي وقت.", placeholder: "بريدك الإلكتروني..." },
+    lead: { label: 'تريد أوامر وموارد عربية جديدة؟ (اختياري، بلا حساب)', placeholder: 'بريدك الإلكتروني (اختياري)', button: 'أرسل لي الموارد', consentPre: 'أوافق على استلام موارد وعروض MindWeave بالبريد، ويمكنني ', unsubscribe: 'إلغاء الاشتراك', consentPost: ' في أي وقت. هذا ليس تسجيل دخول ولا ينشئ حساباً.' },
     footer: { desc: "منصة عربية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، والكتب الإلكترونية.", platform: "المنصة", support: "الدعم", legal: "قانوني", about: "من نحن", contact: "تواصل معنا", faq: "الأسئلة الشائعة", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", copyright: "© 2026 MindWeave — منصة عربية للذكاء الاصطناعي 🧠" }
   },
   en: {
@@ -1353,6 +1354,7 @@ const translations = {
     features: { badge: "✨ Why MindWeave?", title: "Practical Features in One Place", new: "New", feature1: "Prompt Lab", feature3: "Creator Program", feature5: "Real Products", desc1: "Test and generate professional prompts for free before buying", desc3: "Sell your prompts and templates. The creator program is in preparation — commission is set in writing before any sale", desc5: "Digital products delivered after checkout, as described on each product page" },
     creator: { badge: "💰 Creator Program", title1: "Turn Creativity", title2: "Into Income", desc: "Join the MindWeave creator community — sell your prompts, templates, and digital tools. Commission is set in a written agreement before launch.", stat1: "Creator Commission", stat2: "Active Creators", cta: "Join as Creator →", step1: "Create Free Account", step1Desc: "Sign up as a creator in under a minute", step2: "Upload Your Product", step2Desc: "AI prompts, templates, e-books", step3: "Start Earning", step3Desc: "No sale or commission before a written agreement and official launch" },
     cta: { title: "New Year Gift: 10 Free Prompts", desc: "Optionally subscribe and instantly open 10 curated ChatGPT prompts plus a free kids story + puzzle sample here", button: "Open my gift →", consent: "I agree to receive MindWeave newsletter messages and offers; unsubscribe anytime.", placeholder: "Your email..." },
+    lead: { label: 'Want new Arabic prompts and resources? (optional, no account)', placeholder: 'Your email (optional)', button: 'Send me the resources', consentPre: 'I agree to receive MindWeave resources and offers by email, and I can ', unsubscribe: 'unsubscribe', consentPost: ' anytime. This is not a login and creates no account.' },
     footer: { desc: "A comprehensive Arabic platform for AI prompts, digital templates, and e-books.", platform: "Platform", support: "Support", legal: "Legal", about: "About", contact: "Contact", faq: "FAQ", privacy: "Privacy Policy", terms: "Terms of Service", copyright: "© 2026 MindWeave — Arabic AI Platform 🧠" }
   },
   es: {
@@ -1367,6 +1369,7 @@ const translations = {
     features: { badge: "✨ ¿Por qué MindWeave?", title: "Características Prácticas", new: "Nuevo", feature1: "Prompt Lab", feature3: "Programa de Creadores", feature5: "Productos Reales", desc1: "Prueba y genera prompts profesionales gratis", desc3: "Vende tus prompts y plantillas. El programa de creadores está en preparación: la comisión se fija por escrito antes de cualquier venta", desc5: "Productos digitales entregados tras la compra, según cada página de producto" },
     creator: { badge: "💰 Programa de Creadores", title1: "Convierte Creatividad", title2: "en Ingresos", desc: "Únete a la comunidad de creadores de MindWeave: vende tus prompts, plantillas y herramientas digitales. La comisión se fija en un acuerdo escrito antes del lanzamiento.", stat1: "Comisión", stat2: "Creadores Activos", cta: "Únete como Creador →", step1: "Crea Cuenta Gratis", step1Desc: "Regístrate como creador en menos de un minuto", step2: "Sube tu Producto", step2Desc: "Prompts IA, plantillas, libros", step3: "Comienza a Ganar", step3Desc: "Sin venta ni comisión antes de un acuerdo escrito y el lanzamiento oficial" },
     cta: { title: "Obtén 10 Prompts Gratis", desc: "Suscríbete a nuestro boletín y obtén instantáneamente prompts ChatGPT seleccionados gratis", button: "Obtener →", consent: "Acepto recibir mensajes y novedades del boletín de MindWeave.", placeholder: "Tu correo electrónico..." },
+    lead: { label: '¿Quieres nuevos prompts y recursos en árabe? (opcional, sin cuenta)', placeholder: 'Tu correo electrónico (opcional)', button: 'Envíame los recursos', consentPre: 'Acepto recibir recursos y ofertas de MindWeave por correo, y puedo ', unsubscribe: 'cancelar la suscripción', consentPost: ' en cualquier momento. Esto no es un inicio de sesión ni crea una cuenta.' },
     footer: { desc: "Plataforma árabe integral para prompts de IA, plantillas digitales y libros electrónicos.", platform: "Plataforma", support: "Soporte", legal: "Legal", about: "Nosotros", contact: "Contacto", faq: "FAQ", privacy: "Política de Privacidad", terms: "Términos de Servicio", copyright: "© 2026 MindWeave — Plataforma Árabe de IA 🧠" }
   },
   fr: {
@@ -1381,6 +1384,7 @@ const translations = {
     features: { badge: "✨ Pourquoi MindWeave?", title: "Fonctionnalités Pratiques", new: "Nouveau", feature1: "Prompt Lab", feature3: "Programme Créateurs", feature5: "Produits Réels", desc1: "Testez et générez des prompts professionnels gratuitement", desc3: "Vendez vos prompts et templates. Le programme créateurs est en préparation — la commission est fixée par écrit avant toute vente", desc5: "Produits numériques livrés après l'achat, selon chaque page produit" },
     creator: { badge: "💰 Programme Créateurs", title1: "Transformez la Créativité", title2: "en Revenus", desc: "Rejoignez la communauté de créateurs MindWeave — vendez vos prompts, templates et outils numériques. La commission est fixée par écrit avant le lancement.", stat1: "Commission", stat2: "Créateurs Actifs", cta: "Rejoindre comme Créateur →", step1: "Créez un Compte Gratuit", step1Desc: "Inscrivez-vous comme créateur en moins d'une minute", step2: "Téléchargez Votre Produit", step2Desc: "Prompts IA, templates, livres", step3: "Commencez à Gagner", step3Desc: "Aucune vente ni commission avant un accord écrit et le lancement officiel" },
     cta: { title: "Cadeau du Nouvel An : 10 prompts gratuits", desc: "Abonnez-vous facultativement et ouvrez ici 10 prompts ChatGPT et un échantillon gratuit d’histoire et d’énigmes pour enfants", button: "Ouvrir mon cadeau →", consent: "J’accepte de recevoir la newsletter et les offres de MindWeave ; désinscription à tout moment.", placeholder: "Votre e-mail..." },
+    lead: { label: 'Vous voulez de nouveaux prompts et ressources en arabe ? (facultatif, sans compte)', placeholder: 'Votre e-mail (facultatif)', button: 'Envoyez-moi les ressources', consentPre: 'J’accepte de recevoir les ressources et offres de MindWeave par e-mail, et je peux me ', unsubscribe: 'désinscrire', consentPost: ' à tout moment. Ce n’est pas une connexion et cela ne crée aucun compte.' },
     footer: { desc: "Plateforme arabe complète pour les prompts IA, templates numériques et livres électroniques.", platform: "Plateforme", support: "Support", legal: "Juridique", about: "À propos", contact: "Contact", faq: "FAQ", privacy: "Politique de Confidentialité", terms: "Conditions d'Utilisation", copyright: "© 2026 MindWeave — Plateforme Arabe d'IA 🧠" }
   }
 };
@@ -1676,17 +1680,18 @@ async function subscribeHeroLead(event) {
   const consent = document.getElementById('heroLeadConsent');
   const status = document.getElementById('heroLeadStatus');
   const email = input?.value.trim().toLowerCase();
-  if (!email || !/^\S+@\S+\.\S+$/.test(email)) { status.textContent = 'يرجى إدخال بريد إلكتروني صحيح — أو ابدأ بالعينة المجانية دون بريد.'; input?.focus(); return; }
-  if (!consent?.checked) { status.textContent = 'يرجى الموافقة على استلام الموارد أولاً.'; consent?.focus(); return; }
-  status.textContent = 'جارٍ الحفظ…';
+  const M = { ar:{invalid:'يرجى إدخال بريد إلكتروني صحيح — أو ابدأ بالعينة المجانية دون بريد.',consent:'يرجى الموافقة على استلام الموارد أولاً.',saving:'جارٍ الحفظ…',success:'✅ تم التسجيل. سنرسل لك موارد عربية عملية جديدة — إلغاء الاشتراك في أي وقت.',queued:'⏳ حُفظ بريدك مؤقتاً وسيعاد إرساله عند عودة الاتصال.',error:'❌ حدث خطأ، يرجى المحاولة لاحقاً.'}, en:{invalid:'Please enter a valid email — or start with the free sample, no email needed.',consent:'Please agree to receive the resources first.',saving:'Saving…',success:'✅ Subscribed. We will send new practical Arabic resources — unsubscribe anytime.',queued:'⏳ Your email was saved temporarily and will be retried.',error:'❌ Something went wrong, please try again.'}, es:{invalid:'Introduce un correo válido, o empieza con la muestra gratuita sin correo.',consent:'Primero acepta recibir los recursos.',saving:'Guardando…',success:'✅ Suscripción registrada. Te enviaremos recursos prácticos en árabe; cancela cuando quieras.',queued:'⏳ Tu correo se guardó temporalmente y se reintentará.',error:'❌ Ocurrió un error, inténtalo de nuevo.'}, fr:{invalid:'Veuillez saisir un e-mail valide, ou commencez par l’échantillon gratuit sans e-mail.',consent:'Veuillez d’abord accepter de recevoir les ressources.',saving:'Enregistrement…',success:'✅ Inscription enregistrée. Nous vous enverrons des ressources pratiques en arabe ; désinscription à tout moment.',queued:'⏳ Votre e-mail a été enregistré temporairement et sera réessayé.',error:'❌ Une erreur est survenue, réessayez.'} }[currentLang] || {};
+  if (!email || !/^\S+@\S+\.\S+$/.test(email)) { status.textContent = M.invalid; input?.focus(); return; }
+  if (!consent?.checked) { status.textContent = M.consent; consent?.focus(); return; }
+  status.textContent = M.saving;
   try {
     const result = typeof subscribeToNewsletter === 'function'
       ? await subscribeToNewsletter(email, 'homepage-hero-arabic-prompts', true)
       : { success: false, queued: true };
-    if (result.success) { status.textContent = '✅ تم التسجيل. سنرسل لك موارد عربية عملية جديدة — إلغاء الاشتراك في أي وقت.'; input.value = ''; consent.checked = false; }
-    else if (result.queued) { status.textContent = '⏳ حُفظ بريدك مؤقتاً وسيعاد إرساله عند عودة الاتصال.'; input.value = ''; }
-    else { status.textContent = '❌ حدث خطأ، يرجى المحاولة لاحقاً.'; }
-  } catch (e) { status.textContent = '❌ حدث خطأ، يرجى المحاولة لاحقاً.'; }
+    if (result.success) { status.textContent = M.success; input.value = ''; consent.checked = false; }
+    else if (result.queued) { status.textContent = M.queued; input.value = ''; }
+    else { status.textContent = M.error; }
+  } catch (e) { status.textContent = M.error; }
 }
 document.getElementById('heroLeadForm')?.addEventListener('submit', subscribeHeroLead);
 
