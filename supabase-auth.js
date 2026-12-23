@@ -274,7 +274,8 @@ async function getCurrentUser() {
  * A consented signup that cannot reach Supabase is stored on this device
  * ONLY after the local write actually succeeds, then retried on page load
  * and when connectivity returns: dedupe by email, cap 20, max 5 attempts
- * with exponential backoff, removed only after the RPC succeeds (or after
+ * with exponential backoff, removed only after the RPC succeeds and the
+ * confirmation email is sent (or the address is already confirmed, or
  * the attempt budget is exhausted). "queued" is never reported for an
  * email that was not really saved.
  */
@@ -369,7 +370,23 @@ async function mwSubscribeRpc(email, source) {
     return data;
 }
 
-/** Retry due queue items; delete each only after its RPC succeeds. */
+/** Ask the Edge Function to email the double opt-in confirmation link. */
+async function mwRequestConfirmation(email) {
+    try {
+        const pageLang = (document.documentElement.lang || 'ar').slice(0, 2);
+        const confRes = await fetch('https://mtirzcuntupkuavmjtcv.supabase.co/functions/v1/request-confirmation', {
+            method: 'POST',
+            headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, lang: pageLang === 'ar' ? 'ar' : 'en' })
+        });
+        const confJson = await confRes.json().catch(() => ({}));
+        return confJson.sent === true;
+    } catch (e) { return false; }
+}
+
+/** Retry due queue items; delete each only after its RPC succeeds AND,
+ *  for a pending subscriber, the confirmation email was really sent
+ *  (or the address was already confirmed). Otherwise keep it queued. */
 async function mwProcessPendingSubscribers() {
     if (mwPendingProcessing) return;
     mwPendingProcessing = true;
@@ -380,12 +397,21 @@ async function mwProcessPendingSubscribers() {
             if (item.attempts >= MW_PENDING_MAX_ATTEMPTS) continue;
             if (item.nextRetryAt && item.nextRetryAt > now) continue;
             try {
-                await mwSubscribeRpc(item.email, item.source);
+                const data = await mwSubscribeRpc(item.email, item.source);
+                if (data?.[0]?.status !== 'confirmed' && !(await mwRequestConfirmation(item.email))) {
+                    const err = new Error('confirmation email not sent yet');
+                    err.confirmationPending = true;
+                    throw err;
+                }
                 queue = queue.filter(entry => entry.email !== item.email);
             } catch (error) {
                 item.attempts += 1;
-                // 30s, 60s, 120s, 240s, then the attempt budget ends.
-                item.nextRetryAt = Date.now() + Math.min(30 * 1000 * Math.pow(2, item.attempts - 1), 30 * 60 * 1000);
+                // Confirmation emails are rate-limited to one per address
+                // per 10 minutes, so wait past that window before retrying.
+                // Other failures: 30s, 60s, 120s, 240s, then budget ends.
+                item.nextRetryAt = Date.now() + (error?.confirmationPending
+                    ? 11 * 60 * 1000
+                    : Math.min(30 * 1000 * Math.pow(2, item.attempts - 1), 30 * 60 * 1000));
                 if (item.attempts >= MW_PENDING_MAX_ATTEMPTS) {
                     queue = queue.filter(entry => entry.email !== item.email);
                 }
@@ -423,18 +449,9 @@ async function subscribeToNewsletter(email, source = 'website', consent = false)
     try {
         const data = await mwSubscribeRpc(normalizedEmail, source);
         mwRemovePendingSubscriber(normalizedEmail);
-        let confirmationSent = false;
-        try {
-            const pageLang = (document.documentElement.lang || 'ar').slice(0, 2);
-            const confRes = await fetch('https://mtirzcuntupkuavmjtcv.supabase.co/functions/v1/request-confirmation', {
-                method: 'POST',
-                headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: normalizedEmail, lang: pageLang === 'ar' ? 'ar' : 'en' })
-            });
-            const confJson = await confRes.json().catch(() => ({}));
-            confirmationSent = confJson.sent === true;
-        } catch (e) { confirmationSent = false; }
-        return { success: true, confirmationSent, message: confirmationSent ? '✅ تم حفظ بريدك. تحقق من بريدك واضغط رابط التأكيد لتفعيل الاشتراك (صالح 48 ساعة).' : '✅ تم حفظ بريدك كاشتراك معلّق، لكن تعذر إرسال بريد التأكيد الآن. حاول الاشتراك مرة أخرى بعد قليل لإعادة إرساله.', email: data?.[0]?.email || normalizedEmail };
+        const alreadyConfirmed = data?.[0]?.status === 'confirmed';
+        const confirmationSent = alreadyConfirmed ? false : await mwRequestConfirmation(normalizedEmail);
+        return { success: true, confirmationSent, alreadyConfirmed, message: alreadyConfirmed ? '✅ بريدك مؤكَّد واشتراكك مفعّل أصلاً.' : confirmationSent ? '✅ تم حفظ بريدك. تحقق من بريدك واضغط رابط التأكيد لتفعيل الاشتراك (صالح 48 ساعة).' : '✅ تم حفظ بريدك كاشتراك معلّق، لكن تعذر إرسال بريد التأكيد الآن. حاول الاشتراك مرة أخرى بعد قليل لإعادة إرساله.', email: data?.[0]?.email || normalizedEmail };
     } catch (error) {
         console.error('Newsletter subscription error:', error?.message || error);
         if (mwEnqueuePendingSubscriber(normalizedEmail, source)) {
