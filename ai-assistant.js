@@ -19,7 +19,7 @@
     ar: ['شنو العروض المجانية؟', 'كيفاش نشري وشنو الأسعار؟', 'بغيت نتعلم هندسة الأوامر، منين نبدا؟'],
     en: ['What are the free offers?', 'How do I buy and what are the prices?', 'How do I start learning prompt engineering?'],
     es: ['¿Cuáles son las ofertas gratuitas?', '¿Cómo compro y cuáles son los precios?', '¿Cómo empiezo a aprender ingeniería de prompts?'],
-    fr: ['What are the free offers?', 'How do I buy and what are the prices?', 'How do I start learning prompt engineering?'],
+    fr: ['Quelles sont les offres gratuites ?', 'Comment acheter et quels sont les prix ?', 'Comment débuter en ingénierie de prompts ?'],
   };
   const storageKey = () => `mindweave-ai-chat-v1-${language}`;
   let history = [];
@@ -116,12 +116,20 @@
       // Client-side fallback: the bot always answers, even offline or when
       // the server AI is not configured.
       const local = window.MW_CONFIG && window.MW_CONFIG.localAssistantAnswer;
-      const answer = local ? local(question, language)
+      const localNote = {
+        ar: 'ملاحظة: هذا رد محلي احتياطي من متصفحك، ماشي ذكاء اصطناعي حقيقي — المساعد الذكي غير متاح الآن.\n\n',
+        en: 'Note: this is a local fallback reply from your browser, not real AI — the AI assistant is unavailable right now.\n\n',
+        es: 'Nota: esta es una respuesta local de reserva de tu navegador, no IA real: el asistente de IA no está disponible ahora.\n\n',
+        fr: 'Note : ceci est une réponse locale de secours de votre navigateur, pas une vraie IA — l’assistant IA est indisponible pour le moment.\n\n',
+      }[language] || '';
+      const answer = localNote + (local ? local(question, language)
         : (language === 'ar'
           ? 'أقدر أوجهك داخل MindWeave: المتجر store.html، المكتبة المجانية library.html، Prompt Lab في prompt-lab.html، والمدونة blog.html.'
           : language === 'es'
           ? 'Puedo orientarte en MindWeave: tienda store.html, biblioteca gratuita library.html, Prompt Lab en prompt-lab.html y blog blog.html.'
-          : 'I can point you around MindWeave: store.html, library.html, prompt-lab.html, and blog.html.');
+          : language === 'fr'
+          ? 'Je peux vous orienter dans MindWeave : boutique store.html, bibliothèque gratuite library.html, Prompt Lab sur prompt-lab.html et blog blog.html.'
+          : 'I can point you around MindWeave: store.html, library.html, prompt-lab.html, and blog.html.'));
       pending.remove();
       history.push({ role: 'assistant', content: answer });
       saveHistory();

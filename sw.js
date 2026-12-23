@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mindweave-v9';
+const CACHE_NAME = 'mindweave-v10';
 const ASSETS = [
   '/',
   '/index.html',
