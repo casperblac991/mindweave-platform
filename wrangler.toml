@@ -17,6 +17,11 @@ name = "mindweave-platform-preview"
 main = "worker.js"
 compatibility_date = "2025-01-01"
 
+# Rebuild dist/ from root sources on every `wrangler deploy` so a stale
+# local dist/ can never publish old pages (e.g. pre-token unsubscribe).
+[build]
+command = "node scripts/build-preview.js"
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"

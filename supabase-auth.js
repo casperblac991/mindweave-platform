@@ -451,7 +451,8 @@ async function subscribeToNewsletter(email, source = 'website', consent = false)
         mwRemovePendingSubscriber(normalizedEmail);
         const alreadyConfirmed = data?.[0]?.status === 'confirmed';
         const confirmationSent = alreadyConfirmed ? false : await mwRequestConfirmation(normalizedEmail);
-        return { success: true, confirmationSent, alreadyConfirmed, message: alreadyConfirmed ? '✅ بريدك مؤكَّد واشتراكك مفعّل أصلاً.' : confirmationSent ? '✅ تم حفظ بريدك. تحقق من بريدك واضغط رابط التأكيد لتفعيل الاشتراك (صالح 48 ساعة).' : '✅ تم حفظ بريدك كاشتراك معلّق، لكن تعذر إرسال بريد التأكيد الآن. حاول الاشتراك مرة أخرى بعد قليل لإعادة إرساله.', email: data?.[0]?.email || normalizedEmail };
+        if (!alreadyConfirmed && !confirmationSent) return { success: false, pending: true, confirmationSent: false, alreadyConfirmed: false, message: '⏳ اشتراكك معلّق وغير مفعّل بعد، وتعذر إرسال بريد التأكيد الآن. أبقينا بريدك في النموذج — حاول مرة أخرى بعد قليل لإعادة إرسال التأكيد.', email: data?.[0]?.email || normalizedEmail };
+        return { success: true, confirmationSent, alreadyConfirmed, message: alreadyConfirmed ? '✅ بريدك مؤكَّد واشتراكك مفعّل أصلاً.' : '✅ تم حفظ بريدك. تحقق من بريدك واضغط رابط التأكيد لتفعيل الاشتراك (صالح 48 ساعة).', email: data?.[0]?.email || normalizedEmail };
     } catch (error) {
         console.error('Newsletter subscription error:', error?.message || error);
         if (mwEnqueuePendingSubscriber(normalizedEmail, source)) {
@@ -668,7 +669,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const status = document.getElementById('newsletterStatus');
                     if (status) status.textContent = result.message;
                 }
-                if (result.success || result.queued) newsletterForm.reset(); // clear only after RPC success or explicit local-queue save
+                if (result.success || result.queued) newsletterForm.reset(); // pending without confirmation email keeps the email for resend
             }
         });
     }
