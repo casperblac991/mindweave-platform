@@ -423,7 +423,18 @@ async function subscribeToNewsletter(email, source = 'website', consent = false)
     try {
         const data = await mwSubscribeRpc(normalizedEmail, source);
         mwRemovePendingSubscriber(normalizedEmail);
-        return { success: true, message: 'تم حفظ بريدك. إرسال النشرة لم يُفعّل بعد، فلن يصلك بريد تأكيد الآن.', email: data?.[0]?.email || normalizedEmail };
+        let confirmationSent = false;
+        try {
+            const pageLang = (document.documentElement.lang || 'ar').slice(0, 2);
+            const confRes = await fetch('https://mtirzcuntupkuavmjtcv.supabase.co/functions/v1/request-confirmation', {
+                method: 'POST',
+                headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: normalizedEmail, lang: pageLang === 'ar' ? 'ar' : 'en' })
+            });
+            const confJson = await confRes.json().catch(() => ({}));
+            confirmationSent = confJson.sent === true;
+        } catch (e) { confirmationSent = false; }
+        return { success: true, confirmationSent, message: confirmationSent ? '✅ تم حفظ بريدك. تحقق من بريدك واضغط رابط التأكيد لتفعيل الاشتراك (صالح 48 ساعة).' : '✅ تم حفظ بريدك كاشتراك معلّق، لكن تعذر إرسال بريد التأكيد الآن. حاول الاشتراك مرة أخرى بعد قليل لإعادة إرساله.', email: data?.[0]?.email || normalizedEmail };
     } catch (error) {
         console.error('Newsletter subscription error:', error?.message || error);
         if (mwEnqueuePendingSubscriber(normalizedEmail, source)) {
