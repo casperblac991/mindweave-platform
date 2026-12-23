@@ -423,12 +423,12 @@ async function subscribeToNewsletter(email, source = 'website', consent = false)
     try {
         const data = await mwSubscribeRpc(normalizedEmail, source);
         mwRemovePendingSubscriber(normalizedEmail);
-        return { success: true, message: 'شكراً! تم تسجيل بريدك الإلكتروني بنجاح.', email: data?.[0]?.email || normalizedEmail };
+        return { success: true, message: 'تم حفظ بريدك. إرسال النشرة لم يُفعّل بعد، فلن يصلك بريد تأكيد الآن.', email: data?.[0]?.email || normalizedEmail };
     } catch (error) {
         console.error('Newsletter subscription error:', error?.message || error);
         if (mwEnqueuePendingSubscriber(normalizedEmail, source)) {
             mwSchedulePendingRetry();
-            return { success: false, queued: true, message: 'تعذر الاتصال بقاعدة البيانات؛ تم حفظ طلبك مؤقتاً وسيعاد إرساله لاحقاً.' };
+            return { success: false, queued: true, message: 'لم يصل بريدك إلى الخادم بعد؛ حُفظ على هذا الجهاز فقط وستتم إعادة إرساله تلقائياً عند عودة الاتصال.' };
         }
         // Local save failed too: say so honestly and let the form keep the email.
         return { success: false, queued: false, message: 'تعذر حفظ البريد حالياً. حاول مرة أخرى.' };
@@ -640,7 +640,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const status = document.getElementById('newsletterStatus');
                     if (status) status.textContent = result.message;
                 }
-                if (result.success) newsletterForm.reset();
+                if (result.success || result.queued) newsletterForm.reset(); // clear only after RPC success or explicit local-queue save
             }
         });
     }

@@ -98,7 +98,7 @@ document.getElementById('leadForm').addEventListener('submit',async function(eve
 if(!email){status.textContent='لا مشكلة — الأوامر العشرة أعلاه مجانية دون بريد. اترك بريدك فقط إن أردت التحديثات.';return;}
 if(!consent){status.textContent='لإرسال التحديثات نحتاج موافقتك أولًا — علّم خانة الموافقة، أو تابع دون بريد فالأوامر مجانية.';return;}
 status.textContent='جارٍ الحفظ...';
-try{var client=window.supabase.createClient(window.ENV.SUPABASE_URL,window.ENV.SUPABASE_ANON_KEY);var res=await client.rpc('subscribe_to_newsletter',{p_email:email,p_source:'free_arabic_prompts',p_consent:true});if(res.error)throw res.error;status.textContent='✅ تم التسجيل. سنرسل لك موارد عملية جديدة، ويمكنك إلغاء الاشتراك في أي وقت.';if(window.mwTrack)window.mwTrack('generate_lead',{campaign:'free_arabic_prompts',source:'free_arabic_prompts'});event.target.reset();}catch(e){console.error(e);status.textContent='تعذر الحفظ الآن. الأوامر أعلاه ما زالت مجانية — حاول مرة أخرى لاحقًا.';}});
+try{var client=window.supabase.createClient(window.ENV.SUPABASE_URL,window.ENV.SUPABASE_ANON_KEY);var res=await client.rpc('subscribe_to_newsletter',{p_email:email,p_source:'free_arabic_prompts',p_consent:true});if(res.error)throw res.error;status.textContent='✅ تم حفظ بريدك. إرسال النشرة لم يُفعّل بعد، فلن يصلك بريد تأكيد الآن؛ للحذف راسلنا من صفحة التواصل.';if(window.mwTrack)window.mwTrack('generate_lead',{campaign:'free_arabic_prompts',source:'free_arabic_prompts'});event.target.reset();}catch(e){console.error(e);status.textContent='تعذر الحفظ الآن. الأوامر أعلاه ما زالت مجانية — حاول مرة أخرى لاحقًا.';}});
 </script>
 <script src="analytics.js?v=20261223a"></script>
 <script src="ai-assistant.js?v=20261221f"></script>
