@@ -113,19 +113,36 @@ function normaliseText(value, maxLength) {
   return typeof value === 'string' ? value.replace(/\u0000/g, '').trim().slice(0, maxLength) : '';
 }
 
+const aiDailyBuckets = new Map(); // ip -> { day, count }; assistant+enhance share it
+let aiGlobalDay = '';
+let aiGlobalCount = 0;
 function rateLimitAssistant(req, res, next) {
   const key = String(req.ip || req.socket.remoteAddress || 'unknown');
   const now = Date.now();
+  const day = new Date(now).toISOString().slice(0, 10);
+  const dailyIpCap = Number(process.env.AI_DAILY_IP_CAP) > 0 ? Number(process.env.AI_DAILY_IP_CAP) : 60;
+  const dailyGlobalCap = Number(process.env.AI_DAILY_GLOBAL_CAP) > 0 ? Number(process.env.AI_DAILY_GLOBAL_CAP) : 2000;
+  if (aiGlobalDay !== day) { aiGlobalDay = day; aiGlobalCount = 0; }
+  const daily = aiDailyBuckets.get(key) || { day, count: 0 };
+  if (daily.day !== day) { daily.day = day; daily.count = 0; }
   const bucket = rateBuckets.get(key) || { count: 0, startedAt: now };
   if (now - bucket.startedAt >= config.rateWindowMs) {
     bucket.count = 0;
     bucket.startedAt = now;
   }
-  bucket.count += 1;
-  rateBuckets.set(key, bucket);
-  if (bucket.count > config.maxRequestsPerWindow) {
+  if (bucket.count >= config.maxRequestsPerWindow) {
+    res.setHeader('Retry-After', String(Math.max(1, Math.ceil((bucket.startedAt + config.rateWindowMs - now) / 1000))));
     return res.status(429).json({ error: 'RATE_LIMITED', message: 'تم تجاوز عدد المحاولات المسموح بها مؤقتاً. حاول لاحقاً.' });
   }
+  if (daily.count >= dailyIpCap || aiGlobalCount >= dailyGlobalCap) {
+    res.setHeader('Retry-After', '3600');
+    return res.status(429).json({ error: 'DAILY_LIMIT', message: 'تم بلوغ الحد اليومي لاستعمال المساعد الذكي. حاول مرة أخرى غداً.' });
+  }
+  bucket.count += 1;
+  daily.count += 1;
+  aiGlobalCount += 1;
+  rateBuckets.set(key, bucket);
+  aiDailyBuckets.set(key, daily);
   return next();
 }
 
@@ -496,6 +513,9 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
   }
   const site = ['weaver', 'fable', 'neo'].includes(req.body?.site) ? req.body.site : 'mindweave';
   const language = ['ar', 'en', 'es', 'fr'].includes(req.body?.language) ? req.body.language : 'ar';
+  if (typeof req.body?.message === 'string' && req.body.message.trim().length > 1400) {
+    return res.status(413).json({ error: 'INPUT_TOO_LONG', message: 'السؤال طويل جداً (الحد 1400 حرف). قصّره وحاول مرة أخرى.' });
+  }
   const question = normaliseText(req.body?.message, 1400);
   const history = Array.isArray(req.body?.history) ? req.body.history.slice(-6) : [];
   const safeHistory = history
@@ -528,6 +548,9 @@ app.post('/api/assistant', rateLimitAssistant, async (req, res) => {
 
 app.post('/api/prompt/enhance', rateLimitAssistant, async (req, res) => {
   const language = ['ar', 'en', 'es', 'fr'].includes(req.body?.language) ? req.body.language : 'ar';
+  if (typeof req.body?.prompt === 'string' && req.body.prompt.trim().length > 2000) {
+    return res.status(413).json({ error: 'INPUT_TOO_LONG', message: 'الأمر طويل جداً (الحد 2000 حرف). قصّره وحاول مرة أخرى.' });
+  }
   const prompt = normaliseText(req.body?.prompt, 2000);
   const model = ['gpt4', 'claude', 'midjourney', 'dalle'].includes(req.body?.targetModel) ? req.body.targetModel : 'gpt4';
   if (!prompt) return res.status(400).json({ error: 'INVALID_PROMPT', message: 'اكتب مسودة الأمر أولاً.' });

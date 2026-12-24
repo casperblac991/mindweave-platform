@@ -18,10 +18,82 @@ function cors(req) {
     'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin',
   } : {};
 }
-function json(req, obj, status = 200) {
+function json(req, obj, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(obj), {
-    status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors(req) },
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors(req), ...extraHeaders },
   });
+}
+
+/* --- AI abuse limits (2026-12-24) ---
+   /api/assistant and /api/prompt/enhance share ONE per-IP bucket, so
+   switching endpoints cannot bypass it: 20 requests / 10 minutes and
+   60 requests / UTC day per IP, plus a global daily ceiling, all
+   overridable by env vars. Counters are isolate-local (best effort):
+   they reset when Cloudflare recycles the isolate and are not shared
+   across colos, so a hard guarantee still needs a Cloudflare WAF
+   rate-limiting rule on /api/assistant + /api/prompt/enhance. Every
+   POST attempt counts, including invalid ones, so probing is limited
+   too. Oversized input is rejected (413), never silently truncated. */
+const AI_RATE_LIMIT = 20;          // per IP per window (env AI_RATE_LIMIT)
+const AI_RATE_WINDOW_MS = 10 * 60 * 1000;
+const AI_DAILY_IP_CAP = 60;        // per IP per UTC day (env AI_DAILY_IP_CAP)
+const AI_DAILY_GLOBAL_CAP = 2000;  // all IPs per UTC day, per isolate (env AI_DAILY_GLOBAL_CAP)
+const AI_MAX_BODY_BYTES = 16384;
+const aiBuckets = new Map();       // ip -> { windowStart, windowCount, day, dayCount }
+let aiGlobalDay = '';
+let aiGlobalCount = 0;
+function aiClientIp(req) {
+  const cf = req.headers.get('CF-Connecting-IP');
+  if (cf) return cf.trim().slice(0, 64);
+  const xff = req.headers.get('X-Forwarded-For');
+  if (xff) return xff.split(',')[0].trim().slice(0, 64) || 'unknown';
+  return 'unknown'; // shared strict bucket when no IP is visible
+}
+function aiLimitCheck(req, env) {
+  const now = Date.now();
+  const day = new Date(now).toISOString().slice(0, 10);
+  const rateLimit = Number(env.AI_RATE_LIMIT) > 0 ? Number(env.AI_RATE_LIMIT) : AI_RATE_LIMIT;
+  const dailyIpCap = Number(env.AI_DAILY_IP_CAP) > 0 ? Number(env.AI_DAILY_IP_CAP) : AI_DAILY_IP_CAP;
+  const dailyGlobalCap = Number(env.AI_DAILY_GLOBAL_CAP) > 0 ? Number(env.AI_DAILY_GLOBAL_CAP) : AI_DAILY_GLOBAL_CAP;
+  if (aiGlobalDay !== day) { aiGlobalDay = day; aiGlobalCount = 0; }
+  const ip = aiClientIp(req);
+  let b = aiBuckets.get(ip);
+  if (!b) { b = { windowStart: now, windowCount: 0, day, dayCount: 0 }; aiBuckets.set(ip, b); }
+  if (now - b.windowStart >= AI_RATE_WINDOW_MS) { b.windowStart = now; b.windowCount = 0; }
+  if (b.day !== day) { b.day = day; b.dayCount = 0; }
+  // Opportunistic prune so the map cannot grow without bound.
+  if (aiBuckets.size > 5000) {
+    for (const [k, v] of aiBuckets) {
+      if (v.day !== day && now - v.windowStart >= AI_RATE_WINDOW_MS) aiBuckets.delete(k);
+    }
+  }
+  const retryAfter = Math.max(1, Math.ceil((b.windowStart + AI_RATE_WINDOW_MS - now) / 1000));
+  if (b.windowCount >= rateLimit) {
+    return json(req, { error: 'RATE_LIMITED', message: 'تم تجاوز عدد الطلبات المسموح به مؤقتاً. انتظر قليلاً ثم حاول مرة أخرى.' },
+      429, { 'Retry-After': String(retryAfter), 'X-RateLimit-Limit': String(rateLimit), 'X-RateLimit-Remaining': '0' });
+  }
+  if (b.dayCount >= dailyIpCap || aiGlobalCount >= dailyGlobalCap) {
+    return json(req, { error: 'DAILY_LIMIT', message: 'تم بلوغ الحد اليومي لاستعمال المساعد الذكي. حاول مرة أخرى غداً.' },
+      429, { 'Retry-After': '3600', 'X-RateLimit-Limit': String(dailyIpCap), 'X-RateLimit-Remaining': '0' });
+  }
+  b.windowCount += 1;
+  b.dayCount += 1;
+  aiGlobalCount += 1;
+  return null; // allowed
+}
+async function readAiBody(req) {
+  const declared = Number(req.headers.get('Content-Length') || 0);
+  if (declared > AI_MAX_BODY_BYTES) return { error: 'too_large' };
+  let text = '';
+  try { text = await req.text(); } catch { return { error: 'invalid' }; }
+  if (text.length > AI_MAX_BODY_BYTES) return { error: 'too_large' };
+  try { return { body: JSON.parse(text || '{}') }; } catch { return { error: 'invalid' }; }
+}
+function aiBodyError(req, parsed) {
+  return parsed.error === 'too_large'
+    ? json(req, { error: 'INPUT_TOO_LONG', message: 'الطلب كبير جداً. قصّر النص وحاول مرة أخرى.' }, 413)
+    : json(req, { error: 'INVALID_JSON', message: 'طلب غير صالح.' }, 400);
 }
 function providers(env) {
   const list = [];
@@ -55,13 +127,25 @@ async function chat(env, system, history, message, maxTokens) {
 const LANGS = ['ar', 'en', 'es', 'fr'];
 async function assistant(req, env) {
   const t0 = Date.now();
-  let body = {}; try { body = await req.json(); } catch {}
-  const message = String(body.message || body.prompt || '').trim().slice(0, 1400);
+  const limited = aiLimitCheck(req, env);
+  if (limited) return limited;
+  const parsed = await readAiBody(req);
+  if (parsed.error) return aiBodyError(req, parsed);
+  const body = parsed.body && typeof parsed.body === 'object' ? parsed.body : {};
+  const rawMessage = typeof body.message === 'string' ? body.message
+    : (typeof body.prompt === 'string' ? body.prompt : '');
+  const message = rawMessage.trim();
   const language = LANGS.includes(body.language) ? body.language : 'ar';
   if (!message) return json(req, { error: 'INVALID_MESSAGE', message: 'اكتب سؤالك أولاً.' }, 400);
-  const history = Array.isArray(body.history)
-    ? body.history.slice(-6).map(e => ({ role: e?.role === 'assistant' ? 'assistant' : 'user', content: String(e?.content || '').slice(0, 1000) })).filter(e => e.content)
-    : [];
+  if (message.length > 1400) return json(req, { error: 'INPUT_TOO_LONG', message: 'السؤال طويل جداً (الحد 1400 حرف). قصّره وحاول مرة أخرى.' }, 413);
+  const rawHistory = Array.isArray(body.history) ? body.history.slice(-6) : [];
+  if (rawHistory.some(e => typeof e?.content !== 'string' || e.content.length > 1000)
+      || rawHistory.reduce((n, e) => n + String(e?.content || '').length, 0) > 4000) {
+    return json(req, { error: 'INPUT_TOO_LONG', message: 'سجل المحادثة طويل جداً. ابدأ محادثة جديدة.' }, 413);
+  }
+  const history = rawHistory
+    .map(e => ({ role: e?.role === 'assistant' ? 'assistant' : 'user', content: e.content.trim() }))
+    .filter(e => e.content);
   const system = `You are the MindWeave assistant. Reply in language code ${language}. Be helpful, concise, truthful. MindWeave pages: store.html (books via Gumroad, external checkout), library.html (free downloads), prompt-lab.html, blog.html. Never invent prices, ratings, sales or availability; direct payment is paused, Gumroad handles book checkout.`;
   const out = await chat(env, system, history, message, 500);
   if (out) return json(req, { answer: out.answer, model: out.model, fallback: false, latencyMs: Date.now() - t0 });
@@ -74,11 +158,19 @@ async function assistant(req, env) {
 }
 async function promptEnhance(req, env) {
   const t0 = Date.now();
-  let body = {}; try { body = await req.json(); } catch {}
-  const prompt = String(body.prompt || '').trim().slice(0, 2000);
+  const limited = aiLimitCheck(req, env);
+  if (limited) return limited;
+  const parsed = await readAiBody(req);
+  if (parsed.error) return aiBodyError(req, parsed);
+  const body = parsed.body && typeof parsed.body === 'object' ? parsed.body : {};
+  const prompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
   const language = LANGS.includes(body.language) ? body.language : 'ar';
-  const targetModel = String(body.targetModel || 'general').slice(0, 60);
+  // Allowlist shape only: targetModel goes into the system prompt, so free
+  // text here would be prompt injection into our own instructions.
+  const targetModel = /^[a-z0-9][a-z0-9 ._-]{0,59}$/i.test(String(body.targetModel || ''))
+    ? String(body.targetModel) : 'general';
   if (!prompt) return json(req, { error: 'INVALID_PROMPT', message: 'اكتب الأمر أولاً.' }, 400);
+  if (prompt.length > 2000) return json(req, { error: 'INPUT_TOO_LONG', message: 'الأمر طويل جداً (الحد 2000 حرف). قصّره وحاول مرة أخرى.' }, 413);
   const system = `You are a prompt engineer. Rewrite the user's prompt into a clear, structured, ready-to-paste prompt for ${targetModel}, in language code ${language}. Output only the improved prompt, no explanation.`;
   const out = await chat(env, system, [], prompt, 700);
   if (out) return json(req, { answer: out.answer, targetModel, model: out.model, fallback: false, latencyMs: Date.now() - t0 });

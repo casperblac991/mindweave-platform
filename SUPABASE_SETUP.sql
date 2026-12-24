@@ -78,17 +78,19 @@ language plpgsql
 security definer set search_path = public
 as $$
 begin
+  -- Creating an account is NOT newsletter consent: default false, and on
+  -- conflict never overwrite the flag (a real confirmed subscriber keeps
+  -- true; everyone else stays false until double opt-in confirms them).
   insert into public.user_profiles (user_id, email, full_name, is_newsletter_subscriber)
   values (
     new.id,
     coalesce(new.email, ''),
     coalesce(new.raw_user_meta_data->>'full_name', ''),
-    true
+    false
   )
   on conflict (user_id) do update set
     email = excluded.email,
     full_name = excluded.full_name,
-    is_newsletter_subscriber = true,
     updated_at = now();
   return new;
 end;

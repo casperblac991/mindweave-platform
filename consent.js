@@ -33,6 +33,15 @@
   // Migrate Fable's earlier key so a prior parent choice is honoured.
   if (!choice) { try { choice = localStorage.getItem('fable_ga_consent'); } catch (e) {} }
   function loadGA() {
+    try { window['ga-disable-' + GA_ID] = false; } catch (e) {}
+    if (window.__mwGaScriptLoaded) {
+      // Script already in page (grant -> withdraw -> re-grant): only
+      // re-enable consent, never inject/configure GA a second time.
+      window.__analyticsLoaded = true;
+      window.__mwGaConfigured = true;
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      return;
+    }
     if (window.__analyticsLoaded || window.__mwGaConfigured) {
       window.__analyticsLoaded = true;
       window.gtag('consent', 'update', { analytics_storage: 'granted' });
@@ -40,6 +49,7 @@
     }
     window.__analyticsLoaded = true;
     window.__mwGaConfigured = true;
+    window.__mwGaScriptLoaded = true;
     window.gtag('consent', 'update', { analytics_storage: 'granted' });
     var s = document.createElement('script');
     s.async = true;
@@ -49,7 +59,39 @@
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, window.wnwGaConfig ? window.wnwGaConfig({ anonymize_ip: true }) : { anonymize_ip: true });
   }
+  /* Withdrawal must stop GA that is ALREADY loaded in this page, not just
+     prevent the next load: consent update to denied, the official
+     ga-disable flag (blocks gtag hits even though the script stays in
+     memory), our loaded flags cleared so no handler fires, and the _ga
+     cookies deleted. Re-granting clears ga-disable and reloads. */
+  function stopGA() {
+    try { window['ga-disable-' + GA_ID] = true; } catch (e) {}
+    try {
+      window.gtag('consent', 'update', {
+        ad_storage: 'denied', ad_user_data: 'denied',
+        ad_personalization: 'denied', analytics_storage: 'denied'
+      });
+    } catch (e) {}
+    window.__analyticsLoaded = false;
+    window.__mwGaConfigured = false;
+    try {
+      var host = location.hostname;
+      var domains = ['', host, '.' + host,
+        '.' + host.split('.').slice(-2).join('.')];
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid') {
+          domains.forEach(function (d) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'
+              + (d ? '; domain=' + d : '');
+          });
+        }
+      });
+    } catch (e) {}
+  }
+  window.mwStopAnalytics = stopGA;
   if (choice === 'granted') loadGA();
+  else stopGA(); // denied/unset: pre-arm ga-disable in case anything loads GA
   function isAr() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0; }
   function lang() { try { return localStorage.getItem('mw_lang') || document.documentElement.lang || 'ar'; } catch (e) { return document.documentElement.lang || 'ar'; } }
   function isEs() { return lang().indexOf('es') === 0; }
@@ -75,6 +117,8 @@
     };
     document.getElementById('analytics-consent-no').onclick = function () {
       try { localStorage.setItem(KEY, 'denied'); } catch (e) {}
+      try { localStorage.removeItem('fable_ga_consent'); } catch (e) {}
+      stopGA(); // withdrawal: stop GA now, in this page, not next visit
       d.remove();
     };
   }
@@ -96,7 +140,9 @@
   else addSettingsLink();
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !window.__analyticsLoaded || typeof window.gtag !== 'function') return;
+    var current = null;
+    try { current = localStorage.getItem(KEY); } catch (err) {}
+    if (!a || current !== 'granted' || !window.__analyticsLoaded || typeof window.gtag !== 'function') return;
     var h = a.href || '';
     /* External purchase/checkout/sample clicks are measured once, in
        analytics.js (purchase_click/product_click/begin_checkout/
@@ -182,7 +228,7 @@
     if (typeof window.gtag !== 'function') return false;
     var consent = null;
     try { consent = localStorage.getItem('analytics_consent_' + location.hostname) || localStorage.getItem('neo_measurement_consent') || localStorage.getItem('fable_ga_consent'); } catch (e) {}
-    if (consent !== 'granted' && !window.__analyticsLoaded) return false;
+    if (consent !== 'granted') return false; // withdrawn consent stops lead events too
     lastLeadAt = now;
     var utm = {};
     try { utm = JSON.parse(sessionStorage.getItem('wnw_utm') || '{}'); } catch (e) {}

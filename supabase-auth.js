@@ -397,8 +397,11 @@ async function mwProcessPendingSubscribers() {
             if (item.attempts >= MW_PENDING_MAX_ATTEMPTS) continue;
             if (item.nextRetryAt && item.nextRetryAt > now) continue;
             try {
-                const data = await mwSubscribeRpc(item.email, item.source);
-                if (data?.[0]?.status !== 'confirmed' && !(await mwRequestConfirmation(item.email))) {
+                await mwSubscribeRpc(item.email, item.source);
+                // Generic RPC: status never reveals confirmed/pending, so
+                // always ask for confirmation; the Edge Function sends
+                // only to pending addresses and answers generically.
+                if (!(await mwRequestConfirmation(item.email))) {
                     const err = new Error('confirmation email not sent yet');
                     err.confirmationPending = true;
                     throw err;
@@ -447,12 +450,19 @@ async function subscribeToNewsletter(email, source = 'website', consent = false)
         return { success: false, message: 'يرجى الموافقة على استلام رسائل النشرة أولاً.' };
     }
     try {
-        const data = await mwSubscribeRpc(normalizedEmail, source);
+        await mwSubscribeRpc(normalizedEmail, source);
         mwRemovePendingSubscriber(normalizedEmail);
-        const alreadyConfirmed = data?.[0]?.status === 'confirmed';
-        const confirmationSent = alreadyConfirmed ? false : await mwRequestConfirmation(normalizedEmail);
-        if (!alreadyConfirmed && !confirmationSent) return { success: false, pending: true, confirmationSent: false, alreadyConfirmed: false, message: '⏳ اشتراكك معلّق وغير مفعّل بعد، وتعذر إرسال بريد التأكيد الآن. أبقينا بريدك في النموذج — حاول مرة أخرى بعد قليل لإعادة إرسال التأكيد.', email: data?.[0]?.email || normalizedEmail };
-        return { success: true, confirmationSent, alreadyConfirmed, message: alreadyConfirmed ? '✅ بريدك مؤكَّد واشتراكك مفعّل أصلاً.' : '✅ تم حفظ بريدك. تحقق من بريدك واضغط رابط التأكيد لتفعيل الاشتراك (صالح 48 ساعة).', email: data?.[0]?.email || normalizedEmail };
+        // Generic response (anti-enumeration): never reveal whether this
+        // address was already confirmed, pending, or new. Always request
+        // the double opt-in email; server-side it is sent only when the
+        // address is pending. The wording stays truthful either way.
+        const confirmationSent = await mwRequestConfirmation(normalizedEmail);
+        if (!confirmationSent) {
+            // Keep a retry queued, but the message must not reveal state.
+            mwEnqueuePendingSubscriber(normalizedEmail, source);
+            mwSchedulePendingRetry();
+        }
+        return { success: true, confirmationSent, alreadyConfirmed: false, message: '✅ تم استلام طلبك. إذا لم يكن اشتراكك مفعّلاً بعد، تحقق من بريدك واضغط رابط التأكيد لتفعيله (صالح 48 ساعة).', email: normalizedEmail };
     } catch (error) {
         console.error('Newsletter subscription error:', error?.message || error);
         if (mwEnqueuePendingSubscriber(normalizedEmail, source)) {
