@@ -51,7 +51,7 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem;border-top:1px sol
 footer a{color:var(--primary)}
 @media(max-width:680px){main{padding:120px .8rem 3rem}.actions{display:grid}.actions .btn,.copy{width:100%}.navlinks a{margin-inline-start:.6rem;font-size:.85rem}}
 </style>
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261223e">
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261224a">
 <script src="config.js?v=20261221c"></script>
 </head>
 <body>
@@ -102,7 +102,7 @@ status.textContent='جارٍ الحفظ...';
 try{var client=window.supabase.createClient(window.ENV.SUPABASE_URL,window.ENV.SUPABASE_ANON_KEY);var res=await client.rpc('subscribe_to_newsletter',{p_email:email,p_source:'free_arabic_prompts',p_consent:true});if(res.error)throw res.error;{let __cs=false;try{const __cr=await fetch('https://mtirzcuntupkuavmjtcv.supabase.co/functions/v1/request-confirmation',{method:'POST',headers:{apikey:window.ENV.SUPABASE_ANON_KEY,Authorization:'Bearer '+window.ENV.SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,lang:'ar'})});const __cj=await __cr.json().catch(()=>({}));__cs=__cj.sent===true;}catch(_e){}status.textContent='✅ تم استلام طلبك. إذا لم يكن اشتراكك مفعّلاً بعد، تحقق من بريدك واضغط رابط التأكيد لتفعيله (صالح 48 ساعة).';}if(window.mwTrack)window.mwTrack('generate_lead',{campaign:'free_arabic_prompts',source:'free_arabic_prompts'});event.target.reset();}catch(e){console.error(e);status.textContent='تعذر الحفظ الآن. الأوامر أعلاه ما زالت مجانية — حاول مرة أخرى لاحقًا.';}});
 </script>
 <script src="analytics.js?v=20261223c"></script>
-<script src="ai-assistant.js?v=20261221f"></script>
-<script src="mw-live-fixes.js?v=20261222b"></script>
+<script src="ai-assistant.js?v=20261224a"></script>
+<script src="mw-live-fixes.js?v=20261224a"></script>
 </body>
 </html>

@@ -547,7 +547,7 @@ footer {
 </style>
   <script src="config.js?v=20261222a"></script>
 <link rel="stylesheet" href="assets/article-template.css?v=20261222b">
-<link rel="stylesheet" href="mw-live-fixes.css?v=20261222c"></head>
+<link rel="stylesheet" href="mw-live-fixes.css?v=20261224a"></head>
 <body data-lang="ar">
 <noscript>
   <section lang="en" dir="ltr" style="max-width:820px;margin:24px auto;padding:20px;font-family:system-ui,sans-serif;line-height:1.6">
@@ -1113,6 +1113,8 @@ async function renderArticle() {
           const inlineMarkdown = (value) => escapeHtml(value)
             .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|\.?\/[A-Za-z0-9._~!$&'()*+,;=:@%\/-]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
             .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+            .replace(/(^|[^*])\*([^\s*][^*]*)\*/g, '$1<em>$2</em>')
             .replace(/`([^`]+)`/g, '<code>$1</code>');
           const getHtml = (raw) => {
             if (!raw) return '';
@@ -1122,7 +1124,9 @@ async function renderArticle() {
               if (text.startsWith('###')) return `<h3>${inlineMarkdown(text.replace(/^###\s*/, ''))}</h3>`;
               if (text.startsWith('##')) return `<h2>${inlineMarkdown(text.replace(/^##\s*/, ''))}</h2>`;
               if (text.startsWith('#')) return `<h2>${inlineMarkdown(text.replace(/^#+\s*/, ''))}</h2>`;
-              if (text.startsWith('- ') || text.startsWith('* ')) return `<p style="margin-inline-start:1.2rem">• ${inlineMarkdown(text.slice(2))}</p>`;
+              if (/^(-{3,}|\*{3,}|_{3,})$/.test(text)) return '<hr>';
+              if (text.startsWith('> ')) return `<blockquote style="margin-inline-start:1rem;padding-inline-start:.8rem;border-inline-start:3px solid rgba(0,212,255,.5)">${inlineMarkdown(text.slice(2))}</blockquote>`;
+              if (text.startsWith('- ') || text.startsWith('* ') || text.startsWith('• ')) return `<p style="margin-inline-start:1.2rem">• ${inlineMarkdown(text.slice(2))}</p>`;
               if (/^\d+\.\s/.test(text)) return `<p style="margin-inline-start:1.2rem">${inlineMarkdown(text)}</p>`;
               return `<p>${inlineMarkdown(text)}</p>`;
             }).join('');
@@ -1270,8 +1274,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 });
 </script>
-  <script src="ai-assistant.js?v=20261223a"></script>
+  <script src="ai-assistant.js?v=20261224a"></script>
   <script src="analytics.js?v=20261222a"></script>
 <script src="assets/article-template.js?v=20261222b"></script>
-<script src="mw-live-fixes.js?v=20261222c"></script></body>
+<script src="mw-live-fixes.js?v=20261224a"></script></body>
 </html>

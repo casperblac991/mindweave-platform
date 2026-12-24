@@ -66,10 +66,39 @@
   function saveHistory() {
     try { sessionStorage.setItem(storageKey(), JSON.stringify(history.slice(-12))); } catch { /* local storage is optional */ }
   }
+
+  /* Assistant replies arrive as Markdown; render it instead of showing raw
+     ## / ** / - markers. Escape first, then convert a safe subset. */
+  function renderMarkdown(content) {
+    const inline = (v) => v
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#00d4ff">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^\s*][^*]*)\*/g, '$1<em>$2</em>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/(https:\/\/[^\s"']+|[a-z-]+\.html(?:\?[^\s"']*)?)/g, '<a href="$1" style="color:#00d4ff">$1</a>');
+    const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    let html = '', inList = false;
+    String(content).split(/\n/).forEach((raw) => {
+      const line = esc(raw).trim();
+      const isItem = /^[-*•]\s+/.test(line) || /^\d+[.)]\s+/.test(line);
+      if (isItem && !inList) { html += '<ul>'; inList = true; }
+      if (!isItem && inList) { html += '</ul>'; inList = false; }
+      if (!line) return;
+      if (/^#{1,6}\s+/.test(line)) html += '<h4>' + inline(line.replace(/^#{1,6}\s+/, '')) + '</h4>';
+      else if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) html += '<hr>';
+      else if (/^&gt;\s?/.test(line)) html += '<blockquote>' + inline(line.replace(/^&gt;\s?/, '')) + '</blockquote>';
+      else if (isItem) html += '<li>' + inline(line.replace(/^([- *•]|\d+[.)])\s+/, '')) + '</li>';
+      else html += '<div>' + inline(line) + '</div>';
+    });
+    if (inList) html += '</ul>';
+    return html;
+  }
   function addMessage(role, content, extraClass = '') {
     const item = document.createElement('div');
     item.className = `mw-ai-message ${role}${extraClass ? ` ${extraClass}` : ''}`;
-    item.innerHTML = String(content).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/(https:\/\/[^\s"']+|[a-z-]+\.html(?:\?[^\s"']*)?)/g,'<a href="$1" style="color:#00d4ff">$1</a>');
+    item.innerHTML = renderMarkdown(content);
     messages.appendChild(item);
     messages.scrollTop = messages.scrollHeight;
     return item;

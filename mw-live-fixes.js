@@ -474,6 +474,7 @@
     translateText(document.body);
     applying = false;
     fixGumroad();
+    syncCartBadge();
   }
   window.__mwApplyLanguage = applyLanguage;
 
@@ -497,7 +498,22 @@
   }
 
   /* Safety net: content sections must never sit after the footer. */
+  function syncCartBadge() {
+    /* The badge is only meaningful with items in the cart; a visible "0"
+       reads as a broken counter. Cart itself stays reachable via its link. */
+    document.querySelectorAll('#cartCount').forEach((el) => {
+      const n = parseInt((el.textContent || '').trim(), 10);
+      el.classList.toggle('mw-cart-visible', Number.isFinite(n) && n > 0);
+    });
+  }
+
   function fixSectionOrder() {
+    /* Duplicate guard: keep the first copy of each promo/ecosystem block. */
+    ['.faq-best-practice', '.cross-promo', '#qr-strip', '.mw-social',
+     '.mw-ecosystem', '.mw-gumroad-book', '.mw-gumroad-books',
+     '.sticky-mobile-cta'].forEach((sel) => {
+      document.querySelectorAll(sel).forEach((sec, i) => { if (i > 0) sec.remove(); });
+    });
     const footer = document.querySelector('footer');
     if (!footer) return;
     const movable = '.faq-best-practice,.cross-promo,#qr-strip,.mw-social,.mw-ecosystem,.mw-gumroad-book,.mw-gumroad-books';
