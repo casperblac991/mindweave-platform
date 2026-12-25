@@ -232,9 +232,10 @@ async function pageWithMeta(kind, req, env) {
   const meta = await loadMeta(env, req);
   if (!meta) return env.ASSETS.fetch(req);
   const table = kind === 'article' ? (meta.articles || {}) : (meta.products || {});
-  // Bare product.html keeps its long-standing default product (id 1);
-  // bare article.html has no article, so it is an honest not-found.
-  const entry = id !== null ? table[id] : (kind === 'product' ? table['1'] : null);
+  // Bare product/article have no entry: the router 301s bare product
+  // to /store, and bare article is an honest not-found (no duplicate
+  // indexable template page canonicalising to itself).
+  const entry = id !== null ? table[id] : null;
   const html = await assetHtml(env, req, kind === 'article' ? '/article' : '/product');
   if (!html) return env.ASSETS.fetch(req);
   const nf = {
@@ -317,6 +318,7 @@ async function pageWithMeta(kind, req, env) {
   } else {
     out = out.replace('<h1>منتجات MindWeave الرقمية</h1>', '<h1>' + esc(name) + '</h1>');
   }
+  if (entry) out = withCoreLinks(out, claimed ? lang : 'ar');
   return new Response(req.method === 'HEAD' ? null : out, {
     status: entry ? 200 : 404,
     headers: {
@@ -396,6 +398,41 @@ const STATIC_PAGES = {
     desc: { en: 'MindWeave privacy policy: Google Analytics only with your consent, Supabase for the optional newsletter and accounts, external Gumroad purchases, PayPal stopped, CPAGrip offers, and your right to request deletion.', es: 'Política de privacidad de MindWeave: Google Analytics solo con tu consentimiento, Supabase para el boletín y las cuentas opcionales, compras externas en Gumroad, PayPal detenido, ofertas de CPAGrip y tu derecho a solicitar la eliminación.' } },
   '/terms': { langs: ['ar'] },
 };
+
+/* --- Indexing fix 2026-12-25: crawlable core internal links ---
+   Homepage HTML linked 13/15 core pages (missing /ai-tools-finder and
+   /free-starter) and creators/contact/faq/privacy/terms/prompt-lab
+   linked almost nowhere, so several core pages depended on the sitemap
+   alone. Inject one server-side nav with every core page into static,
+   article and product HTML (initial HTML, no JS needed), labelled in
+   the page language. */
+const CORE_LINKS = [
+  ['/', { ar: 'الرئيسية', en: 'Home', es: 'Inicio', fr: 'Accueil' }],
+  ['/store', { ar: 'المتجر', en: 'Store', es: 'Tienda', fr: 'Boutique' }],
+  ['/library', { ar: 'المكتبة المجانية', en: 'Free Library', es: 'Biblioteca gratuita', fr: 'Bibliothèque gratuite' }],
+  ['/prompt-lab', { ar: 'Prompt Lab', en: 'Prompt Lab', es: 'Prompt Lab', fr: 'Prompt Lab' }],
+  ['/ai-tools-finder', { ar: 'باحث أدوات AI', en: 'AI Tools Finder', es: 'Buscador de herramientas IA', fr: 'Outils IA' }],
+  ['/blog', { ar: 'المدونة', en: 'Blog', es: 'Blog', fr: 'Blog' }],
+  ['/free-starter', { ar: 'البداية المجانية', en: 'Free Starter', es: 'Inicio gratuito', fr: 'Départ gratuit' }],
+  ['/free-arabic-prompts', { ar: 'أوامر عربية مجانية', en: 'Free Arabic Prompts', es: 'Prompts árabes gratuitos', fr: 'Prompts arabes gratuits' }],
+  ['/ai-roi-calculator', { ar: 'حاسبة جدوى AI', en: 'AI ROI Calculator', es: 'Calculadora ROI IA', fr: 'Calculateur ROI IA' }],
+  ['/campaign-free-prompts', { ar: 'أوامر مجانية', en: 'Free Prompts', es: 'Prompts gratuitos', fr: 'Prompts gratuits' }],
+  ['/creators', { ar: 'برنامج المبدعين', en: 'Creators', es: 'Creadores', fr: 'Créateurs' }],
+  ['/about', { ar: 'من نحن', en: 'About', es: 'Nosotros', fr: 'À propos' }],
+  ['/contact', { ar: 'تواصل معنا', en: 'Contact', es: 'Contacto', fr: 'Contact' }],
+  ['/faq', { ar: 'الأسئلة الشائعة', en: 'FAQ', es: 'Preguntas frecuentes', fr: 'FAQ' }],
+  ['/privacy', { ar: 'الخصوصية', en: 'Privacy', es: 'Privacidad', fr: 'Confidentialité' }],
+  ['/terms', { ar: 'الشروط', en: 'Terms', es: 'Términos', fr: 'Conditions' }],
+];
+function withCoreLinks(html, lang) {
+  if (html.includes('data-core-links')) return html;
+  const links = CORE_LINKS.map(([href, label]) =>
+    '<a href="' + href + '">' + esc(label[lang] || label.en) + '</a>').join(' · ');
+  const nav = '<nav data-core-links aria-label="MindWeave" '
+    + 'style="max-width:1100px;margin:0 auto;padding:1rem;text-align:center;line-height:2">'
+    + links + '</nav>';
+  return html.includes('</body>') ? html.replace('</body>', nav + '</body>') : html + nav;
+}
 const NOINDEX_PATHS = new Set(['/login', '/signup', '/cart', '/checkout',
   '/dashboard', '/ai-ops', '/auth-callback', '/live_index', '/original-blog',
   '/unsubscribe', '/confirm', '/404']);
@@ -450,6 +487,7 @@ async function staticPage(req, env, path) {
   out = out.replace('</head>', head + '</head>');
   out = out.replace(/<html lang="[^"]*"( dir="[^"]*")?>/,
     '<html lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">');
+  out = withCoreLinks(out, lang);
   return new Response(req.method === 'HEAD' ? null : out, {
     status: 200,
     headers: {
@@ -462,8 +500,11 @@ async function noindexAsset(req, env) {
   const r = await env.ASSETS.fetch(req);
   const headers = new Headers(r.headers);
   headers.set('X-Robots-Tag', 'noindex, follow');
+  const path = new URL(req.url).pathname;
+  // /404 itself must not be a soft-200 duplicate of the error page.
+  const status = path === '/404' ? 404 : r.status;
   return new Response(req.method === 'HEAD' ? null : r.body,
-    { status: r.status, headers });
+    { status, headers });
 }
 async function typedAsset(req, env, contentType) {
   const r = await env.ASSETS.fetch(req);
@@ -500,7 +541,11 @@ export default {
           'https://mindweave.store' + url.pathname + url.search);
       }
       if (url.pathname === '/mindweave' || url.pathname.startsWith('/mindweave/')) {
-        return redirect301(req, 'https://mindweave.store/');
+        const rest = url.pathname.slice('/mindweave'.length)
+          .replace(/\.html$/, '').replace(/^\/index$/, '/');
+        const target = rest && (STATIC_PAGES[rest] || NOINDEX_PATHS.has(rest))
+          ? rest : '/';
+        return redirect301(req, 'https://mindweave.store' + target + url.search);
       }
       const htmlMatch = url.pathname.match(/^\/(?:([a-z0-9-]+)\/)?([a-z0-9-]+)\.html$/);
       if (htmlMatch && htmlMatch[2] !== 'article' && htmlMatch[2] !== 'product') {
@@ -522,10 +567,19 @@ export default {
       if (STATIC_PAGES[url.pathname]) return staticPage(req, env, url.pathname);
       if (NOINDEX_PATHS.has(url.pathname)) return noindexAsset(req, env);
       if (url.pathname === '/favicon.ico') return favicon(req, env);
-      if (url.pathname === '/article' || url.pathname === '/article.html') {
+      if (url.pathname === '/article' || url.pathname === '/product') {
+        return redirect301(req,
+          'https://mindweave.store' + url.pathname + '.html' + url.search);
+      }
+      if (url.pathname === '/article.html') {
         return pageWithMeta('article', req, env);
       }
-      if (url.pathname === '/product' || url.pathname === '/product.html') {
+      if (url.pathname === '/product.html') {
+        if (!url.searchParams.get('id')) {
+          const lang = url.searchParams.get('lang');
+          return redirect301(req, 'https://mindweave.store/store'
+            + (['en', 'es'].includes(lang) ? '?lang=' + lang : ''));
+        }
         return pageWithMeta('product', req, env);
       }
     }

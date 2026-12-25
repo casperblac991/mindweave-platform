@@ -33,11 +33,13 @@ const pages = [
   ['/creators', 'weekly', '0.8', ['ar']],
   ['/blog', 'daily', '0.8', ['ar', 'en', 'es', 'fr']],
   ['/free-starter', 'weekly', '0.8', ['ar']],
+  ['/free-arabic-prompts', 'weekly', '0.8', ['ar']],
+  ['/ai-roi-calculator', 'weekly', '0.8', ['ar', 'en', 'es', 'fr']],
   ['/campaign-free-prompts', 'weekly', '0.7', ['ar']],
   ['/about', 'monthly', '0.6', ['ar']],
   ['/contact', 'monthly', '0.6', ['ar', 'en', 'es']],
   ['/faq', 'monthly', '0.6', ['ar', 'en', 'es']],
-  ['/privacy', 'yearly', '0.4', ['ar']],
+  ['/privacy', 'yearly', '0.4', ['ar', 'en', 'es']],
   ['/terms', 'yearly', '0.4', ['ar']],
 ];
 
