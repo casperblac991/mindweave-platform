@@ -474,64 +474,8 @@ async function subscribeToNewsletter(email, source = 'website', consent = false)
     }
 }
 
-/**
- * Get all newsletter subscribers (for admin use)
- */
-async function getNewsletterSubscribers() {
-    try {
-        const { data, error } = await supabaseClient
-            .from('newsletter_subscribers')
-            .select('*')
-            .eq('is_active', true)
-            .order('subscribed_at', { ascending: false });
-
-        if (error) {
-            console.error('Get subscribers error:', error.message);
-            return { success: false, message: error.message };
-        }
-
-        return { success: true, data: data };
-    } catch (error) {
-        console.error('Get subscribers error:', error);
-        return { success: false, message: error.message };
-    }
-}
-
-/**
- * Send email notification to all subscribers
- */
-async function sendNewsletterUpdate(subject, content, productName) {
-    try {
-        const subscribers = await getNewsletterSubscribers();
-        
-        if (!subscribers.success) {
-            return { success: false, message: 'فشل في جلب المشتركين' };
-        }
-
-        const { data, error } = await supabaseClient.functions.invoke('send-newsletter', {
-            body: {
-                subscribers: subscribers.data,
-                subject: subject,
-                content: content,
-                productName: productName,
-            }
-        });
-
-        if (error) {
-            console.error('Send newsletter error:', error.message);
-            return { success: false, message: 'فشل في إرسال النشرة البريدية' };
-        }
-
-        return { 
-            success: true, 
-            message: `تم إرسال النشرة البريدية إلى ${subscribers.data.length} مشترك`,
-            data: data
-        };
-    } catch (error) {
-        console.error('Send newsletter error:', error);
-        return { success: false, message: error.message };
-    }
-}
+// Newsletter subscriber listing/sending is admin-only on the server;
+// it is intentionally not exposed to the browser client.
 
 // ============================================
 // 3. UI MODAL FUNCTIONS
@@ -700,8 +644,6 @@ if (typeof module !== 'undefined' && module.exports) {
         signOutUser,
         getCurrentUser,
         subscribeToNewsletter,
-        getNewsletterSubscribers,
-        sendNewsletterUpdate,
         showAuthModal,
         closeAuthModal,
         checkAuthStatus,
