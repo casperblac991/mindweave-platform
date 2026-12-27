@@ -73,7 +73,7 @@ for (const post of data.blog || []) {
   const langs = ['ar', 'en', 'es', 'fr'].filter(
     (l) => post.content && typeof post.content === 'object' && post.content[l]);
   addVariants(`${origin}/article.html?id=ai-${post.id}`,
-    langs.length ? langs : ['ar'], post.publishedDate || pageDate, 'monthly', '0.7');
+    langs.length ? langs : ['ar'], post.updatedDate || post.publishedDate || pageDate, 'monthly', '0.7');
 }
 
 const xml = [

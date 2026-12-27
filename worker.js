@@ -224,6 +224,156 @@ function setMeta(html, id, value) {
   if (re.test(html)) return html.replace(re, '$1' + esc(value) + '$2');
   return html;
 }
+
+/* --- Keyword round 2026-12-27: server-side article body ---
+   Article bodies lived only in content-data.json and were rendered by
+   page JS, so crawlers/no-JS visitors saw the article list instead of
+   the article (ai-32 defect: body missing in initial HTML, blog count
+   flipping with cached data). The Worker now renders the real body,
+   category, date and read time into the initial HTML, plus Article
+   and FAQPage JSON-LD parsed from the body's own FAQ section. The
+   page JS re-renders the same body, so nothing changes for visitors
+   with JS except a correct first paint. Markdown rules mirror
+   article.html getHtml, including tables and UTM query links. */
+let contentCache = null;
+async function loadContent(env, req) {
+  if (contentCache) return contentCache;
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL('/content-data.json', req.url)));
+    if (!r.ok) return null;
+    contentCache = await r.json();
+    return contentCache;
+  } catch { return null; }
+}
+function mdInline(value) {
+  return esc(value)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|\.?\/[A-Za-z0-9._~!$&'()*+,;=:@%\/?#-]+)\)/g,
+      (m, text, href) => {
+        const internal = href.startsWith('/') || href.startsWith('./')
+          || href.startsWith('https://mindweave.store');
+        return internal ? '<a href="' + href + '">' + text + '</a>'
+          : '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + '</a>';
+      })
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^\s*][^*]*)\*/g, '$1<em>$2</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function mdToHtml(raw) {
+  if (!raw) return '';
+  const lines = String(raw).split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const text = lines[i].trim();
+    if (text === '') continue;
+    if (text.startsWith('|') && i + 1 < lines.length
+        && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+      const cells = (row) => row.trim().replace(/^\||\|$/g, '')
+        .split('|').map((c) => mdInline(c.trim()));
+      const head = cells(text); i += 2; const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        rows.push(cells(lines[i])); i++;
+      }
+      i--;
+      out.push('<div class="table-wrap"><table><thead><tr>'
+        + head.map((c) => '<th>' + c + '</th>').join('')
+        + '</tr></thead><tbody>'
+        + rows.map((r) => '<tr>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('')
+        + '</tbody></table></div>');
+      continue;
+    }
+    if (text.startsWith('###')) { out.push('<h3>' + mdInline(text.replace(/^###\s*/, '')) + '</h3>'); continue; }
+    if (text.startsWith('##')) { out.push('<h2>' + mdInline(text.replace(/^##\s*/, '')) + '</h2>'); continue; }
+    if (text.startsWith('#')) { out.push('<h2>' + mdInline(text.replace(/^#+\s*/, '')) + '</h2>'); continue; }
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(text)) { out.push('<hr>'); continue; }
+    if (text.startsWith('> ')) {
+      out.push('<blockquote style="margin-inline-start:1rem;padding-inline-start:.8rem;border-inline-start:3px solid rgba(0,212,255,.5)">'
+        + mdInline(text.slice(2)) + '</blockquote>');
+      continue;
+    }
+    if (text.startsWith('- ') || text.startsWith('* ') || text.startsWith('• ')) {
+      out.push('<p style="margin-inline-start:1.2rem">• ' + mdInline(text.slice(2)) + '</p>');
+      continue;
+    }
+    if (/^\d+\.\s/.test(text)) {
+      out.push('<p style="margin-inline-start:1.2rem">' + mdInline(text) + '</p>');
+      continue;
+    }
+    out.push('<p>' + mdInline(text) + '</p>');
+  }
+  return out.join('');
+}
+function faqJsonLd(raw) {
+  if (!raw) return null;
+  const lines = String(raw).split('\n');
+  const items = [];
+  let inFaq = false; let q = null; let a = [];
+  const flush = () => {
+    if (q && a.join(' ').trim()) {
+      items.push({ '@type': 'Question', name: q,
+        acceptedAnswer: { '@type': 'Answer',
+          text: a.join(' ').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim() } });
+    }
+    q = null; a = [];
+  };
+  for (const line of lines) {
+    const text = line.trim();
+    if (/^##\s/.test(text)) {
+      flush();
+      inFaq = /أسئلة شائعة|FAQ|Preguntas frecuentes|Questions fréquentes/i.test(text);
+      continue;
+    }
+    if (!inFaq) continue;
+    if (/^###\s/.test(text)) { flush(); q = text.replace(/^###\s*/, ''); continue; }
+    if (q && text) a.push(text.replace(/^[-•]\s*/, ''));
+  }
+  flush();
+  return items.length
+    ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items }
+    : null;
+}
+async function articleBodyHtml(env, req, id, lang, canonical, name, desc) {
+  const data = await loadContent(env, req);
+  const num = Number(String(id || '').replace(/^ai-/, ''));
+  const post = data && Array.isArray(data.blog)
+    ? data.blog.find((b) => b.id === num) : null;
+  if (!post || !post.content) return null;
+  const raw = post.content[lang] || post.content.en || post.content.ar || '';
+  if (!raw) return null;
+  let body = '';
+  if ((lang === 'es' || lang === 'fr') && !post.content[lang]) {
+    body += '<p class="mw-lang-note">' + (lang === 'es'
+      ? 'ℹ️ El cuerpo de este artículo aún no está traducido al español; se muestra en inglés.'
+      : "ℹ️ Le corps de cet article n'est pas encore traduit en français ; il est affiché en anglais.")
+      + '</p>';
+  }
+  body += mdToHtml(raw);
+  const words = String(post.content.ar || raw).split(/\s+/).length;
+  const mins = Math.max(2, Math.round(words / 160));
+  const readLabel = { ar: mins + ' دقائق قراءة', en: mins + ' min read',
+    es: mins + ' min', fr: mins + ' min' }[lang] || (mins + ' min read');
+  let dateLabel = '';
+  if (post.publishedDate) {
+    const loc = { ar: 'ar', en: 'en-GB', es: 'es-ES', fr: 'fr-FR' }[lang] || 'en-GB';
+    dateLabel = new Intl.DateTimeFormat(loc,
+      { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(post.publishedDate + 'T00:00:00Z'));
+  }
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Article',
+    headline: name, description: desc, inLanguage: lang,
+    datePublished: post.publishedDate || undefined,
+    dateModified: post.updatedDate || post.publishedDate || undefined,
+    author: { '@type': 'Organization', name: 'MindWeave Team' },
+    publisher: { '@type': 'Organization', name: 'MindWeave' },
+    mainEntityOfPage: canonical }];
+  const faq = faqJsonLd(raw);
+  if (faq) ld.push(faq);
+  return { body, category: pick(post.category, lang), icon: post.icon || '',
+    dateLabel, readLabel,
+    jsonLd: ld.map((o) => '<script type="application/ld+json">'
+      + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>').join('') };
+}
+
 async function pageWithMeta(kind, req, env) {
   const url = new URL(req.url);
   const id = url.searchParams.get('id');
@@ -315,6 +465,25 @@ async function pageWithMeta(kind, req, env) {
   if (kind === 'article') {
     out = out.replace('<h1 id="articleTitle"></h1>',
       '<h1 id="articleTitle">' + esc(name) + '</h1>');
+    if (entry) {
+      const rendered = await articleBodyHtml(env, req, id,
+        claimed ? lang : 'ar', canonical, name, desc);
+      if (rendered) {
+        out = out.replace(/<div class="article-content reveal" id="articleContent">[\s\S]*?<\/div>\s*<section class="article-cta/,
+          '<div class="article-content reveal" id="articleContent">'
+          + rendered.body + '</div>\n  <section class="article-cta');
+        out = out.replace('<span class="article-category" id="articleCategory"></span>',
+          '<span class="article-category" id="articleCategory">'
+          + esc(rendered.category) + '</span>');
+        out = out.replace('<span id="articleDate"></span>',
+          '<span id="articleDate">📅 ' + esc(rendered.dateLabel) + '</span>');
+        out = out.replace('<span id="articleReadTime"></span>',
+          '<span id="articleReadTime">⏱️ ' + esc(rendered.readLabel) + '</span>');
+        out = out.replace('<div id="articleIcon"></div>',
+          '<div id="articleIcon">' + esc(rendered.icon) + '</div>');
+        out = out.replace('</head>', rendered.jsonLd + '</head>');
+      }
+    }
   } else {
     out = out.replace('<h1>منتجات MindWeave الرقمية</h1>', '<h1>' + esc(name) + '</h1>');
   }
