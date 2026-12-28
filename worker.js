@@ -222,14 +222,17 @@ async function assistant(req, env) {
     .filter(e => e.content);
   const system = `You are the MindWeave assistant. Reply in language code ${language}. Be helpful, concise, truthful.
 Verified catalogue (the only prices you may state, exactly as shown in the store): Professional ChatGPT Prompt Bundle $19.99; AI Project Management Notion Template $29.99; Prompt Engineering Guide $14.99; MindWeave books on Gumroad from $2.99 to $7.49, final price shown on Gumroad at checkout. Never invent any other price, discount, rating, sales figure or availability; if asked about a price not listed here, say the current price is shown in the store.
-Direct payment is paused; Gumroad handles book checkout. Free: the library downloads and 10 free prompts.
+Direct payment is paused; Gumroad handles book checkout. Do not invent cart/checkout steps for paid products: point to the store page for product details and Gumroad links. Free: the library downloads and 10 free prompts.
 Link format: always Markdown with a readable label in the reply language, e.g. [Store](/store), [Free Library](/library), [Prompt Lab](/prompt-lab), [Blog](/blog), [Cart](/cart). Never output a bare path like /store and never a .html path.`;
   const out = await chat(env, system, history, message, 500);
   if (out) return json(req, { answer: out.answer, model: out.model, fallback: false, latencyMs: Date.now() - t0 });
   return json(req, {
-    answer: language === 'ar'
-      ? 'المساعد الذكي غير متاح مؤقتاً. أقدر أوجهك: المتجر /store، المكتبة المجانية /library، Prompt Lab في /prompt-lab، والمدونة /blog.'
-      : 'The AI assistant is temporarily unavailable. Try /store, /library, /prompt-lab or /blog.',
+    answer: {
+      ar: 'المساعد الذكي غير متاح مؤقتاً. أقدر أوجهك: [المتجر](/store)، [المكتبة المجانية](/library)، [Prompt Lab](/prompt-lab)، و[المدونة](/blog).',
+      en: 'The AI assistant is temporarily unavailable. Try the [Store](/store), [Free Library](/library), [Prompt Lab](/prompt-lab) or [Blog](/blog).',
+      es: 'El asistente de IA no está disponible temporalmente. Prueba la [tienda](/store), la [biblioteca gratuita](/library), [Prompt Lab](/prompt-lab) o el [blog](/blog).',
+      fr: "L'assistant IA est temporairement indisponible. Essayez la [boutique](/store), la [bibliothèque gratuite](/library), [Prompt Lab](/prompt-lab) ou le [blog](/blog).",
+    }[language] || 'The AI assistant is temporarily unavailable. Try the [Store](/store), [Free Library](/library), [Prompt Lab](/prompt-lab) or [Blog](/blog).',
     fallback: true, latencyMs: Date.now() - t0,
   });
 }
