@@ -128,7 +128,7 @@
         <article class="blog-card"><div class="blog-image">🚀</div><div class="blog-body"><div class="blog-category">أعمال</div><h3 class="blog-title"><a href="article.html?id=ai-26">كيف تبدأ مشروعك الجانبي باستخدام الذكاء الاصطناعي</a></h3><p class="blog-excerpt">أفكار عملية لتحويل مهاراتك في الذكاء الاصطناعي إلى مصدر دخل إضافي.</p><a href="article.html?id=ai-26" style="color:var(--primary);font-weight:700;text-decoration:none;margin-bottom:1rem">اقرأ المقال كاملاً ←</a><div class="blog-meta"><span>📅 <time datetime="2025-10-15">15 أكتوبر 2025</time></span><span>✍️ فريق MindWeave</span><span>⏱️ 2 دقائق قراءة</span></div></div></article>
         <article class="blog-card"><div class="blog-image">🎥</div><div class="blog-body"><div class="blog-category">تسويق</div><h3 class="blog-title"><a href="article.html?id=ai-27">نمو قناة يوتيوب باستخدام الذكاء الاصطناعي</a></h3><p class="blog-excerpt">استراتيجيات ذكية لزيادة المشتركين والمشاهدات باستخدام الذكاء الاصطناعي.</p><a href="article.html?id=ai-27" style="color:var(--primary);font-weight:700;text-decoration:none;margin-bottom:1rem">اقرأ المقال كاملاً ←</a><div class="blog-meta"><span>📅 <time datetime="2025-10-10">10 أكتوبر 2025</time></span><span>✍️ فريق MindWeave</span><span>⏱️ 2 دقائق قراءة</span></div></div></article>
       </div>
-      <section style="text-align:center;border:1px dashed var(--primary,#00D4FF);border-radius:16px;padding:1.4rem;margin:2rem auto;max-width:760px"><h2>🎁 10 أوامر عربية مجانية للذكاء الاصطناعي</h2><p>أوامر عملية جاهزة للنسخ للمحتوى والتسويق والعمل والتعلّم — دون حساب ودون بريد.</p><p><a href="/free-arabic-prompts" data-cta="blog:free_arabic_prompts" style="font-weight:900">انسخ الأوامر العشرة مجانًا ←</a> · <a href="/ai-roi-calculator" data-cta="blog:roi_calculator" style="font-weight:900">حاسبة جدوى الذكاء الاصطناعي المجانية ←</a></p></section>
+      <section id="blogFreePromo" style="text-align:center;border:1px dashed var(--primary,#00D4FF);border-radius:16px;padding:1.4rem;margin:2rem auto;max-width:760px"><h2>🎁 10 أوامر عربية مجانية للذكاء الاصطناعي</h2><p>أوامر عملية جاهزة للنسخ للمحتوى والتسويق والعمل والتعلّم — دون حساب ودون بريد.</p><p><a href="/free-arabic-prompts" data-cta="blog:free_arabic_prompts" style="font-weight:900">انسخ الأوامر العشرة مجانًا ←</a> · <a href="/ai-roi-calculator" data-cta="blog:roi_calculator" style="font-weight:900">حاسبة جدوى الذكاء الاصطناعي المجانية ←</a></p></section>
   </main>
 
   <footer>
@@ -172,12 +172,20 @@
             </div>
           `;
         }).join('');
+        applyBlogSearch();
       } catch (e) {
         console.error(e);
         document.getElementById('blogGrid').innerHTML = `<p style="color:var(--text-muted)">${({ar:'تعذر تحميل المقالات حالياً. حدّث الصفحة وحاول مرة أخرى.',en:'Articles could not be loaded right now. Refresh and try again.',es:'No se pudieron cargar los artículos. Actualiza la página e inténtalo de nuevo.',fr:'Impossible de charger les articles. Actualisez la page.'})[currentLang]||'Articles could not be loaded right now.'}</p>`;
       }
     }
 
+    function applyBlogSearch() {
+      const input = document.getElementById('blogSearch');
+      const q = (input ? input.value : '').trim().toLowerCase();
+      document.querySelectorAll('.blog-card').forEach(c => {
+        c.style.display = (!q || c.textContent.toLowerCase().includes(q)) ? '' : 'none';
+      });
+    }
     function updateCartCount() {
       const cart = JSON.parse(localStorage.getItem('mw_cart') || '[]');
       document.getElementById('cartCount').textContent = cart.length;
@@ -197,7 +205,48 @@
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       document.title = {ar:'مدونة MindWeave | مقالات الذكاء الاصطناعي',en:'MindWeave Blog | AI Articles',es:'Blog MindWeave | Artículos de IA',fr:'Blog MindWeave | Articles IA'}[currentLang] || document.title;
-      document.querySelectorAll('#blogKeywordLinks a').forEach(a=>{try{const u=new URL(a.href);if(currentLang==='ar')u.searchParams.delete('lang');else u.searchParams.set('lang',currentLang);a.href=u.pathname+u.search;}catch(e){}});
+      const kwText = {
+        ar:['أدلة عملية:','أدلة الكلمات المفتاحية',{'ai-11':'أفضل أدوات الذكاء الاصطناعي المجانية','ai-33':'برومبتات جاهزة بالعربية','ai-10':'أدوات مجانية للطلاب','ai-34':'ChatGPT أم Claude أم Gemini مجاناً؟','ai-35':'كيف تزيد تركيزك','ai-36':'أفضل ذكاء اصطناعي للكتابة بالعربية'}],
+        en:['Practical guides:','Keyword guides',{'ai-11':'Best free AI tools','ai-33':'Ready-made prompts','ai-10':'Free tools for students','ai-34':'ChatGPT vs Claude vs Gemini, free?','ai-35':'How to improve your focus','ai-36':'Best AI for Arabic writing'}],
+        es:['Guías prácticas:','Guías por palabra clave',{'ai-11':'Las mejores herramientas de IA gratuitas','ai-33':'Prompts listos para usar','ai-10':'Herramientas gratuitas para estudiantes','ai-34':'¿ChatGPT, Claude o Gemini gratis?','ai-35':'Cómo mejorar tu concentración','ai-36':'La mejor IA para escribir en árabe'}],
+        fr:['Guides pratiques :','Guides par mot-clé',{'ai-11':"Meilleurs outils d'IA gratuits",'ai-33':"Prompts prêts à l'emploi",'ai-10':'Outils gratuits pour étudiants','ai-34':'ChatGPT, Claude ou Gemini gratuit ?','ai-35':'Comment améliorer sa concentration','ai-36':"Meilleure IA pour écrire en arabe"}]
+      }[currentLang];
+      const kw = document.getElementById('blogKeywordLinks');
+      if (kw && kwText) {
+        kw.setAttribute('aria-label', kwText[1]);
+        const strong = kw.querySelector('strong'); if (strong) strong.textContent = kwText[0];
+        kw.querySelectorAll('a').forEach(a=>{
+          try {
+            const u = new URL(a.href);
+            const id = u.searchParams.get('id');
+            if (id && kwText[2][id]) a.textContent = kwText[2][id];
+            if (currentLang==='ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', currentLang);
+            a.href = u.pathname + u.search;
+          } catch(e){}
+        });
+      }
+      const heroT = {ar:['مدونة MindWeave','أحدث المقالات والدروس في عالم الذكاء الاصطناعي'],en:['MindWeave Blog','The latest articles and tutorials from the world of AI'],es:['Blog MindWeave','Los últimos artículos y tutoriales del mundo de la IA'],fr:['Blog MindWeave',"Les derniers articles et tutoriels du monde de l'IA"]}[currentLang];
+      if (heroT) {
+        const h1 = document.querySelector('.hero h1'); if (h1) h1.textContent = heroT[0];
+        const sub = document.querySelector('.hero p[data-i18n="blog.subtitle"]'); if (sub) sub.textContent = heroT[1];
+      }
+      const promoT = {
+        ar:['🎁 10 أوامر عربية مجانية للذكاء الاصطناعي','أوامر عملية جاهزة للنسخ للمحتوى والتسويق والعمل والتعلّم — دون حساب ودون بريد.','انسخ الأوامر العشرة مجانًا ←','حاسبة جدوى الذكاء الاصطناعي المجانية ←'],
+        en:['🎁 10 free Arabic AI prompts','Practical copy-ready prompts for content, marketing, work and learning — no account, no email.','Copy the ten prompts free →','Free AI ROI calculator →'],
+        es:['🎁 10 prompts de IA gratuitos en árabe','Prompts prácticos listos para copiar para contenido, marketing, trabajo y aprendizaje, sin cuenta ni correo.','Copia los diez prompts gratis →','Calculadora gratuita de rentabilidad de IA →'],
+        fr:['🎁 10 prompts IA gratuits en arabe',"Prompts pratiques prêts à copier pour le contenu, le marketing, le travail et l'apprentissage — sans compte ni e-mail.",'Copier les dix prompts gratuitement →','Calculateur gratuit de rentabilité IA →']
+      }[currentLang];
+      const promo = document.getElementById('blogFreePromo');
+      if (promo && promoT) {
+        const h2 = promo.querySelector('h2'); if (h2) h2.textContent = promoT[0];
+        const pp = promo.querySelector('p'); if (pp) pp.textContent = promoT[1];
+        promo.querySelectorAll('a').forEach(a=>{
+          const href = a.getAttribute('href') || '';
+          if (href.includes('free-arabic-prompts')) a.textContent = promoT[2];
+          if (href.includes('ai-roi-calculator')) a.textContent = promoT[3];
+          try { const u = new URL(a.href); if (currentLang==='ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', currentLang); a.href = u.pathname + u.search; } catch(e){}
+        });
+      }
       document.querySelectorAll('nav a[href^="/"], footer a[href^="/"]').forEach(a=>{try{const u=new URL(a.href);if(currentLang==='ar')u.searchParams.delete('lang');else u.searchParams.set('lang',currentLang);a.href=u.pathname+u.search;}catch(e){}});
     }
     function setBlogLang(code) {
@@ -219,5 +268,5 @@
   <script src="ai-assistant.js?v=20261228b"></script>
   <script src="analytics.js?v=20261222a"></script>
 <script src="assets/article-template.js?v=20261222b"></script>
-<script src="mw-live-fixes.js?v=20261228b"></script><script>document.getElementById('blogSearch')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.blog-card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none');});</script></body>
+<script src="mw-live-fixes.js?v=20261228c"></script><script>document.getElementById('blogSearch')?.addEventListener('input',()=>{if(typeof applyBlogSearch==='function')applyBlogSearch();});</script></body>
 </html>

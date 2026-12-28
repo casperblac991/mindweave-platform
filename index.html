@@ -1087,12 +1087,12 @@ body[data-lang="en"] .notification {
       <div id="searchResults" class="search-results"></div>
     </div>
     <div class="lang-selector" id="langSelector">
-      <button class="lang-btn" id="langBtn">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">
         <span id="currentLangFlag">🇸🇦</span>
         <span id="currentLangLabel">العربية</span>
         <span>▼</span>
       </button>
-      <div class="lang-dropdown" id="langMenu">
+      <div class="lang-dropdown" id="langMenu" role="menu">
         <div class="lang-option" data-lang="ar">🇸🇦 العربية</div>
         <div class="lang-option" data-lang="en">🇬🇧 English</div>
         <div class="lang-option" data-lang="es">🇪🇸 Español</div>
@@ -1489,15 +1489,21 @@ function changeLanguage(lang) {
   localStorage.setItem('mw_lang', lang);
   try { const u = new URL(location.href); if (lang === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
   updateLanguage();
-  toggleLangMenu();
+  closeLangMenu();
   /* Non-data-i18n sections (offers/FAQ/CPAGrip/creator/sticky/assistant)
      re-render in the new language without a reload. */
   document.dispatchEvent(new CustomEvent('mw:languagechange', { detail: { lang } }));
   if (window.__mwApplyLanguage) window.__mwApplyLanguage();
 }
 
+function closeLangMenu() {
+  document.getElementById('langSelector')?.classList.remove('active');
+  document.getElementById('langBtn')?.setAttribute('aria-expanded', 'false');
+}
 function toggleLangMenu() {
-  document.getElementById('langSelector').classList.toggle('active');
+  const sel = document.getElementById('langSelector');
+  const open = sel.classList.toggle('active');
+  document.getElementById('langBtn')?.setAttribute('aria-expanded', String(open));
 }
 
 // ========== Cart Functions ==========
@@ -1850,9 +1856,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.lang-selector')) {
-      document.getElementById('langSelector')?.classList.remove('active');
-    }
+    if (!e.target.closest('.lang-selector')) closeLangMenu();
   });
   
   // Reveal Animation
@@ -1933,5 +1937,5 @@ document.addEventListener('DOMContentLoaded', () => {
 <a href="/free-arabic-prompts" data-cta="hero:sticky_free_arabic_prompts" class="sticky-mobile-cta" style="display:none;position:fixed;bottom:14px;inset-inline:14px;z-index:9999;text-align:center;padding:1rem;border-radius:999px;background:#6d28d9;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">🎁 10 أوامر عربية مجانية — بدون بريد</a>
 <style>@media (max-width:768px){.sticky-mobile-cta{display:block !important} body{padding-bottom:84px}}</style>
 
-<script src="mw-live-fixes.js?v=20261228b"></script></body>
+<script src="mw-live-fixes.js?v=20261228c"></script></body>
     </html>

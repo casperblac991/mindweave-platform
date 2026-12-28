@@ -372,6 +372,49 @@
     ["الموقع يعمل عبر HTTPS ونقيد الوصول إلى البيانات بمن يحتاجها لتشغيل المنصة. إذا تغيرت طريقة معالجتنا للبيانات سنحدّث هذه الصفحة وتاريخها أعلاه قبل تطبيق التغيير على بيانات جديدة.","The site runs over HTTPS and we restrict data access to those who need it to operate the platform. If how we process data changes, we will update this page and its date above before applying the change to new data.","El sitio funciona por HTTPS y restringimos el acceso a los datos a quienes lo necesitan para operar la plataforma. Si cambia cómo procesamos los datos, actualizaremos esta página y su fecha antes de aplicar el cambio a datos nuevos."],
     ["صفحة التواصل","Contact page","Página de contacto"],
     ["عناوين العروض وأوصافها تأتي من CPAGrip كما هي وقد تظهر بلغة المزود دون ترجمة؛ راجع شروط كل عرض قبل المتابعة.","Offer titles and descriptions come from CPAGrip as-is and may appear in the provider's language without translation; check each offer's terms before continuing.","Los títulos y descripciones de las ofertas vienen de CPAGrip tal cual y pueden aparecer en el idioma del proveedor sin traducción; revisa las condiciones de cada oferta antes de continuar."],
+    ["الخطوة المدفوعة بعد العينة:","The paid step after the sample:","El paso de pago tras la muestra:"],
+    ["AI Guide — دليل عملي بالإنجليزية، $7.49 على Gumroad","AI Guide — a practical guide in English, $7.49 on Gumroad","AI Guide: guía práctica en inglés, $7.49 en Gumroad"],
+    ["(الدفع والتسليم عبر Gumroad)","(payment and delivery via Gumroad)","(pago y entrega vía Gumroad)"],
+    ["افتح الأوامر العشرة","Open the ten prompts","Abre los diez prompts"],
+    ["جرّب Prompt Lab","Try Prompt Lab","Prueba Prompt Lab"],
+    ["AI Guide — دليل عملي بالإنجليزية عن الذكاء الاصطناعي · $7.49 · الدفع والتسليم عبر Gumroad","AI Guide — a practical English guide to AI · $7.49 · payment and delivery via Gumroad","AI Guide: guía práctica en inglés sobre IA · $7.49 · pago y entrega vía Gumroad"],
+    ["اشترِ من Gumroad — $7.49","Buy on Gumroad — $7.49","Comprar en Gumroad — $7.49"],
+    ["بقية الكتب والمنتجات وعروض الشركاء أسفل الصفحة؛ عروض الشركاء خارجية وقد تدفع عمولة للموقع عند إكمال إجراء مؤهل — راجع شروط كل عرض قبل المتابعة.","More books, products and partner offers are below; partner offers are external and may pay the site a commission for a qualifying action — check each offer’s terms before continuing.","Más libros, productos y ofertas de socios están abajo; las ofertas de socios son externas y pueden pagar una comisión al sitio por una acción válida: revisa las condiciones de cada oferta antes de continuar."],
+    ["🎁 هديتك جاهزة هنا / Your gift is ready here:","🎁 Your gift is ready here:","🎁 Tu regalo está listo aquí:"],
+    ["اختياري، بلا حساب. الهدية تظهر هنا فوراً. Optional, no account; the gift opens here instantly.","Optional, no account; the gift opens here instantly.","Opcional, sin cuenta; el regalo se abre aquí al instante."],
+    ["إلغاء الاشتراك / Unsubscribe","Unsubscribe","Cancelar la suscripción"],
+    ["للأولياء: عيّنة قصة وألغاز للأطفال","For parents: a free kids story & puzzles sample","Para padres: muestra gratuita de cuento y puzles para niños"],
+    ["هدية مستقلة عن النشرة المهنية — افتحها مباشرة، دون بريد ودون حساب. · For parents: a free kids story & puzzles sample, separate from the newsletter — no email needed. · Para padres: muestra gratuita sin correo. · Pour les parents : échantillon gratuit sans e-mail.","A gift separate from the professional newsletter — open it directly, no email and no account needed.","Un regalo independiente del boletín profesional: ábrelo directamente, sin correo y sin cuenta."],
+    ["عيّنة قصة وألغاز للأطفال — دون بريد","Kids story & puzzles sample — no email","Muestra de cuento y puzles para niños, sin correo"],
+    ["الجيولوجيا ببساطة","Geology, simply","Geología, explicado fácil"],
+    ["الطقس ببساطة","Weather, simply","El clima, explicado fácil"],
+    ["دماغ الإنسان ببساطة","The human brain, simply","El cerebro humano, explicado fácil"],
+    ["أعظم اختراعات العلم","Great inventions of science","Grandes inventos de la ciencia"],
+    ["الضوء والصوت ببساطة","Light and sound, simply","Luz y sonido, explicado fácil"],
+    ["الديناصورات ببساطة","Dinosaurs, simply","Dinosaurios, explicado fácil"],
+    ["🧮 حاسبة جدوى الذكاء الاصطناعي — مجانية ودون حساب","🧮 Free AI ROI calculator — no account","🧮 Calculadora gratuita de rentabilidad de IA, sin cuenta"],
+    ["· اختياري، بلا حساب / Optional, no account needed","· Optional, no account needed","· Opcional, sin cuenta"],
+    ["🎁 10 أوامر عربية مجانية — بدون بريد","🎁 10 free Arabic prompts — no email","🎁 10 prompts gratis en árabe, sin correo"],
+    ["مدونة MindWeave","MindWeave Blog","Blog MindWeave"],
+    ["أحدث المقالات والدروس في عالم الذكاء الاصطناعي","The latest articles and tutorials from the world of AI","Los últimos artículos y tutoriales del mundo de la IA"],
+    ["أدلة عملية:","Practical guides:","Guías prácticas:"],
+    ["أدلة الكلمات المفتاحية","Keyword guides","Guías por palabra clave"],
+    ["أفضل أدوات الذكاء الاصطناعي المجانية","Best free AI tools","Las mejores herramientas de IA gratuitas"],
+    ["برومبتات جاهزة بالعربية","Ready-made prompts","Prompts listos para usar"],
+    ["أدوات مجانية للطلاب","Free tools for students","Herramientas gratuitas para estudiantes"],
+    ["ChatGPT أم Claude أم Gemini مجاناً؟","ChatGPT vs Claude vs Gemini, free?","¿ChatGPT, Claude o Gemini gratis?"],
+    ["كيف تزيد تركيزك","How to improve your focus","Cómo mejorar tu concentración"],
+    ["أفضل ذكاء اصطناعي للكتابة بالعربية","Best AI for Arabic writing","La mejor IA para escribir en árabe"],
+    ["🎁 10 أوامر عربية مجانية للذكاء الاصطناعي","🎁 10 free Arabic AI prompts","🎁 10 prompts de IA gratuitos en árabe"],
+    ["أوامر عملية جاهزة للنسخ للمحتوى والتسويق والعمل والتعلّم — دون حساب ودون بريد.","Practical copy-ready prompts for content, marketing, work and learning — no account, no email.","Prompts prácticos listos para copiar para contenido, marketing, trabajo y aprendizaje, sin cuenta ni correo."],
+    ["انسخ الأوامر العشرة مجانًا ←","Copy the ten prompts free →","Copia los diez prompts gratis →"],
+    ["حاسبة جدوى الذكاء الاصطناعي المجانية ←","Free AI ROI calculator →","Calculadora gratuita de rentabilidad de IA →"],
+    ["حوّل الفكرة إلى أمر قابل للاستخدام","Turn the idea into a usable prompt","Convierte la idea en un prompt utilizable"],
+    ["جرّب Prompt Lab مجانًا أو ابدأ من مجموعة الأوامر العملية.","Try Prompt Lab free or start from the practical prompt pack.","Prueba Prompt Lab gratis o empieza con el pack de prompts prácticos."],
+    ["📖 مقالات ذات صلة","📖 Related articles","📖 Artículos relacionados"],
+    ["منصة عالمية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، وأدوات الإبداع.","A complete global platform for AI prompts, digital templates and creative tools.","Plataforma global integral de prompts de IA, plantillas digitales y herramientas creativas."],
+    ["← العودة إلى المدونة","← Back to the blog","← Volver al blog"],
+    ["فريق MindWeave","MindWeave Team","Equipo MindWeave"],
   ];
   /* Variant lookup: any of the AR/EN/ES forms maps to the full triple, so a
      node first rendered in English (CPAGrip, assistant, product cards) can
@@ -404,10 +447,220 @@
     'ابحث بالعنوان…':'Rechercher par titre…','بحث في المقالات':'Rechercher des articles',
     'اكتب سؤالك…':'Écrivez votre question…','Ask a question…':'Écrivez votre question…',
     'بريدك الإلكتروني (اختياري)':'Votre e-mail (facultatif)','العودة للأعلى':'Retour en haut',
+    "🚀 سجّل حساب مجاناً":"🚀 Inscription gratuite",
+    "سجّل حساب مجاناً":"Inscription gratuite",
+    "🔐 دخول":"🔐 Connexion",
+    "دخول":"Connexion",
+    "إنشاء حساب":"Créer un compte",
+    "تسجيل الدخول":"Connexion",
+    "الاسم الكامل":"Nom complet",
+    "البريد الإلكتروني":"E-mail",
+    "كلمة المرور":"Mot de passe",
+    "ليس لديك حساب؟":"Pas encore de compte ?",
+    "هل لديك حساب بالفعل؟":"Vous avez déjà un compte ?",
+    "🎁 10 أوامر مجانية":"🎁 10 prompts gratuits",
+    "10 أوامر مجانية":"10 prompts gratuits",
+    "برنامج المبدعين":"Programme créateurs",
+    "تواصل معنا":"Contact",
+    "نَسِج العقول":"Tisser des esprits",
+    "بالذكاء الاصطناعي":"avec l’IA",
+    "🌍 منصة عربية لأوامر ومنتجات الذكاء الاصطناعي":"🌍 Plateforme arabe de prompts et produits IA",
+    "منصة عربية متكاملة لأوامر AI، القوالب الرقمية، والكتب الإلكترونية — مع Prompt Lab مجاني لاختبار أوامرك قبل الشراء":"Plateforme arabe complète de prompts IA, modèles numériques et livres électroniques — avec Prompt Lab gratuit pour tester avant d’acheter",
+    "منصة عربية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، والكتب الإلكترونية.":"Plateforme arabe complète de prompts IA, modèles numériques et livres électroniques.",
+    "منصة عربية متكاملة للذكاء الاصطناعي":"Plateforme arabe complète d’IA",
+    "🛒 استكشف المتجر":"🛒 Explorer la boutique",
+    "⚗️ جرّب Prompt Lab مجاناً":"⚗️ Essayer Prompt Lab gratuitement",
+    "🎁 احصل على 10 أوامر مجانية":"🎁 Obtenir 10 prompts gratuits",
+    "اشترك في النشرة البريدية واحصل فوراً على مجموعة أوامر ChatGPT المختارة مجاناً":"Abonnez-vous à la newsletter et recevez aussitôt un pack gratuit de prompts ChatGPT",
+    "احصل عليها →":"L’obtenir →",
+    "© 2026 MindWeave — منصة عربية للذكاء الاصطناعي 🧠":"© 2026 MindWeave — Plateforme arabe d’IA 🧠",
+    "© 2026 MindWeave — جميع الحقوق محفوظة 🧠":"© 2026 MindWeave — Tous droits réservés 🧠",
+    "راسلنا:":"Écrivez-nous :",
+    "🎁 عروض MindWeave الواضحة":"🎁 Offres MindWeave en toute clarté",
+    "ابدأ مجاناً، وادفع فقط إذا اخترت منتجاً مدفوعاً. اسأل مساعد الذكاء الاصطناعي في أسفل الصفحة عن أي عرض أو سؤال.":"Commencez gratuitement et ne payez que si vous choisissez un produit payant. Demandez à l’assistant IA en bas de page pour toute offre ou question.",
+    "مجاني":"Gratuit",
+    "10 أوامر جاهزة + مكتبة تحميلات + Prompt Lab":"10 prompts prêts + bibliothèque de téléchargements + Prompt Lab",
+    "احصل على المجاني":"Obtenir le pack gratuit",
+    "منتجات رقمية":"Produits numériques",
+    "حزمة أوامر $19.99 · قالب Notion $29.99 · دليل هندسة الأوامر $14.99":"Pack de prompts $19.99 · Modèle Notion $29.99 · Guide d’ingénierie de prompts $14.99",
+    "شاهد المتجر":"Voir la boutique",
+    "اسأل الذكاء الاصطناعي":"Demander à l’IA",
+    "أسئلة عن العروض، الأسعار، أو تعلّم الأوامر — جواب فوري داخل الموقع":"Questions sur les offres, les prix ou l’apprentissage des prompts — réponse immédiate sur le site",
+    "💬 اسأل المساعد":"💬 Demander à l’assistant",
+    "عروض الشركاء أسفل الصفحة خارجية وقد تدفع عمولة للموقع عند إكمال إجراء مؤهل؛ راجع شروط كل عرض قبل المتابعة.":"Les offres partenaires ci-dessous sont externes et peuvent verser une commission au site pour une action valide ; vérifiez les conditions de chaque offre avant de continuer.",
+    "موارد مجانية للتحميل":"Ressources gratuites à télécharger",
+    "مقال عملي في المدونة":"Articles pratiques du blog",
+    "دفع إلكتروني":"Paiement en ligne",
+    "تحديثات مجانية":"Mises à jour gratuites",
+    "سياسة استرداد وفق الشروط":"Remboursement selon les conditions",
+    "🛒 المتجر":"🛒 Boutique",
+    "منتجات":"Produits",
+    "مميزة":"vedettes",
+    "منتجات رقمية احترافية — تحميل فوري":"Produits numériques professionnels, livrés après l’achat selon chaque page produit",
+    "الكل":"Tous",
+    "🧠 أوامر AI":"🧠 Prompts IA",
+    "🎨 تصميم":"🎨 Design",
+    "📚 كتب":"📚 Livres",
+    "💻 برمجة":"💻 Programmation",
+    "عرض جميع المنتجات →":"Voir tous les produits →",
+    "التفاصيل":"Détails",
+    "التفاصيل · Details":"Détails",
+    "+ أضف للسلة":"+ Ajouter au panier",
+    "✓ تمت الإضافة":"✓ Ajouté",
+    "لا توجد تقييمات":"Aucune évaluation",
+    "اقرأ المزيد →":"Lire la suite →",
+    "اقرأ المقال كاملاً ←":"Lire l’article complet →",
+    "متجر المنتجات الرقمية":"Boutique de produits numériques",
+    "أدوات وأوامر ذكاء اصطناعي عملية لتسريع عملك":"Outils et prompts IA pratiques pour travailler plus vite",
+    "أوامر AI":"Prompts IA",
+    "كتب إلكترونية":"Livres électroniques",
+    "🎁 المجاني":"🎁 Gratuit",
+    "حزمة أوامر ChatGPT الاحترافية":"Pack professionnel de prompts ChatGPT",
+    "قالب Notion لإدارة المشاريع بالذكاء الاصطناعي":"Modèle Notion de gestion de projet avec IA",
+    "دليل هندسة الأوامر (Prompt Engineering)":"Guide d’ingénierie de prompts",
+    "بحث المنتجات":"Rechercher des produits",
+    "ابحث في المنتجات…":"Rechercher des produits…",
+    "عروض الشركاء · Partner Offers":"Offres partenaires",
+    "عروض متاحة حسب موقعك":"Offres disponibles selon votre localisation",
+    "تُحمَّل العروض بحسب موقعك بعد الضغط على الزر. قد يحصل الموقع على عمولة عند إكمال إجراء مؤهل عبر أحد الروابط.":"Les offres se chargent selon votre localisation après un clic sur le bouton. Le site peut recevoir une commission pour une action valide via un lien.",
+    "العروض مقدمة من جهات خارجية وقد تتطلب تسجيلًا أو إكمال خطوات. راجع الشروط قبل المتابعة.":"Les offres viennent de fournisseurs externes et peuvent exiger une inscription ou des étapes supplémentaires. Vérifiez les conditions avant de continuer.",
+    "عناوين العروض وأوصافها تأتي من CPAGrip كما هي وقد تظهر بلغة المزود دون ترجمة؛ راجع شروط كل عرض قبل المتابعة.":"Les titres et descriptions des offres viennent de CPAGrip tels quels et peuvent apparaître dans la langue du fournisseur sans traduction ; vérifiez les conditions de chaque offre avant de continuer.",
+    "اعرض العروض المناسبة لبلدك":"Afficher les offres pour ma localisation",
+    "بالضغط، يرسل متصفحك طلبًا إلى CPAGrip مع بيانات تقنية مثل عنوان IP ونوع المتصفح لتحديد العروض المناسبة لموقعك.":"En cliquant, votre navigateur envoie une demande à CPAGrip avec des données techniques comme votre adresse IP et votre navigateur pour trouver des offres adaptées à votre localisation.",
+    "✨ لماذا MindWeave؟":"✨ Pourquoi MindWeave ?",
+    "ميزات":"Fonctions pratiques",
+    "لا تجدها":"en un seul endroit",
+    "في أي مكان آخر":"",
+    "جديد":"Nouveau",
+    "اختبر وولّد أوامر احترافية مجاناً قبل الشراء":"Testez et générez des prompts professionnels gratuitement avant d’acheter",
+    "منتجات حقيقية":"Produits réels",
+    "منتجات رقمية تُسلَّم بعد إتمام الشراء وفق تفاصيل كل منتج":"Produits numériques livrés après l’achat, selon chaque page produit",
+    "بيع أوامرك وقوالبك وبرنامج المبدعين قيد الإعداد — تُحدد العمولة كتابةً قبل أي بيع":"Vendez vos prompts et modèles. Le programme créateurs est en préparation — la commission est fixée par écrit avant toute vente",
+    "💰 برنامج المبدعين":"💰 Programme créateurs",
+    "حوّل إبداعك":"Transformez votre créativité",
+    "إلى دخل":"en revenus",
+    "انضم إلى مجتمع المبدعين في MindWeave — بيع أوامرك، قوالبك، وأدواتك الرقمية والعمولة تُحدد في اتفاق مكتوب قبل الإطلاق.":"Rejoignez la communauté de créateurs MindWeave — vendez vos prompts, modèles et outils numériques. La commission est fixée par écrit avant le lancement.",
+    "قيد الإعداد":"En préparation",
+    "عمولة المبدع":"Commission du créateur",
+    "التسجيل كمبدع · Free Creator Signup":"Inscription créateur gratuite",
+    "🔐 دخول · Login":"🔐 Connexion",
+    "🚀 ابدأ مجاناً":"🚀 Commencer gratuitement",
+    "أنشئ حساب مبدع في أقل من دقيقة":"Créez un compte créateur en moins d’une minute",
+    "ارفع منتجك الرقمي":"Téléversez votre produit numérique",
+    "أوامر AI، قوالب، كتب إلكترونية":"Prompts IA, modèles, livres électroniques",
+    "ابدأ الكسب":"Commencez à gagner",
+    "لا بيع ولا عمولة قبل اتفاق مكتوب وإطلاق رسمي":"Aucune vente ni commission avant un accord écrit et le lancement officiel",
+    "أوافق على استلام رسائل النشرة والتحديثات من MindWeave.":"J’accepte de recevoir la newsletter et les nouveautés de MindWeave.",
+    "إزاي أستلم المنتج؟ · How do I receive my product?":"Comment recevoir mon produit ?",
+    "تُسلَّم المنتجات الرقمية بعد إتمام الشراء وفق تفاصيل صفحة المنتج، وتواصل معنا من صفحة التواصل إن واجهت مشكلة في الاستلام. · Digital products are delivered after checkout as described on the product page; contact us if delivery fails.":"Les produits numériques sont livrés après l’achat selon la page du produit ; contactez-nous si la livraison échoue.",
+    "أقدر أجرّب قبل الشراء؟ · Can I try before buying?":"Puis-je essayer avant d’acheter ?",
+    "أيوه، Prompt Lab مجاني لاختبار أوامرك قبل الشراء. · Yes, the free Prompt Lab lets you test prompts before buying.":"Oui, Prompt Lab est gratuit pour tester vos prompts avant d’acheter.",
+    "فيه ضمان استرداد؟ · Money-back guarantee?":"Quelle est la politique de remboursement ?",
+    "إذا لم يُسلَّم المنتج الرقمي أو كان به عيب تقني، نصلحه أو نسترد خلال 30 يوماً وفق الشروط. · If a digital product is not delivered or has a technical defect, we repair or refund within 30 days, per the terms.":"Si un produit numérique n’est pas livré ou présente un défaut technique, nous le réparons ou le remboursons sous 30 jours, selon les conditions.",
+    "🛒 استكشف المتجر · Explore the Store":"🛒 Explorer la boutique",
+    "اكتشف منصاتنا الأخرى · Explore our other platforms":"Découvrez nos autres plateformes",
+    "ألعاب وسماعات وأجهزة ذكاء اصطناعي":"Jeux, casques et gadgets IA",
+    "تفسير الأحلام":"Interprétation des rêves",
+    "قصص الأطفال":"Histoires pour enfants",
+    "📚 Our Books · كتبنا":"📚 Nos livres",
+    "Practical English guides — AI, money, science, culture & politics · أدلة عملية بالإنجليزية":"Guides pratiques en anglais — IA, argent, science, culture et politique",
+    "دليل الذكاء الاصطناعي":"Guide IA",
+    "المال والأعمال":"Argent et affaires",
+    "دليل العلوم":"Guide science",
+    "دليل الثقافة":"Guide culture",
+    "دليل السياسة":"Guide politique",
+    "الفضاء ببساطة":"L’espace, expliqué simplement",
+    "جسم الإنسان ببساطة":"Le corps humain, expliqué simplement",
+    "الأرض والمناخ ببساطة":"La Terre et le climat, expliqué simplement",
+    "الكيمياء ببساطة":"Chimie, expliqué simplement",
+    "الفيزياء ببساطة":"Physique, expliqué simplement",
+    "المحيطات ببساطة":"Océans, expliqué simplement",
+    "الأحياء ببساطة":"Biologie, expliqué simplement",
+    "الطاقة ببساطة":"Énergie, expliqué simplement",
+    "النباتات ببساطة":"Plantes, expliqué simplement",
+    "الحيوانات ببساطة":"Animaux, expliqué simplement",
+    "كتب MindWeave على Gumroad":"Livres MindWeave sur Gumroad",
+    "روابط خارجية: إتمام الشراء والدفع والاسترداد يتم على Gumroad، والسعر النهائي هو المعروض هناك. لا حاجة لحساب MindWeave للشراء من Gumroad.":"Liens externes : l’achat, le paiement et les remboursements se font sur Gumroad, où le prix final est affiché. Aucun compte MindWeave n’est requis pour acheter sur Gumroad.",
+    "روابط خارجية: إتمام الشراء والدفع والاسترداد يتم على Gumroad، والسعر النهائي هو المعروض هناك. لا حاجة لحساب MindWeave لشراء الكتب.":"Liens externes : l’achat, le paiement et les remboursements se font sur Gumroad, où le prix final est affiché. Aucun compte MindWeave n’est requis pour acheter les livres.",
+    "رموز QR":"Codes QR",
+    "Scan a QR code — أو اضغط على أي بطاقة لفتح الرابط مباشرة · Weaver NEO MindWeave":"Scannez un QR code, ou touchez une carte pour ouvrir le lien · Weaver NEO MindWeave",
+    "🌙 تفسير الأحلام | 🛒 عروض تقنية | 🤖 أدوات AI | 📚 قصص أطفال عربية مجانية — Barcelona":"🌙 Interprétation des rêves | 🛒 Offres tech | 🤖 Outils IA | 📚 Histoires pour enfants gratuites en arabe — Barcelone",
+    "فيسبوك":"Facebook",
+    "إنستغرام":"Instagram",
+    "يوتيوب":"YouTube",
+    "🎁 10 أوامر عربية مجانية — انسخ وجرّب فورًا":"🎁 10 prompts gratuits en arabe — copiez et essayez tout de suite",
+    "سياسة الخصوصية":"Politique de confidentialité",
+    "بحث...":"Rechercher...",
+    "بريدك الإلكتروني...":"Votre e-mail...",
+    "بريدك الإلكتروني":"Votre e-mail",
+    "أدخل اسمك هنا":"Entrez votre nom",
+    "أدخل اسمك":"Entrez votre nom",
+    "الخطوة المدفوعة بعد العينة:":"L’étape payante après l’échantillon :",
+    "AI Guide — دليل عملي بالإنجليزية، $7.49 على Gumroad":"AI Guide — guide pratique en anglais, $7.49 sur Gumroad",
+    "(الدفع والتسليم عبر Gumroad)":"(paiement et livraison via Gumroad)",
+    "افتح الأوامر العشرة":"Ouvrir les dix prompts",
+    "جرّب Prompt Lab":"Essayer Prompt Lab",
+    "AI Guide — دليل عملي بالإنجليزية عن الذكاء الاصطناعي · $7.49 · الدفع والتسليم عبر Gumroad":"AI Guide — guide pratique en anglais sur l’IA · $7.49 · paiement et livraison via Gumroad",
+    "اشترِ من Gumroad — $7.49":"Acheter sur Gumroad — $7.49",
+    "بقية الكتب والمنتجات وعروض الشركاء أسفل الصفحة؛ عروض الشركاء خارجية وقد تدفع عمولة للموقع عند إكمال إجراء مؤهل — راجع شروط كل عرض قبل المتابعة.":"D’autres livres, produits et offres partenaires sont ci-dessous ; les offres partenaires sont externes et peuvent verser une commission au site pour une action valide — vérifiez les conditions de chaque offre avant de continuer.",
+    "🎁 هديتك جاهزة هنا / Your gift is ready here:":"🎁 Votre cadeau est prêt ici :",
+    "اختياري، بلا حساب. الهدية تظهر هنا فوراً. Optional, no account; the gift opens here instantly.":"Facultatif, sans compte ; le cadeau s’ouvre ici immédiatement.",
+    "إلغاء الاشتراك / Unsubscribe":"Se désinscrire",
+    "للأولياء: عيّنة قصة وألغاز للأطفال":"Pour les parents : échantillon gratuit d’histoire et d’énigmes pour enfants",
+    "هدية مستقلة عن النشرة المهنية — افتحها مباشرة، دون بريد ودون حساب. · For parents: a free kids story & puzzles sample, separate from the newsletter — no email needed. · Para padres: muestra gratuita sin correo. · Pour les parents : échantillon gratuit sans e-mail.":"Un cadeau indépendant de la newsletter professionnelle — ouvrez-le directement, sans e-mail et sans compte.",
+    "عيّنة قصة وألغاز للأطفال — دون بريد":"Échantillon d’histoire et d’énigmes pour enfants — sans e-mail",
+    "الجيولوجيا ببساطة":"Géologie, expliqué simplement",
+    "الطقس ببساطة":"Météo, expliqué simplement",
+    "دماغ الإنسان ببساطة":"Le cerveau humain, expliqué simplement",
+    "أعظم اختراعات العلم":"Grandes inventions de la science",
+    "الضوء والصوت ببساطة":"Lumière et son, expliqué simplement",
+    "الديناصورات ببساطة":"Dinosaures, expliqué simplement",
+    "🧮 حاسبة جدوى الذكاء الاصطناعي — مجانية ودون حساب":"🧮 Calculateur gratuit de rentabilité IA — sans compte",
+    "· اختياري، بلا حساب / Optional, no account needed":"· Facultatif, sans compte",
+    "🎁 10 أوامر عربية مجانية — بدون بريد":"🎁 10 prompts gratuits en arabe — sans e-mail",
+    "مدونة MindWeave":"Blog MindWeave",
+    "أحدث المقالات والدروس في عالم الذكاء الاصطناعي":"Les derniers articles et tutoriels du monde de l’IA",
+    "أدلة عملية:":"Guides pratiques :",
+    "أدلة الكلمات المفتاحية":"Guides par mot-clé",
+    "أفضل أدوات الذكاء الاصطناعي المجانية":"Meilleurs outils d’IA gratuits",
+    "برومبتات جاهزة بالعربية":"Prompts prêts à l’emploi",
+    "أدوات مجانية للطلاب":"Outils gratuits pour étudiants",
+    "ChatGPT أم Claude أم Gemini مجاناً؟":"ChatGPT, Claude ou Gemini gratuit ?",
+    "كيف تزيد تركيزك":"Comment améliorer sa concentration",
+    "أفضل ذكاء اصطناعي للكتابة بالعربية":"Meilleure IA pour écrire en arabe",
+    "🎁 10 أوامر عربية مجانية للذكاء الاصطناعي":"🎁 10 prompts IA gratuits en arabe",
+    "أوامر عملية جاهزة للنسخ للمحتوى والتسويق والعمل والتعلّم — دون حساب ودون بريد.":"Prompts pratiques prêts à copier pour le contenu, le marketing, le travail et l’apprentissage — sans compte ni e-mail.",
+    "انسخ الأوامر العشرة مجانًا ←":"Copier les dix prompts gratuitement →",
+    "حاسبة جدوى الذكاء الاصطناعي المجانية ←":"Calculateur gratuit de rentabilité IA →",
+    "حوّل الفكرة إلى أمر قابل للاستخدام":"Transformez l’idée en prompt utilisable",
+    "جرّب Prompt Lab مجانًا أو ابدأ من مجموعة الأوامر العملية.":"Essayez Prompt Lab gratuitement ou commencez par le pack de prompts pratiques.",
+    "📖 مقالات ذات صلة":"📖 Articles liés",
+    "منصة عالمية متكاملة لأوامر الذكاء الاصطناعي، القوالب الرقمية، وأدوات الإبداع.":"Plateforme mondiale complète de prompts IA, modèles numériques et outils créatifs.",
+    "← العودة إلى المدونة":"← Retour au blog",
+    "فريق MindWeave":"Équipe MindWeave",
+    "أرسل لي الموارد":"Envoyez-moi les ressources",
+    "إلغاء الاشتراك":"Se désinscrire",
+    "افتح الهدية →":"Ouvrir mon cadeau →",
+    "توليد أمر":"Générer",
+    "تحسين أمر":"Améliorer",
+    "ترجمة":"Traduire",
+    "عام":"Général",
+    "تسويق":"Marketing",
+    "تصميم":"Design",
+    "برمجة":"Programmation",
+    "محتوى":"Contenu",
+    "أعمال":"Affaires",
+    "📝 وصف احتياجك":"📝 Décrivez votre besoin",
+    "⚡ توليد أمر احترافي":"⚡ Générer un prompt professionnel",
+    "🤖 الأمر المُولَّد":"🤖 Prompt généré",
+    "سيظهر الأمر المُولَّد هنا...":"Votre prompt généré apparaîtra ici...",
+    "📋 نسخ":"📋 Copier",
+    "💾 حفظ":"💾 Sauvegarder",
+    "💰 بيع في المتجر":"💰 Vendre en boutique",
   };
   pairs.concat(extraPairs, placeholders).forEach(([ar, en, es]) => {
     const entry = { ar, en, es, fr: frPairs[ar] || frPairs[en] || en };
-    [ar, en, es].forEach((variant) => {
+    [ar, en, es, entry.fr].forEach((variant) => {
       if (variant && !byVariant[variant]) byVariant[variant] = entry;
     });
   });
@@ -518,6 +771,7 @@
       b.setAttribute('aria-pressed', String(code === lang));
       b.addEventListener('click', () => {
         try { localStorage.setItem('mw_lang', code); } catch (e) { /* ignore */ }
+        closeLangMenus(true);
         location.reload();
       });
       bar.appendChild(b);
@@ -526,12 +780,60 @@
   }
 
   /* Safety net: content sections must never sit after the footer. */
+  function cartItemCount() {
+    try {
+      const cart = JSON.parse(localStorage.getItem('mw_cart') || '[]');
+      if (!Array.isArray(cart)) return 0;
+      const seen = new Set();
+      let n = 0;
+      cart.forEach((item) => {
+        const id = item && typeof item === 'object' ? item.id : item;
+        if (id === undefined || id === null || seen.has(String(id))) return;
+        seen.add(String(id));
+        n += 1;
+      });
+      return n;
+    } catch (e) { return 0; }
+  }
   function syncCartBadge() {
-    /* The badge is only meaningful with items in the cart; a visible "0"
-       reads as a broken counter. Cart itself stays reachable via its link. */
+    /* Source of truth is the stored cart, not whatever number a page
+       happened to render: pages without their own counter (and stale
+       counters after add/remove/clear) showed a hidden or wrong badge.
+       Hidden at 0 (a visible "0" reads as a broken counter); the cart
+       link itself stays reachable. */
+    const n = cartItemCount();
     document.querySelectorAll('#cartCount').forEach((el) => {
-      const n = parseInt((el.textContent || '').trim(), 10);
-      el.classList.toggle('mw-cart-visible', Number.isFinite(n) && n > 0);
+      if (el.textContent !== String(n)) el.textContent = String(n);
+      el.classList.toggle('mw-cart-visible', n > 0);
+      el.setAttribute('aria-label', { ar: 'عناصر السلة: ', en: 'Cart items: ', es: 'Artículos en el carrito: ', fr: 'Articles du panier : ' }[lang] + n);
+    });
+  }
+  window.__mwSyncCartBadge = syncCartBadge;
+
+  function closeLangMenus(closeMobile) {
+    document.querySelectorAll('.lang-selector.active').forEach((s) => s.classList.remove('active'));
+    const btn = document.getElementById('langBtn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (!closeMobile) return;
+    document.querySelectorAll('.mw-mobile-menu.is-open, #mobileNav.is-open').forEach((m) => {
+      m.classList.remove('is-open');
+      m.setAttribute('aria-hidden', 'true');
+    });
+    document.querySelectorAll('.mw-menu-toggle, #menuToggle').forEach((t) =>
+      t.setAttribute('aria-expanded', 'false'));
+  }
+  window.__mwCloseLangMenus = closeLangMenus;
+  function syncLangMenuAria() {
+    const sel = document.getElementById('langSelector');
+    const btn = document.getElementById('langBtn');
+    if (!btn) return;
+    btn.setAttribute('aria-haspopup', 'true');
+    btn.setAttribute('aria-expanded', String(Boolean(sel && sel.classList.contains('active'))));
+    const menu = document.getElementById('langMenu');
+    if (menu) { btn.setAttribute('aria-controls', 'langMenu'); menu.setAttribute('role', 'menu'); }
+    document.querySelectorAll('.lang-option').forEach((o) => {
+      o.setAttribute('role', 'menuitem');
+      if (!o.hasAttribute('tabindex')) o.setAttribute('tabindex', '0');
     });
   }
 
@@ -705,11 +1007,33 @@
       childList: true, subtree: true, characterData: true,
       attributes: true, attributeFilter: ['data-lang']
     });
+    syncLangMenuAria();
     document.addEventListener('click', (e) => {
-      if (e.target.closest('.lang-option')) setTimeout(applyLanguage, 0);
+      /* Bubble phase: the page's own .lang-option handler (which used to
+         toggle the menu, reopening it when it was already closed) has
+         already run, so closing here always wins. */
+      if (e.target.closest('.lang-option')) {
+        closeLangMenus(true);
+        setTimeout(applyLanguage, 0);
+        return;
+      }
+      if (e.target.closest('#langBtn')) { syncLangMenuAria(); return; }
+      if (!e.target.closest('.lang-selector')) closeLangMenus();
+      /* Navigation closes every menu before the next page paints. */
+      if (e.target.closest('a[href]')) closeLangMenus(true);
+      /* Add/remove buttons update storage in their own handler first. */
+      setTimeout(syncCartBadge, 0);
     });
-    document.addEventListener('mw:languagechange', () => setTimeout(applyLanguage, 0));
-    window.addEventListener('storage', (e) => { if (e.key === 'mw_lang') schedule(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLangMenus(true);
+      const opt = e.target.closest && e.target.closest('.lang-option');
+      if (opt && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); opt.click(); }
+    });
+    document.addEventListener('mw:languagechange', () => { closeLangMenus(true); setTimeout(applyLanguage, 0); });
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'mw_lang') schedule();
+      if (e.key === 'mw_cart') syncCartBadge();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

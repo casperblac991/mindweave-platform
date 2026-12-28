@@ -584,12 +584,12 @@ footer {
 
   <div class="nav-buttons">
     <div class="lang-selector" id="langSelector">
-      <button class="lang-btn" id="langBtn">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">
         <span id="currentLangFlag">🇸🇦</span>
         <span id="currentLangLabel">العربية</span>
         <span>▼</span>
       </button>
-      <div class="lang-dropdown" id="langMenu">
+      <div class="lang-dropdown" id="langMenu" role="menu">
         <div class="lang-option" data-lang="ar">🇸🇦 العربية</div>
         <div class="lang-option" data-lang="en">🇬🇧 English</div>
         <div class="lang-option" data-lang="es">🇪🇸 Español</div>
@@ -1085,11 +1085,17 @@ function changeLanguage(lang) {
   try { const u = new URL(location.href); if (lang === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
   document.dispatchEvent(new CustomEvent('mw:languagechange', { detail: { lang } }));
   updateLanguage();
-  toggleLangMenu();
+  closeLangMenu();
 }
 
+function closeLangMenu() {
+  document.getElementById('langSelector')?.classList.remove('active');
+  document.getElementById('langBtn')?.setAttribute('aria-expanded', 'false');
+}
 function toggleLangMenu() {
-  document.getElementById('langSelector').classList.toggle('active');
+  const sel = document.getElementById('langSelector');
+  const open = sel.classList.toggle('active');
+  document.getElementById('langBtn')?.setAttribute('aria-expanded', String(open));
 }
 
 function updateCartCount() {
@@ -1283,9 +1289,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.lang-selector')) {
-      document.getElementById('langSelector')?.classList.remove('active');
-    }
+    if (!e.target.closest('.lang-selector')) closeLangMenu();
   });
   
   const observer = new IntersectionObserver((entries) => {
@@ -1297,5 +1301,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   <script src="ai-assistant.js?v=20261228b"></script>
   <script src="analytics.js?v=20261222a"></script>
 <script src="assets/article-template.js?v=20261222b"></script>
-<script src="mw-live-fixes.js?v=20261228b"></script></body>
+<script src="mw-live-fixes.js?v=20261228c"></script></body>
 </html>
