@@ -732,6 +732,18 @@ async function staticPage(req, env, path) {
   out = out.replace('</head>', head + '</head>');
   out = out.replace(/<html lang="[^"]*"( dir="[^"]*")?>/,
     '<html lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">');
+  out = out.replace(/<body data-lang="[^"]*">/, '<body data-lang="' + lang + '">');
+  if (path === '/' && lang !== 'ar') {
+    const hero = {
+      en: ['Weave Minds', 'With AI'],
+      es: ['Tejer Mentes', 'Con IA'],
+      fr: ['Tisser des Esprits', "Avec l'IA"],
+    }[lang];
+    out = out.replace('<span data-i18n="hero.title1">نَسِج العقول</span>',
+      '<span data-i18n="hero.title1">' + esc(hero[0]) + '</span>');
+    out = out.replace('<span class="gradient" data-i18n="hero.title2">بالذكاء الاصطناعي</span>',
+      '<span class="gradient" data-i18n="hero.title2">' + esc(hero[1]) + '</span>');
+  }
   out = withCoreLinks(out, lang);
   return new Response(req.method === 'HEAD' ? null : out, {
     status: 200,
