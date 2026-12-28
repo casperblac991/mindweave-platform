@@ -168,10 +168,11 @@
 })();
 
 /* GA measurement standard 2026-12-22: one qualified lead event.
-   qualify_lead fires ONLY after a consented email signup is stored
-   successfully by the server (subscribe_to_newsletter or /api/subscribe).
-   It never fires on click/submit attempt. Fable additionally requires the
-   parents-only checkbox in its form before that request is sent.
+   qualify_lead and newsletter_signup fire ONLY after a consented email
+   signup is stored successfully by the server (subscribe_to_newsletter
+   or /api/subscribe). They never fire on click/submit attempt, and no
+   email address is ever sent as an event parameter. Fable additionally
+   requires the parents-only checkbox in its form before that request is sent.
    Internal QA: open any page once with ?ga_internal=1 (and ?ga_internal=0
    to clear); GA config then carries traffic_type=internal for the GA4
    Internal Traffic data filter. UTM values are captured for the session
@@ -242,6 +243,7 @@
     if (window.wnwInternalTraffic()) params.traffic_type = 'internal';
     window.gtag('event', 'generate_lead', params);
     window.gtag('event', 'qualify_lead', params);
+    window.gtag('event', 'newsletter_signup', params);
     return true;
   };
   if (!window.__wnwLeadFetchWrapped && typeof window.fetch === 'function') {

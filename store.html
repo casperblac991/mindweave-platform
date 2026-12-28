@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script src="consent.js?v=20261223b" data-ga-id="G-JPL2X4S8LJ"></script>
+<head><script src="consent.js?v=20261228a" data-ga-id="G-JPL2X4S8LJ"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المتجر | MindWeave</title>
@@ -303,6 +303,7 @@
         cart.push(product);
         localStorage.setItem('mw_cart', JSON.stringify(cart));
         updateCartCount();
+        if (window.mwTrack) window.mwTrack('add_to_cart', { item_id: id, page_type: 'store' });
         alert(({ar:'أُضيف إلى السلة (كمية واحدة للمنتج الرقمي). الحساب اختياري.',en:'Added to cart (one copy per digital product). Account optional.',es:'Añadido al carrito (una copia por producto digital). La cuenta es opcional.',fr:'Ajouté au panier (un exemplaire par produit numérique). Compte optionnel.'})[currentLang]);
       }
     }
@@ -348,6 +349,6 @@
     });
   </script>
   <script src="ai-assistant.js?v=20261224a"></script>
-  <script src="analytics.js?v=20261221c"></script>
+  <script src="analytics.js?v=20261228a"></script>
 <script src="mw-live-fixes.js?v=20261224a"></script></body>
 </html>

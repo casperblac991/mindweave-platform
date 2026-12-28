@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="google-site-verification" content="Nty2TQol6DHlK-6nMikjqodx3-3MDH35vfXcNd2CtS8" />
-<script src="consent.js?v=20261223b" data-ga-id="G-JPL2X4S8LJ"></script>
+<script src="consent.js?v=20261228a" data-ga-id="G-JPL2X4S8LJ"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MindWeave | نَسِج العقول بالذكاء الاصطناعي</title>
@@ -1513,6 +1513,7 @@ function addToCart(id) {
     cart.push(product || { id });
     localStorage.setItem('mw_cart', JSON.stringify(cart));
     updateCartCount();
+    if (window.mwTrack) window.mwTrack('add_to_cart', { item_id: id, page_type: 'home' });
     showNotification('✅', currentLang === 'ar' ? 'تمت الإضافة للسلة!' : currentLang === 'en' ? 'Added to cart!' : currentLang === 'es' ? '¡Añadido al carrito!' : 'Ajouté au panier!');
     renderProducts();
     renderBlogPosts(); // Call new function to render blog posts
@@ -1652,7 +1653,8 @@ async function generatePrompt() {
     
     output.textContent = promptText;
     actions.style.display = 'flex';
-    
+    if (window.mwTrack) window.mwTrack('generate_prompt', { page_type: 'home', target_model: 'gpt4', result_source: 'server' });
+
   } catch (error) {
     console.error('خطأ في توليد الأمر:', error);
     // Fallback: توليد محلي بسيط
@@ -1672,7 +1674,7 @@ async function generatePrompt() {
 
 function copyPrompt() {
   const text = document.getElementById('promptOutput').innerText;
-  navigator.clipboard.writeText(text);
+  navigator.clipboard.writeText(text).then(() => { if (window.mwTrack) window.mwTrack('copy_prompt', { page_type: 'home' }); }).catch(() => {});
   showNotification('📋', currentLang === 'ar' ? 'تم نسخ الأمر!' : currentLang === 'en' ? 'Copied!' : currentLang === 'es' ? '¡Copiado!' : 'Copié !');
 }
 
@@ -1684,6 +1686,7 @@ function savePrompt() {
   a.href = url;
   a.download = 'prompt.txt';
   a.click();
+  if (window.mwTrack) window.mwTrack('save_prompt', { page_type: 'home', save_method: 'download' });
   showNotification('💾', currentLang === 'ar' ? 'تم حفظ الأمر!' : currentLang === 'en' ? 'Saved!' : currentLang === 'es' ? '¡Guardado!' : 'Sauvegardé !');
 }
 
@@ -1923,7 +1926,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 </script>
   <script src="ai-assistant.js?v=20261224a"></script>
-  <script src="analytics.js?v=20261223c"></script>
+  <script src="analytics.js?v=20261228a"></script>
   <script src="scripts/cpagrip-offers.js?v=20261222c" defer></script>
 
 <a href="/free-arabic-prompts" data-cta="hero:sticky_free_arabic_prompts" class="sticky-mobile-cta" style="display:none;position:fixed;bottom:14px;inset-inline:14px;z-index:9999;text-align:center;padding:1rem;border-radius:999px;background:#6d28d9;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)">🎁 10 أوامر عربية مجانية — بدون بريد</a>

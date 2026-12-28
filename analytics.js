@@ -46,8 +46,14 @@
     if (!ALLOWED_EVENTS.has(eventName) || typeof window.gtag !== 'function') return;
     if (!analyticsConsented()) return; // strict: current consent only, even if GA was loaded earlier
     const attribution = window.__mwAttribution || {};
+    // Privacy guard: prompt text, email addresses and other PII must never
+    // reach GA4, whatever a caller passes. Forbidden keys are dropped and
+    // any email-like value is dropped with its parameter.
+    const forbiddenKeys = new Set(['email', 'prompt', 'prompt_text', 'audience', 'constraints', 'password', 'name', 'phone']);
     const safeParameters = Object.fromEntries(
-      Object.entries({ ...attribution, ...parameters }).filter(([, value]) => value !== undefined && value !== null && value !== '')
+      Object.entries({ ...attribution, ...parameters })
+        .filter(([key, value]) => !forbiddenKeys.has(key) && value !== undefined && value !== null && value !== ''
+          && !/[^\s@]+@[^\s@]+\.[^\s@]+/.test(String(value)))
         .map(([key, value]) => [key, cleanValue(value)])
     );
     window.gtag('event', eventName, safeParameters);
@@ -122,11 +128,9 @@
       const target = event.target.closest('button, a');
       if (!target) return;
 
-      const addToCartHandler = target.getAttribute('onclick') || '';
-      const cartMatch = addToCartHandler.match(/addToCart\((\d+)\)/);
-      if (cartMatch) {
-        track('add_to_cart', { item_id: cartMatch[1], page_type: pageType() });
-      }
+      // add_to_cart is NOT fired on click here: the cart functions fire it
+      // only after the item is actually added (a click on an item already
+      // in the cart is a no-op and must not count).
 
       const cta = target.getAttribute('data-cta') || '';
       if (cta.startsWith('hero:')) {
@@ -137,11 +141,13 @@
         track('sample_copy', { content_type: 'free_arabic_sample', prompt_id: copyTarget.slice(0, 40), page_type: pageType() });
       }
       const href = target.getAttribute('href') || '';
-      const linkUrl = href.slice(0, MAX_VALUE_LENGTH);
+      let linkUrl = href.slice(0, MAX_VALUE_LENGTH);
+      try { const u = new URL(href, window.location.href); linkUrl = (u.origin + u.pathname).slice(0, MAX_VALUE_LENGTH); } catch (_) {}
       if (/gumroad\.com\//i.test(href)) {
-        track('purchase_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
-        track('product_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
-        track('begin_checkout', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
+        track('purchase_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon', checkout_provider: 'gumroad' });
+        // External checkout starts on Gumroad; this click is the begin_checkout
+        // moment (no earlier in-site checkout step exists for Gumroad items).
+        track('begin_checkout', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon', checkout_provider: 'gumroad' });
       } else if (/product\.html\?id=/i.test(href)) {
         track('product_click', { link_url: linkUrl, page_type: pageType(), transport_type: 'beacon' });
       } else if (/paypal\.com|checkout\.html/i.test(href)) {
@@ -156,12 +162,10 @@
       }
 
       const id = target.id;
-      const eventById = {
-        generateBtn: 'generate_prompt',
-        copyBtn: 'copy_prompt',
-        saveBtn: 'save_prompt'
-      };
-      if (eventById[id]) track(eventById[id], { page_type: pageType() });
+      // generate_prompt / copy_prompt / save_prompt are success-only: they
+      // fire from the generator/copy/save code after the result exists,
+      // never from this click handler (an empty-input or failed click is
+      // not a generation, and prompt-lab copy already tracked on success).
       if (id === 'subscribeBtn') {
         const email = document.getElementById('emailInput')?.value.trim() || '';
         const consent = document.getElementById('newsletterConsent');

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script src="consent.js?v=20261223b" data-ga-id="G-JPL2X4S8LJ"></script>
+<head><script src="consent.js?v=20261228a" data-ga-id="G-JPL2X4S8LJ"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prompt Lab | MindWeave</title>
@@ -282,12 +282,14 @@
           body: JSON.stringify({ prompt, language: document.documentElement.lang || 'ar', targetModel: document.getElementById('modelSelect').value })
         });
         const data = await response.json();
-        if (!response.ok) throw new Error(data.message || 'تعذر تحسين الأمر.');
+        if (!response.ok || !data.answer) throw new Error(data.message || 'تعذر تحسين الأمر.');
         resultContent.textContent = data.answer;
         resultArea.style.display = 'block';
         resultMeta.textContent = `النموذج: ${data.targetModel || document.getElementById('modelSelect').value} • ${data.answer.length} حرفًا`;
-        if (window.mwTrack) window.mwTrack('generate_prompt', { target_model: data.targetModel });
-        if (window.mwTrack) window.mwTrack('prompt_workbench_run', { task: taskSelect.value || 'custom', output_format: formatSelect.value });
+        // Success-only, no prompt/audience/constraint text: task and format
+        // are fixed <select> values, target_model is a fixed model id.
+        if (window.mwTrack) window.mwTrack('generate_prompt', { page_type: 'prompt-lab', target_model: data.targetModel, result_source: 'server' });
+        if (window.mwTrack) window.mwTrack('prompt_workbench_run', { page_type: 'prompt-lab', task: taskSelect.value || 'custom', output_format: formatSelect.value, result_source: 'server' });
         draftStatus.textContent = 'تم تحسين الأمر بنجاح. يمكنك نسخه أو تعديل المسودة.';
       } catch (error) {
         const local = window.MW_CONFIG && window.MW_CONFIG.localPromptEnhance;
@@ -339,6 +341,6 @@
     });
   </script>
   <script src="ai-assistant.js?v=20261224a"></script>
-  <script src="analytics.js?v=20261221c"></script>
+  <script src="analytics.js?v=20261228a"></script>
 <script src="mw-live-fixes.js?v=20261224a"></script><script>/*mwCounterInit*/document.querySelectorAll('textarea,input[type=text]').forEach(el=>{const upd=()=>{document.querySelectorAll('.char-count').forEach(c=>{if(c.id&&c.id.toLowerCase().includes(el.id.replace(/Input|Field/g,'').toLowerCase())&&el.id)c.textContent=el.value.length+'/'+(el.maxLength>0?el.maxLength:'∞');});};el.addEventListener('input',upd);upd();});</script></body>
 </html>

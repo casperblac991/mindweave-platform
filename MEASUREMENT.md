@@ -2,17 +2,21 @@
 
 ## Google Analytics 4
 
-The shared `analytics.js` module now initializes the existing GA4 property (`G-DZ4WQDX31M`) on active pages and records privacy-safe events without emails, passwords, prompts, or payment data.
+GA4 measurement ID `G-JPL2X4S8LJ` (property 570651884), consent-only with no popup: GA loads only after the visitor grants analytics consent via the privacy-settings link. Events never carry prompt text, email addresses or other PII; `analytics.js` drops forbidden keys and email-like values.
 
 Tracked events:
 
 - `page_view`: automatic GA4 page view.
 - `select_content`: navigation to the store.
 - `view_item`: product cards that expose a product ID.
-- `add_to_cart`: add-to-cart actions.
-- `generate_prompt`, `copy_prompt`, `save_prompt`: Prompt Lab actions.
+- `add_to_cart`: fired only after an item is actually added to the cart (home/store/product); a click on an item already in the cart does not count. `remove_from_cart` only when the item was present.
+- `begin_checkout`: PayPal only after the order is created on the server; Gumroad on the external-checkout click (`checkout_provider` distinguishes them).
+- `generate_prompt`: only after a server generation succeeds (homepage generator and Prompt Lab), never on click, empty input, failure or local fallback. `prompt_workbench_run`: Prompt Lab server-success run, with fixed select values only (task/format/model), no prompt text.
+- `copy_prompt`, `save_prompt`: after clipboard/download success.
 - `search`: non-empty global searches.
-- `newsletter_signup`: newsletter CTA clicks.
+- `lead_attempt`: consented email form attempt (not a conversion).
+- `generate_lead`, `qualify_lead`, `newsletter_signup`: only after the server stores the consented signup (`subscribe_to_newsletter` / `/api/subscribe` success), never on submit. `qualify_lead` is the key event; do not also mark `generate_lead`/`newsletter_signup` as key events or one signup double-counts.
+- Key events to mark in GA4 Admin: `qualify_lead`, `generate_prompt`, `add_to_cart`, `begin_checkout` (and `purchase` when live payments exist).
 - `sign_up`, `login`: account form submissions.
 - `creator_application_submit`: creator application submissions.
 
