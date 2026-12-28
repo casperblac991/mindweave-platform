@@ -377,8 +377,36 @@
      node first rendered in English (CPAGrip, assistant, product cards) can
      still switch to Spanish/Arabic and back without a reload. */
   const byVariant = {};
+
+  const frPairs = {
+    'الرئيسية':'Accueil','المتجر':'Boutique','المكتبة المجانية':'Bibliothèque gratuite','المكتبة':'Bibliothèque',
+    'المدونة':'Blog','السلة':'Panier','سلة التسوق':'Panier','سلة التسوق | MindWeave':'Panier | MindWeave','متابعة التسوق':'Continuer mes achats',
+    'الإجمالي':'Total','مراجعة الطلب والدفع':'Vérifier la commande et payer',
+    'لن يتم خصم أي مبلغ قبل تفعيل مزود دفع حقيقي.':'Aucun montant ne sera débité avant l’activation d’un vrai fournisseur de paiement.',
+    'راجع المنتجات قبل الدفع. الحساب اختياري — لا حاجة لتسجيل الدخول لعرض السلة. كل منتج رقمي بكمية واحدة فقط.':'Vérifiez les produits avant de payer. Compte facultatif — aucune connexion requise pour voir le panier. Chaque produit numérique est en quantité unique.',
+    'السلة فارغة حالياً':'Votre panier est vide','اكتشف المنتجات':'Découvrir les produits','حذف':'Retirer',
+    'منتج رقمي · كمية واحدة · التسليم بعد تأكيد الدفع':'Produit numérique · quantité unique · livraison après confirmation du paiement',
+    'تواصل معنا':'Contact','الأسئلة الشائعة':'FAQ','سياسة الخصوصية':'Politique de confidentialité','الخصوصية':'Confidentialité',
+    'شروط الاستخدام':'Conditions d’utilisation','الشروط':'Conditions','من نحن':'À propos','المنصة':'Plateforme','الدعم':'Support','قانوني':'Juridique',
+    'منتج رقمي':'Produits numériques','موارد مجانية للتحميل · Free Downloads':'Ressources gratuites à télécharger',
+    'مقال عملي في المدونة · Blog Articles':'Articles pratiques du blog','مساعد داخل الموقع':'Assistant sur le site',
+    'دفع إلكتروني':'Paiement en ligne','تحديثات مجانية':'Mises à jour gratuites','سياسة استرداد وفق الشروط':'Remboursement selon les conditions',
+    'مسار واحد واضح: جرّب مجاناً، ثم قرّر':'Un parcours clair : essayez gratuitement, puis décidez',
+    'لا حساب ولا بطاقة للبدء. ادفع فقط إذا اخترت الدليل المدفوع بعد تجربة العينة.':'Aucun compte ni carte pour commencer. Ne payez que si vous choisissez le guide payant après l’échantillon.',
+    '١ · العينة المجانية':'1 · L’échantillon gratuit','٢ · جرّبها بنفسك':'2 · Essayez vous-même','٣ · الدليل المدفوع':'3 · Le guide payant',
+    '10 أوامر عربية جاهزة للنسخ للمحتوى والتسويق والعمل والتعلّم':'10 prompts arabes prêts à copier pour le contenu, le marketing, le travail et l’apprentissage',
+    'حسّن أي أمر واختبره مجاناً في Prompt Lab قبل أي شراء':'Améliorez un prompt et testez-le gratuitement dans Prompt Lab avant tout achat',
+    'أسئلة شائعة · Frequently Asked Questions':'Questions fréquentes',
+    '🔒 دفع إلكتروني · ⚡ منتجات رقمية · ↩️ استرداد وفق الشروط':'🔒 Paiement en ligne · ⚡ Produits numériques · ↩️ Remboursement selon les conditions',
+    '🌐 منصاتنا الأربع — كل شيء في مكان واحد':'🌐 Nos quatre plateformes — tout au même endroit',
+    '📱 امسح QR وافتح منصاتنا وحساباتنا مباشرة':'📱 Scannez un QR et ouvrez nos plateformes et comptes',
+    '🎁 10 أوامر عربية مجانية — انسخ وجرّب فورًا':'🎁 10 prompts arabes gratuits — copiez et essayez tout de suite',
+    'ابحث بالعنوان…':'Rechercher par titre…','بحث في المقالات':'Rechercher des articles',
+    'اكتب سؤالك…':'Écrivez votre question…','Ask a question…':'Écrivez votre question…',
+    'بريدك الإلكتروني (اختياري)':'Votre e-mail (facultatif)','العودة للأعلى':'Retour en haut',
+  };
   pairs.concat(extraPairs, placeholders).forEach(([ar, en, es]) => {
-    const entry = { ar, en, es, fr: en };
+    const entry = { ar, en, es, fr: frPairs[ar] || frPairs[en] || en };
     [ar, en, es].forEach((variant) => {
       if (variant && !byVariant[variant]) byVariant[variant] = entry;
     });
@@ -481,8 +509,8 @@
   function makeLangBar() {
     const bar = document.createElement('div');
     bar.className = 'mw-langbar';
-    bar.setAttribute('aria-label', 'Language / اللغة / Idioma');
-    [['ar', 'العربية'], ['en', 'EN'], ['es', 'ES']].forEach(([code, label]) => {
+    bar.setAttribute('aria-label', 'Language / اللغة / Idioma / Langue');
+    [['ar', 'العربية'], ['en', 'EN'], ['es', 'ES'], ['fr', 'FR']].forEach(([code, label]) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.lang = code;

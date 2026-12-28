@@ -76,7 +76,7 @@
       .replace(/__([^_]+)__/g, '<strong>$1</strong>')
       .replace(/(^|[^*])\*([^\s*][^*]*)\*/g, '$1<em>$2</em>')
       .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/(https:\/\/[^\s"']+|[a-z-]+\.html(?:\?[^\s"']*)?)/g, '<a href="$1" style="color:#00d4ff">$1</a>');
+      .replace(/(https:\/\/[^\s"']+|\/(?:prompt-lab|library|store|blog|cart|free-arabic-prompts|ai-tools-finder|ai-roi-calculator)(?:\?[^\s"']*)?|[a-z-]+\.html(?:\?[^\s"']*)?)/g, (m, href) => { let h = href; const internal = h.startsWith('/') || /^[a-z-]+\.html/.test(h) || h.startsWith('https://mindweave.store'); if (internal && language !== 'ar' && !/[?&]lang=/.test(h)) h += (h.includes('?') ? '&' : '?') + 'lang=' + language; return '<a href="' + h + '" style="color:#00d4ff">' + href + '</a>'; });
     const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     let html = '', inList = false;

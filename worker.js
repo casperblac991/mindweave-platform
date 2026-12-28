@@ -412,7 +412,8 @@ async function articleBodyHtml(env, req, id, lang, canonical, name, desc) {
   const post = data && Array.isArray(data.blog)
     ? data.blog.find((b) => b.id === num) : null;
   if (!post || !post.content) return null;
-  const raw = post.content[lang] || post.content.en || post.content.ar || '';
+  const bodyLang = post.content[lang] ? lang : (post.content.en ? 'en' : 'ar');
+  const raw = post.content[bodyLang] || '';
   if (!raw) return null;
   let body = '';
   if ((lang === 'es' || lang === 'fr') && !post.content[lang]) {
@@ -434,7 +435,7 @@ async function articleBodyHtml(env, req, id, lang, canonical, name, desc) {
       .format(new Date(post.publishedDate + 'T00:00:00Z'));
   }
   const ld = [{ '@context': 'https://schema.org', '@type': 'Article',
-    headline: name, description: desc, inLanguage: lang,
+    headline: name, description: desc, inLanguage: bodyLang,
     datePublished: post.publishedDate || undefined,
     dateModified: post.updatedDate || post.publishedDate || undefined,
     author: { '@type': 'Organization', name: 'MindWeave Team' },
@@ -541,7 +542,7 @@ async function pageWithMeta(kind, req, env) {
       '<h1 id="articleTitle">' + esc(name) + '</h1>');
     if (entry) {
       const rendered = await articleBodyHtml(env, req, id,
-        claimed ? lang : 'ar', canonical, name, desc);
+        lang, canonical, name, desc);
       if (rendered) {
         out = out.replace(/<div class="article-content reveal" id="articleContent">[\s\S]*?<\/div>\s*<section class="article-cta/,
           '<div class="article-content reveal" id="articleContent">'
@@ -561,7 +562,7 @@ async function pageWithMeta(kind, req, env) {
   } else {
     out = out.replace('<h1>منتجات MindWeave الرقمية</h1>', '<h1>' + esc(name) + '</h1>');
   }
-  if (entry) out = withCoreLinks(out, claimed ? lang : 'ar');
+  if (entry) out = withCoreLinks(out, lang);
   return new Response(req.method === 'HEAD' ? null : out, {
     status: entry ? 200 : 404,
     headers: {
@@ -710,6 +711,10 @@ async function staticPage(req, env, path) {
     out = out.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(page.desc[lang]) + '$2');
     out = out.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + esc(page.desc[lang]) + '$2');
     out = out.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + esc(page.desc[lang]) + '$2');
+  }
+  if (lang !== 'ar') {
+    out = out.replace(/(<meta property="twitter:url" content=")[^"]*(")/, '$1' + esc(langUrl(lang)) + '$2');
+    out = out.replace(/(<meta name="twitter:url" content=")[^"]*(")/, '$1' + esc(langUrl(lang)) + '$2');
   }
   if (/<link rel="canonical" href="[^"]*">/.test(out)) {
     out = out.replace(/<link rel="canonical" href="[^"]*">/,
