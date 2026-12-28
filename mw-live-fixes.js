@@ -329,6 +329,14 @@
     /* Consent footer/dialog (exact strings from consent.js) */
     ['قياس الزيارات (اختياري)','Visit measurement (optional)','Medición de visitas (opcional)'],
     ['أوافق','I agree','Acepto'],['لا، شكراً','No thanks','No, gracias'],
+    ['نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم، وبلا موافقة لا يُحمَّل أبداً. عدّاد Cloudflare Web Analytics يعمل بدون كوكيز وبدون تتبع فردي لأعداد مجمّعة فقط. الرفض لا يحجب أي محتوى.','We use Google Analytics for aggregate visit counts only if you agree; without consent it is never loaded. Cloudflare Web Analytics counts aggregate visits cookielessly, with no individual tracking. Refusing never blocks content.','Usamos Google Analytics para contar visitas de forma agregada solo si aceptas; sin consentimiento nunca se carga. Cloudflare Web Analytics cuenta visitas agregadas sin cookies ni seguimiento individual. Rechazar nunca bloquea el contenido.'],
+    /* Core bottom link strip labels (worker CORE_LINKS) that had no pair,
+       so an in-page ES->FR switch left them in Spanish. */
+    ['البداية المجانية','Free Starter','Inicio gratuito'],
+    ['أوامر عربية مجانية','Free Arabic Prompts','Prompts árabes gratuitos'],
+    ['حاسبة جدوى AI','AI ROI Calculator','Calculadora ROI IA'],
+    ['أوامر مجانية','Free Prompts','Prompts gratuitos'],
+    ['باحث أدوات AI','AI Tools Finder','Buscador de herramientas IA'],
     /* Gumroad book section that was English-only */
     ['🧩 كتاب البحث عن الكلمات والسودوكو بخط كبير','🧩 Large Print Word Search + Sudoku','🧩 Sopa de letras y sudoku en letra grande'],
     ['120 صفحة · 90 لغزاً مع الحلول · درّب عقلك يومياً','120 pages · 90 puzzles with solutions · Train your brain daily','120 páginas · 90 puzles con soluciones · Entrena tu mente cada día'],
@@ -422,6 +430,13 @@
   const byVariant = {};
 
   const frPairs = {
+    'إعدادات الخصوصية والقياس':'Confidentialité et mesure',
+    'قياس الزيارات (اختياري)':'Mesure des visites (facultatif)',
+    'أوافق':'J’accepte','لا، شكراً':'Non merci',
+    'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم، وبلا موافقة لا يُحمَّل أبداً. عدّاد Cloudflare Web Analytics يعمل بدون كوكيز وبدون تتبع فردي لأعداد مجمّعة فقط. الرفض لا يحجب أي محتوى.':'Nous utilisons Google Analytics pour compter les visites de façon agrégée uniquement si vous acceptez ; sans consentement, il n’est jamais chargé. Cloudflare Web Analytics compte les visites agrégées sans cookies ni suivi individuel. Refuser ne bloque jamais le contenu.',
+    'البداية المجانية':'Départ gratuit','أوامر عربية مجانية':'Prompts arabes gratuits',
+    'حاسبة جدوى AI':'Calculateur ROI IA','أوامر مجانية':'Prompts gratuits',
+    'باحث أدوات AI':'Outils IA',
     'الرئيسية':'Accueil','المتجر':'Boutique','المكتبة المجانية':'Bibliothèque gratuite','المكتبة':'Bibliothèque',
     'المدونة':'Blog','السلة':'Panier','سلة التسوق':'Panier','سلة التسوق | MindWeave':'Panier | MindWeave','متابعة التسوق':'Continuer mes achats',
     'الإجمالي':'Total','مراجعة الطلب والدفع':'Vérifier la commande et payer',
@@ -725,6 +740,45 @@
     });
   }
 
+  /* Bottom core link strip (worker CORE_LINKS, server-labelled in the
+     load language): an in-page language switch must relabel it and
+     repoint its ?lang= hrefs, or e.g. ES->FR left Spanish labels
+     (Inicio gratuito, Creadores, Contacto...) linking to ?lang=es.
+     Keyed by href, not text, so wording collisions with nav/footer
+     strings (Contact us/Contáctanos, Creator Program) cannot leak in. */
+  const CORE_LINK_LABELS = {
+    '/': { ar: 'الرئيسية', en: 'Home', es: 'Inicio', fr: 'Accueil' },
+    '/store': { ar: 'المتجر', en: 'Store', es: 'Tienda', fr: 'Boutique' },
+    '/library': { ar: 'المكتبة المجانية', en: 'Free Library', es: 'Biblioteca gratuita', fr: 'Bibliothèque gratuite' },
+    '/prompt-lab': { ar: 'Prompt Lab', en: 'Prompt Lab', es: 'Prompt Lab', fr: 'Prompt Lab' },
+    '/ai-tools-finder': { ar: 'باحث أدوات AI', en: 'AI Tools Finder', es: 'Buscador de herramientas IA', fr: 'Outils IA' },
+    '/blog': { ar: 'المدونة', en: 'Blog', es: 'Blog', fr: 'Blog' },
+    '/free-starter': { ar: 'البداية المجانية', en: 'Free Starter', es: 'Inicio gratuito', fr: 'Départ gratuit' },
+    '/free-arabic-prompts': { ar: 'أوامر عربية مجانية', en: 'Free Arabic Prompts', es: 'Prompts árabes gratuitos', fr: 'Prompts arabes gratuits' },
+    '/ai-roi-calculator': { ar: 'حاسبة جدوى AI', en: 'AI ROI Calculator', es: 'Calculadora ROI IA', fr: 'Calculateur ROI IA' },
+    '/campaign-free-prompts': { ar: 'أوامر مجانية', en: 'Free Prompts', es: 'Prompts gratuitos', fr: 'Prompts gratuits' },
+    '/creators': { ar: 'برنامج المبدعين', en: 'Creators', es: 'Creadores', fr: 'Créateurs' },
+    '/about': { ar: 'من نحن', en: 'About', es: 'Nosotros', fr: 'À propos' },
+    '/contact': { ar: 'تواصل معنا', en: 'Contact', es: 'Contacto', fr: 'Contact' },
+    '/faq': { ar: 'الأسئلة الشائعة', en: 'FAQ', es: 'Preguntas frecuentes', fr: 'FAQ' },
+    '/privacy': { ar: 'الخصوصية', en: 'Privacy', es: 'Privacidad', fr: 'Confidentialité' },
+    '/terms': { ar: 'الشروط', en: 'Terms', es: 'Términos', fr: 'Conditions' },
+  };
+  function fixCoreLinks() {
+    document.querySelectorAll('[data-core-links] a[href]').forEach((a) => {
+      try {
+        const u = new URL(a.getAttribute('href'), location.href);
+        const label = CORE_LINK_LABELS[u.pathname];
+        if (!label) return;
+        if (a.textContent.trim() !== label[lang]) a.textContent = label[lang];
+        if (lang === 'ar') u.searchParams.delete('lang');
+        else u.searchParams.set('lang', lang);
+        const next = u.pathname + u.search + u.hash;
+        if (a.getAttribute('href') !== next) a.setAttribute('href', next);
+      } catch (e) { /* ignore */ }
+    });
+  }
+
   function applyLanguage() {
     lang = currentLang();
     if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
@@ -753,6 +807,7 @@
     } catch (e) { /* ignore */ }
     applying = true;
     translateText(document.body);
+    fixCoreLinks();
     applying = false;
     fixGumroad();
     syncCartBadge();

@@ -92,24 +92,39 @@
   window.mwStopAnalytics = stopGA;
   if (choice === 'granted') loadGA();
   else stopGA(); // denied/unset: pre-arm ga-disable in case anything loads GA
-  function isAr() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0; }
-  function lang() { try { return localStorage.getItem('mw_lang') || document.documentElement.lang || 'ar'; } catch (e) { return document.documentElement.lang || 'ar'; } }
+  /* Language: ?lang= wins (same rule as mw-live-fixes currentLang), then
+     the stored choice, then the document language. FR included: without
+     it the footer link/dialog fell through to English on French pages. */
+  function lang() {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (['ar', 'en', 'es', 'fr'].indexOf(q) !== -1) return q;
+    } catch (e) {}
+    var saved = null;
+    try { saved = localStorage.getItem('mw_lang'); } catch (e) {}
+    if (['ar', 'en', 'es', 'fr'].indexOf(saved) !== -1) return saved;
+    var doc = (document.documentElement.lang || 'ar').split('-')[0].toLowerCase();
+    return ['ar', 'en', 'es', 'fr'].indexOf(doc) !== -1 ? doc : 'ar';
+  }
+  function isAr() { return lang().indexOf('ar') === 0; }
   function isEs() { return lang().indexOf('es') === 0; }
+  function isFr() { return lang().indexOf('fr') === 0; }
   function openDialog() {
     if (document.getElementById('analytics-consent-dialog')) return;
     var ar = isAr();
     var d = document.createElement('div');
     d.id = 'analytics-consent-dialog';
     d.setAttribute('role', 'dialog');
-    d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : isEs() ? 'Configuración de medición' : 'Analytics settings');
+    d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : isEs() ? 'Configuración de medición' : isFr() ? 'Paramètres de mesure' : 'Analytics settings');
     d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + ((window.innerWidth <= 768 || (window.innerWidth <= 1200 && window.matchMedia('(pointer:coarse)').matches)) ? '156px' : '12px') + ';z-index:10002;max-height:calc(100dvh - 176px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
-    d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : isEs() ? 'Medición de visitas (opcional)' : 'Visit measurement (optional)') + '</strong> ' +
+    d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : isEs() ? 'Medición de visitas (opcional)' : isFr() ? 'Mesure des visites (facultatif)' : 'Visit measurement (optional)') + '</strong> ' +
       (ar ? 'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم، وبلا موافقة لا يُحمَّل أبداً. عدّاد Cloudflare Web Analytics يعمل بدون كوكيز وبدون تتبع فردي لأعداد مجمّعة فقط. الرفض لا يحجب أي محتوى. '
           : isEs() ? 'Usamos Google Analytics para contar visitas de forma agregada solo si aceptas; sin consentimiento nunca se carga. Cloudflare Web Analytics cuenta visitas agregadas sin cookies ni seguimiento individual. Rechazar nunca bloquea el contenido. '
+          : isFr() ? 'Nous utilisons Google Analytics pour compter les visites de façon agrégée uniquement si vous acceptez ; sans consentement, il n’est jamais chargé. Cloudflare Web Analytics compte les visites agrégées sans cookies ni suivi individuel. Refuser ne bloque jamais le contenu. '
           : 'We use Google Analytics for aggregate visit counts only if you agree; without consent it is never loaded. Cloudflare Web Analytics counts aggregate visits cookielessly, with no individual tracking. Refusing never blocks content. ') +
       '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">' +
-      '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : isEs() ? 'Acepto' : 'I agree') + '</button>' +
-      '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : isEs() ? 'No, gracias' : 'No thanks') + '</button></div>';
+      '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : isEs() ? 'Acepto' : isFr() ? 'J’accepte' : 'I agree') + '</button>' +
+      '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : isEs() ? 'No, gracias' : isFr() ? 'Non merci' : 'No thanks') + '</button></div>';
     document.body.appendChild(d);
     document.getElementById('analytics-consent-yes').onclick = function () {
       try { localStorage.setItem(KEY, 'granted'); } catch (e) {}
@@ -129,7 +144,7 @@
     var a = document.createElement('a');
     a.id = 'analytics-consent-link';
     a.href = '#analytics-consent';
-    a.textContent = ar ? 'إعدادات الخصوصية والقياس' : isEs() ? 'Privacidad y medición' : 'Privacy & analytics settings';
+    a.textContent = ar ? 'إعدادات الخصوصية والقياس' : isEs() ? 'Privacidad y medición' : isFr() ? 'Confidentialité et mesure' : 'Privacy & analytics settings';
     a.style.cssText = 'display:inline-block;margin:8px;font-size:13px;opacity:.85;text-decoration:underline;cursor:pointer';
     a.onclick = function (ev) { ev.preventDefault(); openDialog(); };
     var host = document.querySelector('footer') || document.body;

@@ -695,7 +695,7 @@ const NOINDEX_PATHS = new Set(['/login', '/signup', '/cart', '/checkout',
    (mw-live-fixes.js?v=20261224a on most pages, v=20261228c on a few), so
    visitors could run stale menu/assistant code. Rewrite every known
    asset version to the current one server-side, on every HTML page. */
-const ASSET_VERSION = '20261228d';
+const ASSET_VERSION = '20261228e';
 function withAssetVersion(html) {
   return html.replace(
     /(mw-live-fixes\.(?:js|css)|ai-assistant\.js|config\.js|consent\.js|analytics\.js|assets\/article-template\.(?:js|css))\?v=[A-Za-z0-9]+/g,
