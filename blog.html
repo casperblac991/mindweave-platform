@@ -157,13 +157,13 @@
           const cat = typeof b.category === 'object' ? (b.category[currentLang] || b.category.en) : b.category;
           
           return `
-            <div class="blog-card" onclick="window.location.href='article.html?id=ai-${b.id}'">
+            <div class="blog-card" onclick="window.location.href='article.html?id=ai-${b.id}${currentLang==='ar'?'':'&lang='+currentLang}'">
               <div class="blog-image">${b.icon || '📰'}</div>
               <div class="blog-body">
                 <div class="blog-category">${cat}</div>
                 <h3 class="blog-title">${title}</h3>
                 <p class="blog-excerpt">${excerpt}</p>
-                <a href="article.html?id=ai-${b.id}" style="color:var(--primary);font-weight:700;text-decoration:none;margin-bottom:1rem">${({ar:'اقرأ المقال كاملاً ←',en:'Read the full article →',es:'Leer el artículo completo →',fr:'Lire l’article complet →'})[currentLang]||'Read the full article →'}</a>
+                <a href="article.html?id=ai-${b.id}${currentLang==='ar'?'':'&lang='+currentLang}" style="color:var(--primary);font-weight:700;text-decoration:none;margin-bottom:1rem">${({ar:'اقرأ المقال كاملاً ←',en:'Read the full article →',es:'Leer el artículo completo →',fr:'Lire l’article complet →'})[currentLang]||'Read the full article →'}</a>
                 <div class="blog-meta">
                   <span>📅 <time datetime="${b.publishedDate||''}">${b.publishedDate ? new Intl.DateTimeFormat({ar:'ar',en:'en-GB',es:'es-ES',fr:'fr-FR'}[currentLang]||'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(b.publishedDate+'T00:00:00Z')) : b.date}</time></span>
                   <span>✍️ ${({ar:'فريق MindWeave',en:'MindWeave Team',es:'Equipo MindWeave',fr:'Équipe MindWeave'})[currentLang]||'MindWeave Team'}</span><span>⏱️ ${b.readTime||b.readingTime||Math.max(2,Math.round(String((b.content&&b.content.ar)||'').split(/\s+/).length/160))} ${({ar:'دقائق قراءة',en:'min read',es:'min de lectura',fr:'min de lecture'})[currentLang]||'min read'}</span>

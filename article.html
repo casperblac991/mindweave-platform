@@ -1239,7 +1239,7 @@ async function renderArticle() {
   const related = blogPosts.filter(p => p.id !== postId).slice(0, 3);
   const relatedGrid = document.getElementById('relatedGrid');
   relatedGrid.innerHTML = related.map(p => `
-    <div class="related-card" onclick="window.location.href='article.html?id=${p.id}'">
+    <div class="related-card" onclick="window.location.href='article.html?id=ai-${p.id}${currentLang==='ar'?'':'&lang='+currentLang}'">
       <div class="related-card-icon">${p.icon}</div>
       <h4>${p.title[currentLang] || p.title.en}</h4>
       <p>📅 ${p.date[currentLang] || p.date.en}</p>

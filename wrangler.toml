@@ -15,7 +15,7 @@
 # Optional: NVIDIA_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, OPENAI_API_KEY
 name = "mindweave-platform-preview"
 main = "worker.js"
-compatibility_date = "2025-01-01"
+compatibility_date = "2026-06-16"
 
 # Rebuild dist/ from root sources on every `wrangler deploy` so a stale
 # local dist/ can never publish old pages (e.g. pre-token unsubscribe).
@@ -26,4 +26,14 @@ command = "node scripts/build-preview.js"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/api/*", "/favicon.ico", "/article", "/article.html", "/product", "/product.html", "/", "/store", "/store/", "/library", "/library/", "/prompt-lab", "/prompt-lab/", "/ai-tools-finder", "/ai-tools-finder/", "/blog", "/blog/", "/contact", "/contact/", "/faq", "/faq/", "/creators", "/creators/", "/free-starter", "/free-starter/", "/campaign-free-prompts", "/campaign-free-prompts/", "/free-arabic-prompts", "/free-arabic-prompts/", "/ai-roi-calculator", "/ai-roi-calculator/", "/about", "/about/", "/privacy", "/privacy/", "/terms", "/terms/", "/sitemap.xml", "/robots.txt", "/login", "/signup", "/cart", "/checkout", "/dashboard", "/ai-ops", "/auth-callback", "/live_index", "/original-blog", "/unsubscribe", "/confirm", "/404", "/mindweave", "/mindweave/*", "/*.html", "/campaign-assets/*.html"]
+run_worker_first = ["/worker.js", "/server.js", "/config.json", "/package.json", "/package-lock.json", "/api/*", "/favicon.ico", "/article", "/article.html", "/product", "/product.html", "/", "/store", "/store/", "/library", "/library/", "/prompt-lab", "/prompt-lab/", "/ai-tools-finder", "/ai-tools-finder/", "/blog", "/blog/", "/contact", "/contact/", "/faq", "/faq/", "/creators", "/creators/", "/free-starter", "/free-starter/", "/campaign-free-prompts", "/campaign-free-prompts/", "/free-arabic-prompts", "/free-arabic-prompts/", "/ai-roi-calculator", "/ai-roi-calculator/", "/about", "/about/", "/privacy", "/privacy/", "/terms", "/terms/", "/sitemap.xml", "/robots.txt", "/login", "/signup", "/cart", "/checkout", "/dashboard", "/ai-ops", "/auth-callback", "/live_index", "/original-blog", "/unsubscribe", "/confirm", "/404", "/mindweave", "/mindweave/*", "/*.html", "/campaign-assets/*.html"]
+
+# Free SQLite-backed Durable Object: shared AI rate-limit counters across
+# isolates/colos (20/10min + 60/day per hashed IP, 2000/day global).
+[[durable_objects.bindings]]
+name = "AI_RATE_LIMITER"
+class_name = "AiRateLimiter"
+
+[[migrations]]
+tag = "v1-ai-rate-limiter"
+new_sqlite_classes = ["AiRateLimiter"]

@@ -25,22 +25,22 @@ function json(req, obj, status = 200, extraHeaders = {}) {
   });
 }
 
-/* --- AI abuse limits (2026-12-24) ---
+/* --- AI abuse limits (2026-12-28) ---
    /api/assistant and /api/prompt/enhance share ONE per-IP bucket, so
    switching endpoints cannot bypass it: 20 requests / 10 minutes and
    60 requests / UTC day per IP, plus a global daily ceiling, all
-   overridable by env vars. Counters are isolate-local (best effort):
-   they reset when Cloudflare recycles the isolate and are not shared
-   across colos, so a hard guarantee still needs a Cloudflare WAF
-   rate-limiting rule on /api/assistant + /api/prompt/enhance. Every
-   POST attempt counts, including invalid ones, so probing is limited
-   too. Oversized input is rejected (413), never silently truncated. */
-const AI_RATE_LIMIT = 20;          // per IP per window (env AI_RATE_LIMIT)
+   overridable by env vars. Production counters live in one SQLite-backed
+   Durable Object (free plan), so limits are shared across isolates/colos
+   instead of resetting per isolate. IPs are SHA-256 hashed before storage.
+   The isolate-local Map below is only a local-dev fallback when the
+   Durable Object binding is absent. Every POST attempt counts, including
+   invalid ones. Oversized input is rejected (413), never truncated. */
+const AI_RATE_LIMIT = 20;
 const AI_RATE_WINDOW_MS = 10 * 60 * 1000;
-const AI_DAILY_IP_CAP = 60;        // per IP per UTC day (env AI_DAILY_IP_CAP)
-const AI_DAILY_GLOBAL_CAP = 2000;  // all IPs per UTC day, per isolate (env AI_DAILY_GLOBAL_CAP)
+const AI_DAILY_IP_CAP = 60;
+const AI_DAILY_GLOBAL_CAP = 2000;
 const AI_MAX_BODY_BYTES = 16384;
-const aiBuckets = new Map();       // ip -> { windowStart, windowCount, day, dayCount }
+const aiBuckets = new Map();
 let aiGlobalDay = '';
 let aiGlobalCount = 0;
 function aiClientIp(req) {
@@ -48,39 +48,115 @@ function aiClientIp(req) {
   if (cf) return cf.trim().slice(0, 64);
   const xff = req.headers.get('X-Forwarded-For');
   if (xff) return xff.split(',')[0].trim().slice(0, 64) || 'unknown';
-  return 'unknown'; // shared strict bucket when no IP is visible
+  return 'unknown';
 }
-function aiLimitCheck(req, env) {
+function aiLimits(env) {
+  return {
+    rateLimit: Number(env.AI_RATE_LIMIT) > 0 ? Number(env.AI_RATE_LIMIT) : AI_RATE_LIMIT,
+    dailyIpCap: Number(env.AI_DAILY_IP_CAP) > 0 ? Number(env.AI_DAILY_IP_CAP) : AI_DAILY_IP_CAP,
+    dailyGlobalCap: Number(env.AI_DAILY_GLOBAL_CAP) > 0 ? Number(env.AI_DAILY_GLOBAL_CAP) : AI_DAILY_GLOBAL_CAP,
+  };
+}
+function aiLimitResponse(req, result, limits) {
+  if (result.allowed) return null;
+  if (result.reason === 'window') {
+    return json(req, { error: 'RATE_LIMITED', message: 'تم تجاوز عدد الطلبات المسموح به مؤقتاً. انتظر قليلاً ثم حاول مرة أخرى.' },
+      429, { 'Retry-After': String(result.retryAfter || 60), 'X-RateLimit-Limit': String(limits.rateLimit), 'X-RateLimit-Remaining': '0' });
+  }
+  return json(req, { error: 'DAILY_LIMIT', message: 'تم بلوغ الحد اليومي لاستعمال المساعد الذكي. حاول مرة أخرى غداً.' },
+    429, { 'Retry-After': '3600', 'X-RateLimit-Limit': String(limits.dailyIpCap), 'X-RateLimit-Remaining': '0' });
+}
+function aiLimitLocal(req, env) {
   const now = Date.now();
   const day = new Date(now).toISOString().slice(0, 10);
-  const rateLimit = Number(env.AI_RATE_LIMIT) > 0 ? Number(env.AI_RATE_LIMIT) : AI_RATE_LIMIT;
-  const dailyIpCap = Number(env.AI_DAILY_IP_CAP) > 0 ? Number(env.AI_DAILY_IP_CAP) : AI_DAILY_IP_CAP;
-  const dailyGlobalCap = Number(env.AI_DAILY_GLOBAL_CAP) > 0 ? Number(env.AI_DAILY_GLOBAL_CAP) : AI_DAILY_GLOBAL_CAP;
+  const limits = aiLimits(env);
   if (aiGlobalDay !== day) { aiGlobalDay = day; aiGlobalCount = 0; }
   const ip = aiClientIp(req);
   let b = aiBuckets.get(ip);
   if (!b) { b = { windowStart: now, windowCount: 0, day, dayCount: 0 }; aiBuckets.set(ip, b); }
   if (now - b.windowStart >= AI_RATE_WINDOW_MS) { b.windowStart = now; b.windowCount = 0; }
   if (b.day !== day) { b.day = day; b.dayCount = 0; }
-  // Opportunistic prune so the map cannot grow without bound.
   if (aiBuckets.size > 5000) {
     for (const [k, v] of aiBuckets) {
       if (v.day !== day && now - v.windowStart >= AI_RATE_WINDOW_MS) aiBuckets.delete(k);
     }
   }
   const retryAfter = Math.max(1, Math.ceil((b.windowStart + AI_RATE_WINDOW_MS - now) / 1000));
-  if (b.windowCount >= rateLimit) {
-    return json(req, { error: 'RATE_LIMITED', message: 'تم تجاوز عدد الطلبات المسموح به مؤقتاً. انتظر قليلاً ثم حاول مرة أخرى.' },
-      429, { 'Retry-After': String(retryAfter), 'X-RateLimit-Limit': String(rateLimit), 'X-RateLimit-Remaining': '0' });
+  if (b.windowCount >= limits.rateLimit) return aiLimitResponse(req, { allowed: false, reason: 'window', retryAfter }, limits);
+  if (b.dayCount >= limits.dailyIpCap || aiGlobalCount >= limits.dailyGlobalCap) return aiLimitResponse(req, { allowed: false, reason: 'daily' }, limits);
+  b.windowCount += 1; b.dayCount += 1; aiGlobalCount += 1;
+  return null;
+}
+export class AiRateLimiter {
+  constructor(ctx) {
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS counters (
+      key TEXT PRIMARY KEY, window_start INTEGER NOT NULL,
+      window_count INTEGER NOT NULL, day TEXT NOT NULL, day_count INTEGER NOT NULL)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS global_counter (
+      day TEXT PRIMARY KEY, count INTEGER NOT NULL)`);
   }
-  if (b.dayCount >= dailyIpCap || aiGlobalCount >= dailyGlobalCap) {
-    return json(req, { error: 'DAILY_LIMIT', message: 'تم بلوغ الحد اليومي لاستعمال المساعد الذكي. حاول مرة أخرى غداً.' },
-      429, { 'Retry-After': '3600', 'X-RateLimit-Limit': String(dailyIpCap), 'X-RateLimit-Remaining': '0' });
+  async fetch(req) {
+    const input = await req.json();
+    const now = Number(input.now) || Date.now();
+    const day = new Date(now).toISOString().slice(0, 10);
+    const key = String(input.key || 'unknown').slice(0, 128);
+    const rateLimit = Number(input.rateLimit) || AI_RATE_LIMIT;
+    const dailyIpCap = Number(input.dailyIpCap) || AI_DAILY_IP_CAP;
+    const dailyGlobalCap = Number(input.dailyGlobalCap) || AI_DAILY_GLOBAL_CAP;
+    let result;
+    this.sql.exec('BEGIN IMMEDIATE');
+    try {
+      this.sql.exec('DELETE FROM counters WHERE day <> ? AND window_start < ?', day, now - AI_RATE_WINDOW_MS);
+      this.sql.exec('DELETE FROM global_counter WHERE day <> ?', day);
+      let row = [...this.sql.exec('SELECT * FROM counters WHERE key = ?', key)][0];
+      if (!row) {
+        this.sql.exec('INSERT INTO counters VALUES (?, ?, 0, ?, 0)', key, now, day);
+        row = { window_start: now, window_count: 0, day, day_count: 0 };
+      }
+      if (now - row.window_start >= AI_RATE_WINDOW_MS) { row.window_start = now; row.window_count = 0; }
+      if (row.day !== day) { row.day = day; row.day_count = 0; }
+      let global = [...this.sql.exec('SELECT count FROM global_counter WHERE day = ?', day)][0];
+      if (!global) {
+        this.sql.exec('INSERT INTO global_counter VALUES (?, 0)', day);
+        global = { count: 0 };
+      }
+      if (row.window_count >= rateLimit) {
+        result = { allowed: false, reason: 'window',
+          retryAfter: Math.max(1, Math.ceil((row.window_start + AI_RATE_WINDOW_MS - now) / 1000)) };
+      } else if (row.day_count >= dailyIpCap || global.count >= dailyGlobalCap) {
+        result = { allowed: false, reason: 'daily' };
+      } else {
+        row.window_count += 1; row.day_count += 1; global.count += 1;
+        result = { allowed: true };
+      }
+      this.sql.exec('UPDATE counters SET window_start=?, window_count=?, day=?, day_count=? WHERE key=?',
+        row.window_start, row.window_count, row.day, row.day_count, key);
+      this.sql.exec('UPDATE global_counter SET count=? WHERE day=?', global.count, day);
+      this.sql.exec('COMMIT');
+    } catch (e) {
+      try { this.sql.exec('ROLLBACK'); } catch {}
+      throw e;
+    }
+    return Response.json(result);
   }
-  b.windowCount += 1;
-  b.dayCount += 1;
-  aiGlobalCount += 1;
-  return null; // allowed
+}
+async function aiLimitCheck(req, env) {
+  if (!env.AI_RATE_LIMITER) return aiLimitLocal(req, env);
+  const limits = aiLimits(env);
+  try {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(aiClientIp(req)));
+    const key = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    const stub = env.AI_RATE_LIMITER.get(env.AI_RATE_LIMITER.idFromName('global'));
+    const response = await stub.fetch('https://rate-limiter/check', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, now: Date.now(), ...limits }),
+    });
+    if (!response.ok) throw new Error('rate limiter unavailable');
+    return aiLimitResponse(req, await response.json(), limits);
+  } catch {
+    return json(req, { error: 'AI_UNAVAILABLE', message: 'خدمة الذكاء الاصطناعي غير متاحة مؤقتاً. حاول مرة أخرى بعد قليل.' }, 503);
+  }
 }
 async function readAiBody(req) {
   const declared = Number(req.headers.get('Content-Length') || 0);
@@ -127,7 +203,7 @@ async function chat(env, system, history, message, maxTokens) {
 const LANGS = ['ar', 'en', 'es', 'fr'];
 async function assistant(req, env) {
   const t0 = Date.now();
-  const limited = aiLimitCheck(req, env);
+  const limited = await aiLimitCheck(req, env);
   if (limited) return limited;
   const parsed = await readAiBody(req);
   if (parsed.error) return aiBodyError(req, parsed);
@@ -146,19 +222,19 @@ async function assistant(req, env) {
   const history = rawHistory
     .map(e => ({ role: e?.role === 'assistant' ? 'assistant' : 'user', content: e.content.trim() }))
     .filter(e => e.content);
-  const system = `You are the MindWeave assistant. Reply in language code ${language}. Be helpful, concise, truthful. MindWeave pages: store.html (books via Gumroad, external checkout), library.html (free downloads), prompt-lab.html, blog.html. Never invent prices, ratings, sales or availability; direct payment is paused, Gumroad handles book checkout.`;
+  const system = `You are the MindWeave assistant. Reply in language code ${language}. Be helpful, concise, truthful. MindWeave pages: /store (books via Gumroad, external checkout), /library (free downloads), /prompt-lab, /blog. Never invent prices, ratings, sales or availability; direct payment is paused, Gumroad handles book checkout.`;
   const out = await chat(env, system, history, message, 500);
   if (out) return json(req, { answer: out.answer, model: out.model, fallback: false, latencyMs: Date.now() - t0 });
   return json(req, {
     answer: language === 'ar'
-      ? 'المساعد الذكي غير متاح مؤقتاً. أقدر أوجهك: المتجر store.html، المكتبة المجانية library.html، Prompt Lab في prompt-lab.html، والمدونة blog.html.'
-      : 'The AI assistant is temporarily unavailable. Try store.html, library.html, prompt-lab.html or blog.html.',
+      ? 'المساعد الذكي غير متاح مؤقتاً. أقدر أوجهك: المتجر /store، المكتبة المجانية /library، Prompt Lab في /prompt-lab، والمدونة /blog.'
+      : 'The AI assistant is temporarily unavailable. Try /store, /library, /prompt-lab or /blog.',
     fallback: true, latencyMs: Date.now() - t0,
   });
 }
 async function promptEnhance(req, env) {
   const t0 = Date.now();
-  const limited = aiLimitCheck(req, env);
+  const limited = await aiLimitCheck(req, env);
   if (limited) return limited;
   const parsed = await readAiBody(req);
   if (parsed.error) return aiBodyError(req, parsed);
@@ -705,6 +781,9 @@ export default {
       return json(req, { error: 'NOT_FOUND' }, 404);
     }
     if (req.method === 'GET' || req.method === 'HEAD') {
+      if (['/worker.js', '/server.js', '/config.json', '/package.json', '/package-lock.json'].includes(url.pathname)) {
+        return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
+      }
       if (url.hostname === 'www.mindweave.store' || url.protocol === 'http:') {
         return redirect301(req,
           'https://mindweave.store' + url.pathname + url.search);
@@ -741,6 +820,12 @@ export default {
           'https://mindweave.store' + url.pathname + '.html' + url.search);
       }
       if (url.pathname === '/article.html') {
+        const articleId = url.searchParams.get('id') || '';
+        if (/^\d+$/.test(articleId)) {
+          const target = new URL(url);
+          target.searchParams.set('id', 'ai-' + articleId);
+          return redirect301(req, target.toString());
+        }
         return pageWithMeta('article', req, env);
       }
       if (url.pathname === '/product.html') {

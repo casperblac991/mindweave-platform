@@ -11,7 +11,7 @@
  *   npx wrangler deploy --name mindweave-platform-preview --assets ./dist --compatibility-date 2025-01-01
  * No DNS or custom-domain change is involved.
  *
- * Server/private files are never copied: server.js, package*.json,
+ * Server/private files are never copied: worker.js, server.js, package*.json,
  * config.json, *.md, *.sql, *.py, migrations/, reports/, .env* and the
  * non-public scripts stay out of the bundle.
  */
@@ -24,6 +24,7 @@ const dist = path.join(root, 'dist');
 
 const ROOT_FILES = /\.(html|css|js|json|xml|txt)$/i;
 const ROOT_EXCLUDE = new Set([
+  'worker.js',
   'server.js',
   'package.json',
   'package-lock.json',
@@ -102,7 +103,6 @@ try {
       (lang) => post.content && typeof post.content === 'object' && post.content[lang]);
     const entry = { title: clip(post.title), desc: clip(post.excerpt), langs: bodyLangs.length ? bodyLangs : ['ar', 'en'] };
     meta.articles['ai-' + post.id] = entry;
-    meta.articles[String(post.id)] = entry;
   }
   for (const product of data.products || []) {
     meta.products[String(product.id)] = {
@@ -137,7 +137,7 @@ if (missing.length) {
   console.error('build-preview: missing required files:', missing.join(', '));
   process.exit(1);
 }
-for (const rel of ['server.js', 'package.json', 'config.json']) {
+for (const rel of ['worker.js', 'server.js', 'package.json', 'config.json']) {
   if (fs.existsSync(path.join(dist, rel))) {
     console.error('build-preview: private file leaked into dist:', rel);
     process.exit(1);
