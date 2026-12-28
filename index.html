@@ -1487,6 +1487,7 @@ function updateLanguage() {
 function changeLanguage(lang) {
   currentLang = lang;
   localStorage.setItem('mw_lang', lang);
+  try { const u = new URL(location.href); if (lang === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
   updateLanguage();
   toggleLangMenu();
   /* Non-data-i18n sections (offers/FAQ/CPAGrip/creator/sticky/assistant)

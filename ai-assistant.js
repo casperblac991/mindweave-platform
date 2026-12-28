@@ -3,7 +3,7 @@
 
   /* Dynamic: language can switch without a reload (homepage selector). */
   function currentLanguage() {
-    try { const v = localStorage.getItem('mw_lang'); if (['ar','en','es','fr'].includes(v)) return v; } catch (e) {}
+    try { const q = new URLSearchParams(location.search).get('lang'); if (['ar','en','es','fr'].includes(q)) return q; const v = localStorage.getItem('mw_lang'); if (['ar','en','es','fr'].includes(v)) return v; } catch (e) {}
     const doc = (document.documentElement.lang || 'ar').split('-')[0].toLowerCase();
     return ['ar','en','es','fr'].includes(doc) ? doc : 'ar';
   }
@@ -71,7 +71,7 @@
      ## / ** / - markers. Escape first, then convert a safe subset. */
   function renderMarkdown(content) {
     const inline = (v) => v
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#00d4ff">$1</a>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[A-Za-z0-9._~!$&'()*+,;=:@%\/?#-]*)\)/g, (m, text, href) => { const internal = href.startsWith('/') || href.startsWith('https://mindweave.store'); let h = href; if (internal && language !== 'ar' && !/[?&]lang=/.test(h)) h += (h.includes('?') ? '&' : '?') + 'lang=' + language; return internal ? '<a href="' + h + '" style="color:#00d4ff">' + text + '</a>' : '<a href="' + h + '" target="_blank" rel="noopener noreferrer" style="color:#00d4ff">' + text + '</a>'; })
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/__([^_]+)__/g, '<strong>$1</strong>')
       .replace(/(^|[^*])\*([^\s*][^*]*)\*/g, '$1<em>$2</em>')

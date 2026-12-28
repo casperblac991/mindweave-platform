@@ -670,10 +670,13 @@ const CORE_LINKS = [
 function withCoreLinks(html, lang) {
   if (html.includes('data-core-links')) return html;
   const links = CORE_LINKS.map(([href, label]) =>
-    '<a href="' + href + '">' + esc(label[lang] || label.en) + '</a>').join(' · ');
-  const nav = '<nav data-core-links aria-label="MindWeave" '
-    + 'style="max-width:1100px;margin:0 auto;padding:1rem;text-align:center;line-height:2">'
-    + links + '</nav>';
+    '<a href="' + href + (lang === 'ar' ? '' : '?lang=' + lang) + '">' + esc(label[lang] || label.en) + '</a>').join(' · ');
+  /* NOT a <nav>: page CSS styles bare `nav` as the fixed top header, so a
+     second nav overlapped the header and covered nav/language/cart. */
+  const touchCss = '<style>@media (pointer:coarse) and (max-width:1200px){.blog-grid,.products-grid,.related-grid,.lab-grid,.workbench-grid,.footer-grid,.mw-path-grid{grid-template-columns:1fr!important;flex-direction:column}.nav-links{flex-wrap:wrap}}</style>';
+  const nav = touchCss + '<footer data-core-links aria-label="MindWeave" '
+    + 'style="position:static;max-width:1100px;margin:0 auto;padding:1rem;text-align:center;line-height:2">'
+    + links + '</footer>';
   return html.includes('</body>') ? html.replace('</body>', nav + '</body>') : html + nav;
 }
 const NOINDEX_PATHS = new Set(['/login', '/signup', '/cart', '/checkout',

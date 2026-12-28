@@ -553,7 +553,7 @@ footer {
 <link rel="stylesheet" href="mw-live-fixes.css?v=20261224a"></head>
 <body data-lang="ar">
 <noscript>
-  <section lang="en" dir="ltr" style="max-width:820px;margin:24px auto;padding:20px;font-family:system-ui,sans-serif;line-height:1.6">
+  <section id="mwEnSummary" lang="en" dir="ltr" style="max-width:820px;margin:24px auto;padding:20px;font-family:system-ui,sans-serif;line-height:1.6">
     <h2>MindWeave articles — English summary</h2>
     <p>MindWeave publishes practical Arabic-first articles about AI: writing tools, image generation, prompt engineering, marketing, SEO, study and productivity. The selected article is printed in full below on this page.</p>
     <p><strong>Language note:</strong> articles are published in Arabic, with an English version of the same article at the same address plus ?lang=en where a full English body exists. This summary is only a short orientation; the full article text follows below.</p>
@@ -1082,6 +1082,8 @@ function updateLanguage() {
 function changeLanguage(lang) {
   currentLang = lang;
   localStorage.setItem('mw_lang', lang);
+  try { const u = new URL(location.href); if (lang === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+  document.dispatchEvent(new CustomEvent('mw:languagechange', { detail: { lang } }));
   updateLanguage();
   toggleLangMenu();
 }
@@ -1161,7 +1163,7 @@ async function renderArticle() {
             icon: aiPost.icon || "🤖",
             title: title,
             date: (() => { const fmt = (loc) => aiPost.publishedDate ? new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(aiPost.publishedDate+'T00:00:00Z')) : aiPost.date; return { ar: fmt('ar'), en: fmt('en-GB'), es: fmt('es-ES'), fr: fmt('fr-FR') }; })(),
-            readTime: (() => { const words = String((typeof rawContent === 'object' ? (rawContent.ar || '') : rawContent)).split(/\s+/).length; const mins = Math.max(2, Math.round(words / 160)); return { ar: mins + " دقائق قراءة", en: mins + " min read", es: mins + " min", fr: mins + " min" }; })(),
+            readTime: (() => { const words = String((typeof rawContent === 'object' ? (rawContent[currentLang] || rawContent.en || rawContent.ar || '') : rawContent)).split(/\s+/).length; const mins = Math.max(2, Math.round(words / 160)); return { ar: mins + " دقائق قراءة", en: mins + " min read", es: mins + " min", fr: mins + " min" }; })(),
             excerpt: typeof aiPost.excerpt === 'object' ? aiPost.excerpt : { ar: aiPost.excerpt, en: aiPost.excerpt },
             content: {
               ar: videoHtml + (typeof rawContent === 'object' ? getHtml(rawContent.ar) : getHtml(rawContent)),
@@ -1241,7 +1243,7 @@ async function renderArticle() {
   relatedGrid.innerHTML = related.map(p => `
     <div class="related-card" onclick="window.location.href='article.html?id=ai-${p.id}${currentLang==='ar'?'':'&lang='+currentLang}'">
       <div class="related-card-icon">${p.icon}</div>
-      <h4>${p.title[currentLang] || p.title.en}</h4>
+      <h4>${p.title[currentLang] || p.title.en || p.title.ar}</h4>
       <p>📅 ${p.date[currentLang] || p.date.en}</p>
     </div>
   `).join('');
