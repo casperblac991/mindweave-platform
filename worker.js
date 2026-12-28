@@ -105,8 +105,10 @@ export class AiRateLimiter {
     const dailyIpCap = Number(input.dailyIpCap) || AI_DAILY_IP_CAP;
     const dailyGlobalCap = Number(input.dailyGlobalCap) || AI_DAILY_GLOBAL_CAP;
     let result;
-    this.sql.exec('BEGIN IMMEDIATE');
-    try {
+    {
+      // Durable Object requests run one at a time and every SQL call below
+      // is synchronous, so the counter update is atomic without an explicit
+      // BEGIN/COMMIT (which SQLite-backed DO storage rejects).
       this.sql.exec('DELETE FROM counters WHERE day <> ? AND window_start < ?', day, now - AI_RATE_WINDOW_MS);
       this.sql.exec('DELETE FROM global_counter WHERE day <> ?', day);
       let row = [...this.sql.exec('SELECT * FROM counters WHERE key = ?', key)][0];
@@ -133,10 +135,6 @@ export class AiRateLimiter {
       this.sql.exec('UPDATE counters SET window_start=?, window_count=?, day=?, day_count=? WHERE key=?',
         row.window_start, row.window_count, row.day, row.day_count, key);
       this.sql.exec('UPDATE global_counter SET count=? WHERE day=?', global.count, day);
-      this.sql.exec('COMMIT');
-    } catch (e) {
-      try { this.sql.exec('ROLLBACK'); } catch {}
-      throw e;
     }
     return Response.json(result);
   }
