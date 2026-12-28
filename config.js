@@ -41,58 +41,61 @@
   function localAssistantAnswer(question, lang) {
     var q = String(question || '').toLowerCase();
     if (lang === 'es') {
-      return 'Puedo orientarte en MindWeave: tienda (store.html) con el pack de prompts ($19.99), la plantilla Notion ($29.99) y la guía de prompts ($14.99); biblioteca gratuita (library.html); Prompt Lab (prompt-lab.html) para mejorar prompts; y blog (blog.html). El reembolso se rige por terms.html y el programa de creadores está en preparación, con comisión fijada por escrito antes de cualquier venta.';
+      return 'Puedo orientarte en MindWeave: [tienda](/store) con el pack de prompts ($19.99), la plantilla Notion ($29.99) y la guía de prompts ($14.99), además de libros en Gumroad desde $2.99 (precio final allí); [biblioteca gratuita](/library); [Prompt Lab](/prompt-lab) para mejorar prompts; y [blog](/blog). El reembolso se rige por los [términos](/terms) y el programa de creadores está en preparación, con comisión fijada por escrito antes de cualquier venta.';
+    }
+    if (lang === 'fr') {
+      return 'Je peux vous orienter dans MindWeave : [boutique](/store) — pack de prompts ChatGPT $19.99, modèle Notion $29.99, guide de prompts $14.99, et livres Gumroad de $2.99 à $7.49 (prix final affiché là-bas) ; [bibliothèque gratuite](/library) ; [Prompt Lab](/prompt-lab) pour améliorer vos prompts ; et [blog](/blog). Les remboursements suivent les [conditions](/terms).';
     }
     var ar = lang === 'ar' || (lang !== 'en' && isArabic(question));
     function pick(a, e) { return ar ? a : e; }
     if (/سلام|مرحب|هاي|hello|hi\b|hey/.test(q)) {
       return pick(
-        'مرحباً بك في MindWeave. أقدر أساعدك في: المنتجات والأسعار (store.html)، الموارد المجانية القابلة للتحميل (library.html)، تحسين الأوامر (prompt-lab.html)، أو المقالات (blog.html). ما الذي تبحث عنه؟',
-        'Welcome to MindWeave. I can help with products and prices (store.html), free downloadable resources (library.html), improving prompts (prompt-lab.html), or articles (blog.html). What are you looking for?');
+        'مرحباً بك في MindWeave. أقدر أساعدك في: [المنتجات والأسعار](/store)، [الموارد المجانية القابلة للتحميل](/library)، [تحسين الأوامر](/prompt-lab)، أو [المقالات](/blog). ما الذي تبحث عنه؟',
+        'Welcome to MindWeave. I can help with [products and prices](/store), [free downloadable resources](/library), [improving prompts](/prompt-lab), or [articles](/blog). What are you looking for?');
     }
     if (/سعر|أسعار|شراء|منتج|متجر|price|buy|product|store|cost/.test(q)) {
       return pick(
-        'المنتجات الحالية في المتجر (store.html): حزمة أوامر ChatGPT بسعر $19.99، قالب Notion لإدارة المشاريع بسعر $29.99، ودليل هندسة الأوامر بسعر $14.99. افتح صفحة أي منتج لقراءة تفاصيله قبل الشراء، وراجع شروط الاسترداد في terms.html.',
-        'Current store products (store.html): the ChatGPT Prompt Bundle ($19.99), the AI Project Management Notion Template ($29.99), and the Prompt Engineering Guide ($14.99). Open a product page for details before buying, and see terms.html for the refund policy.');
+        'الأسعار المعروضة في [المتجر](/store): حزمة أوامر ChatGPT الاحترافية $19.99، قالب Notion لإدارة المشاريع $29.99، ودليل هندسة الأوامر $14.99، وكتب على Gumroad من $2.99 إلى $7.49 (السعر النهائي يظهر هناك عند الشراء). افتح صفحة أي منتج لقراءة تفاصيله قبل الشراء، وراجع [شروط الاسترداد](/terms).',
+        'Prices shown in the [Store](/store): Professional ChatGPT Prompt Bundle $19.99, AI Project Management Notion Template $29.99, Prompt Engineering Guide $14.99, and Gumroad books from $2.99 to $7.49 (final price shown there at checkout). Open a product page for details before buying, and see [Terms & refunds](/terms).');
     }
     if (/مجاني|تحميل|مكتبة|free|download|library/.test(q)) {
       return pick(
-        'في المكتبة المجانية (library.html) توجد ملفات قابلة للتحميل مباشرة بصيغتي PDF ونص: دليل المبتدئين في ChatGPT، أوامر Midjourney عملية، وقالب Notion لتنظيم العمل. وهناك أيضاً 10 أوامر مجانية في free-starter.html.',
-        'The free library (library.html) has direct PDF and text downloads: a ChatGPT beginner guide, practical Midjourney prompts, and a Notion workflow template. There are also 10 free prompts at free-starter.html.');
+        'في [المكتبة المجانية](/library) توجد ملفات قابلة للتحميل مباشرة بصيغتي PDF ونص: دليل المبتدئين في ChatGPT، أوامر Midjourney عملية، وقالب Notion لتنظيم العمل. وهناك أيضاً [10 أوامر مجانية](/free-starter).',
+        'The [Free Library](/library) has direct PDF and text downloads: a ChatGPT beginner guide, practical Midjourney prompts, and a Notion workflow template. There are also [10 free prompts](/free-starter).');
     }
     if (/أمر|اوامر|prompt|lab|تحسين/.test(q)) {
       return pick(
-        'جرّب Prompt Lab (prompt-lab.html): اكتب مسودة الأمر وحدد المهمة والجمهور وشكل الناتج، وستحصل على نسخة أوضح قابلة للنسخ. نصيحة سريعة: حدد الدور والسياق والقيود ومعيار جودة النتيجة.',
-        'Try Prompt Lab (prompt-lab.html): paste a draft prompt, set the task, audience, and output format, and get a clearer version you can copy. Quick tip: specify the role, context, constraints, and what a good result looks like.');
+        'جرّب [Prompt Lab](/prompt-lab): اكتب مسودة الأمر وحدد المهمة والجمهور وشكل الناتج، وستحصل على نسخة أوضح قابلة للنسخ. نصيحة سريعة: حدد الدور والسياق والقيود ومعيار جودة النتيجة.',
+        'Try [Prompt Lab](/prompt-lab): paste a draft prompt, set the task, audience, and output format, and get a clearer version you can copy. Quick tip: specify the role, context, constraints, and what a good result looks like.');
     }
     if (/مبدع|بيع|عمولة|creator|sell|commission/.test(q)) {
       return pick(
-        'برنامج المبدعين في creators.html قيد الإعداد: يمكنك تقديم طلب لبيع أوامرك وقوالبك، وتُحدد العمولة والشروط في اتفاق مكتوب قبل أي بيع.',
-        'The creator program at creators.html is in preparation: you can apply to sell your prompts and templates, and commission and terms are set in a written agreement before any sale.');
+        'برنامج المبدعين في [صفحة المبدعين](/creators) قيد الإعداد: يمكنك تقديم طلب لبيع أوامرك وقوالبك، وتُحدد العمولة والشروط في اتفاق مكتوب قبل أي بيع.',
+        'The [Creator Program](/creators) is in preparation: you can apply to sell your prompts and templates, and commission and terms are set in a written agreement before any sale.');
     }
     if (/استرداد|refund|استرجاع/.test(q)) {
       return pick(
-        'سياسة الاسترداد موضحة في terms.html: إذا لم يُسلَّم المنتج الرقمي أو كان به عيب تقني، نصلحه أو نسترد خلال 30 يوماً وفق الشروط. تواصل معنا من contact.html مع تفاصيل الطلب.',
-        'The refund policy is in terms.html: if a digital product is not delivered or has a technical defect, we repair or refund within 30 days, per the terms. Contact us via contact.html with your order details.');
+        'سياسة الاسترداد موضحة في [الشروط](/terms): إذا لم يُسلَّم المنتج الرقمي أو كان به عيب تقني، نصلحه أو نسترد خلال 30 يوماً وفق الشروط. تواصل معنا من [صفحة التواصل](/contact) مع تفاصيل الطلب.',
+        'The refund policy is in [Terms & refunds](/terms): if a digital product is not delivered or has a technical defect, we repair or refund within 30 days, per the terms. Contact us via [Contact](/contact) with your order details.');
     }
     if (/تواصل|اتصال|دعم|contact|support|email|بريد/.test(q)) {
       return pick(
-        'يمكنك مراسلتنا من صفحة التواصل contact.html، أو عبر إنستغرام @casperblac991 وفيسبوك (الروابط في أسفل الصفحة الرئيسية).',
-        'You can reach us via contact.html, or on Instagram @casperblac991 and Facebook (links at the bottom of the home page).');
+        'يمكنك مراسلتنا من [صفحة التواصل](/contact)، أو عبر إنستغرام @casperblac991 وفيسبوك (الروابط في أسفل الصفحة الرئيسية).',
+        'You can reach us via [Contact](/contact), or on Instagram @casperblac991 and Facebook (links at the bottom of the home page).');
     }
     if (/مقال|مدونة|blog|article/.test(q)) {
       return pick(
-        'المدونة في blog.html وفيها مقالات عملية عن أدوات الذكاء الاصطناعي وهندسة الأوامر والتسويق والبرمجة. افتح أي مقال لقراءة النص الكامل.',
-        'The blog at blog.html has practical articles on AI tools, prompt engineering, marketing, and coding. Open any article to read the full text.');
+        'المدونة في [صفحة المدونة](/blog) وفيها مقالات عملية عن أدوات الذكاء الاصطناعي وهندسة الأوامر والتسويق والبرمجة. افتح أي مقال لقراءة النص الكامل.',
+        'The [Blog](/blog) has practical articles on AI tools, prompt engineering, marketing, and coding. Open any article to read the full text.');
     }
     if (/حساب|تسجيل|دخول|login|signup|sign up|account/.test(q)) {
       return pick(
-        'إنشاء الحساب من signup.html وتسجيل الدخول من login.html. الحساب اختياري لتصفح المتجر والمكتبة والمدونة.',
-        'Create an account at signup.html or sign in at login.html. An account is optional for browsing the store, library, and blog.');
+        'إنشاء الحساب من [صفحة التسجيل](/signup) وتسجيل الدخول من [صفحة الدخول](/login). الحساب اختياري لتصفح المتجر والمكتبة والمدونة.',
+        'Create an account at [Sign up](/signup) or sign in at [Log in](/login). An account is optional for browsing the store, library, and blog.');
     }
     return pick(
-      'أقدر أوجهك داخل MindWeave: المتجر store.html للمنتجات، المكتبة library.html للتحميلات المجانية، Prompt Lab في prompt-lab.html لتحسين الأوامر، والمدونة blog.html للمقالات. اكتب كلمة مثل «سعر» أو «مجاني» أو «أمر» وسأدلك مباشرة.',
-      'I can point you around MindWeave: store.html for products, library.html for free downloads, prompt-lab.html to improve prompts, and blog.html for articles. Try asking about prices, free resources, or prompts.');
+      'أقدر أوجهك داخل MindWeave: [المتجر](/store) للمنتجات، [المكتبة المجانية](/library) للتحميلات المجانية، [Prompt Lab](/prompt-lab) لتحسين الأوامر، و[المدونة](/blog) للمقالات. اكتب كلمة مثل «سعر» أو «مجاني» أو «أمر» وسأدلك مباشرة.',
+      'I can point you around MindWeave: [Store](/store) for products, [Free Library](/library) for free downloads, [Prompt Lab](/prompt-lab) to improve prompts, and [Blog](/blog) for articles. Try asking about prices, free resources, or prompts.');
   }
 
   function localPromptEnhance(prompt, lang, options) {
@@ -152,14 +155,14 @@
     'nav .logo-icon { flex: 0 0 auto; }',
     '.mw-lang-toggle { background: rgba(255,255,255,.05); border: 1px solid rgba(0,212,255,.35); color: #E8F4FD; padding: .5rem .8rem; border-radius: 8px; cursor: pointer; font: inherit; font-weight: 700; white-space: nowrap; }',
     '@media (max-width: 1024px) {',
-    '  body nav { padding: 0 .75rem !important; gap: .5rem !important; height: 64px !important; min-height: 64px !important; }',
-    '  body nav .nav-links, body nav .search-container { display: none !important; }',
-    '  body nav .logo { font-size: 1.12rem !important; min-width: 0; }',
-    '  body nav .logo-icon { width: 34px !important; height: 34px !important; font-size: 1rem !important; }',
-    '  body nav .nav-buttons { gap: .4rem !important; min-width: 0; flex-wrap: nowrap; }',
-    '  body nav .nav-buttons .btn-primary, body nav .nav-buttons .btn-outline, body nav #authButtons { display: none !important; }',
-    '  body nav .lang-btn, body nav .cart-btn, body nav .mw-lang-toggle { padding: .45rem .6rem !important; white-space: nowrap; }',
-    '  body nav #currentLangLabel { display: none; }',
+    '  body > nav { padding: 0 .75rem !important; gap: .5rem !important; height: 64px !important; min-height: 64px !important; }',
+    '  body > nav .nav-links, body > nav .search-container { display: none !important; }',
+    '  body > nav .logo { font-size: 1.12rem !important; min-width: 0; }',
+    '  body > nav .logo-icon { width: 34px !important; height: 34px !important; font-size: 1rem !important; }',
+    '  body > nav .nav-buttons { gap: .4rem !important; min-width: 0; flex-wrap: nowrap; }',
+    '  body > nav .nav-buttons .btn-primary, body > nav .nav-buttons .btn-outline, body > nav #authButtons { display: none !important; }',
+    '  body > nav .lang-btn, body > nav .cart-btn, body > nav .mw-lang-toggle { padding: .45rem .6rem !important; white-space: nowrap; }',
+    '  body > nav #currentLangLabel { display: none; }',
     '}'
   ].join('\n');
   (document.head || document.documentElement).appendChild(style);

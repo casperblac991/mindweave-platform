@@ -70,13 +70,44 @@
   /* Assistant replies arrive as Markdown; render it instead of showing raw
      ## / ** / - markers. Escape first, then convert a safe subset. */
   function renderMarkdown(content) {
-    const inline = (v) => v
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[A-Za-z0-9._~!$&'()*+,;=:@%\/?#-]*)\)/g, (m, text, href) => { const internal = href.startsWith('/') || href.startsWith('https://mindweave.store'); let h = href; if (internal && language !== 'ar' && !/[?&]lang=/.test(h)) h += (h.includes('?') ? '&' : '?') + 'lang=' + language; return internal ? '<a href="' + h + '" style="color:#00d4ff">' + text + '</a>' : '<a href="' + h + '" target="_blank" rel="noopener noreferrer" style="color:#00d4ff">' + text + '</a>'; })
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/__([^_]+)__/g, '<strong>$1</strong>')
-      .replace(/(^|[^*])\*([^\s*][^*]*)\*/g, '$1<em>$2</em>')
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/(https:\/\/[^\s"']+|\/(?:prompt-lab|library|store|blog|cart|free-arabic-prompts|ai-tools-finder|ai-roi-calculator)(?:\?[^\s"']*)?|[a-z-]+\.html(?:\?[^\s"']*)?)/g, (m, href) => { let h = href; const internal = h.startsWith('/') || /^[a-z-]+\.html/.test(h) || h.startsWith('https://mindweave.store'); if (internal && language !== 'ar' && !/[?&]lang=/.test(h)) h += (h.includes('?') ? '&' : '?') + 'lang=' + language; return '<a href="' + h + '" style="color:#00d4ff">' + href + '</a>'; });
+    const labels = {
+      ar: { store: 'المتجر', library: 'المكتبة المجانية', 'prompt-lab': 'Prompt Lab', blog: 'المدونة', cart: 'السلة', 'free-arabic-prompts': '10 أوامر عربية مجانية', 'free-starter': '10 أوامر مجانية', 'ai-tools-finder': 'باحث أدوات AI', 'ai-roi-calculator': 'حاسبة جدوى AI', creators: 'برنامج المبدعين', terms: 'الشروط والاسترداد', contact: 'تواصل معنا', faq: 'الأسئلة الشائعة', login: 'تسجيل الدخول', signup: 'إنشاء حساب', about: 'من نحن', privacy: 'سياسة الخصوصية' },
+      en: { store: 'Store', library: 'Free Library', 'prompt-lab': 'Prompt Lab', blog: 'Blog', cart: 'Cart', 'free-arabic-prompts': 'Free Arabic Prompts', 'free-starter': '10 Free Prompts', 'ai-tools-finder': 'AI Tools Finder', 'ai-roi-calculator': 'AI ROI Calculator', creators: 'Creator Program', terms: 'Terms & refunds', contact: 'Contact us', faq: 'FAQ', login: 'Log in', signup: 'Sign up', about: 'About', privacy: 'Privacy Policy' },
+      es: { store: 'Tienda', library: 'Biblioteca gratuita', 'prompt-lab': 'Prompt Lab', blog: 'Blog', cart: 'Carrito', 'free-arabic-prompts': 'Prompts árabes gratis', 'free-starter': '10 prompts gratis', 'ai-tools-finder': 'Buscador de herramientas IA', 'ai-roi-calculator': 'Calculadora ROI IA', creators: 'Programa de creadores', terms: 'Términos y reembolsos', contact: 'Contacto', faq: 'Preguntas frecuentes', login: 'Entrar', signup: 'Registro', about: 'Nosotros', privacy: 'Privacidad' },
+      fr: { store: 'Boutique', library: 'Bibliothèque gratuite', 'prompt-lab': 'Prompt Lab', blog: 'Blog', cart: 'Panier', 'free-arabic-prompts': 'Prompts arabes gratuits', 'free-starter': '10 prompts gratuits', 'ai-tools-finder': 'Outils IA', 'ai-roi-calculator': 'Calculateur ROI IA', creators: 'Programme créateurs', terms: 'Conditions et remboursements', contact: 'Contact', faq: 'FAQ', login: 'Connexion', signup: 'Inscription', about: 'À propos', privacy: 'Confidentialité' },
+    }[language] || {};
+    const withLang = (h) => (language !== 'ar' && !/[?&]lang=/.test(h))
+      ? h + (h.includes('?') ? '&' : '?') + 'lang=' + language : h;
+    const anchor = (href, label) => {
+      const internal = href.startsWith('/') || /^[a-z-]+\.html/.test(href) || href.startsWith('https://mindweave.store');
+      const h = internal ? withLang(href) : href;
+      return internal
+        ? '<a href="' + h + '" style="color:#00d4ff">' + label + '</a>'
+        : '<a href="' + h + '" target="_blank" rel="noopener noreferrer" style="color:#00d4ff">' + label + '</a>';
+    };
+    const inline = (v) => {
+      /* Protect finished anchors: the bare-path pass below used to match
+         /store inside href="/store" and nest a second anchor, showing the
+         raw path. Swap anchors for placeholders, restore at the end. */
+      const saved = [];
+      let s = v.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[A-Za-z0-9._~!$&'()*+,;=:@%\/?#-]*)\)/g,
+        (m, text, href) => { saved.push(anchor(href, text)); return '\u0001' + (saved.length - 1) + '\u0002'; });
+      s = s
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+        .replace(/(^|[^*])\*([^\s*][^*]*)\*/g, '$1<em>$2</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/(https:\/\/[^\s"'<]+|\/(?:prompt-lab|library|store|blog|cart|free-arabic-prompts|free-starter|ai-tools-finder|ai-roi-calculator|creators|terms|contact|faq|login|signup|about|privacy)(?:\?[^\s"'<]*)?|\b[a-z-]+\.html(?:\?[^\s"'<]*)?)/g,
+          (m, href) => {
+            const clean = href.replace(/[.,;:!?]+$/, '');
+            const tail = href.slice(clean.length);
+            const key = clean.replace(/^https:\/\/mindweave\.store/, '').replace(/^\//, '').replace(/\.html$/, '').split('?')[0];
+            const label = labels[key] || (clean.startsWith('https://') ? clean.replace(/^https:\/\//, '') : key);
+            saved.push(anchor(clean.startsWith('/') || clean.startsWith('https://') ? clean : '/' + clean.replace(/\.html(?=\?|$)/, ''), label));
+            return '\u0001' + (saved.length - 1) + '\u0002' + tail;
+          });
+      return s.replace(/\u0001(\d+)\u0002/g, (m, i) => saved[+i]);
+    };
     const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     let html = '', inList = false;
@@ -153,12 +184,12 @@
       }[language] || '';
       const answer = localNote + (local ? local(question, language)
         : (language === 'ar'
-          ? 'أقدر أوجهك داخل MindWeave: المتجر store.html، المكتبة المجانية library.html، Prompt Lab في prompt-lab.html، والمدونة blog.html.'
+          ? 'أقدر أوجهك داخل MindWeave: [المتجر](/store)، [المكتبة المجانية](/library)، [Prompt Lab](/prompt-lab)، و[المدونة](/blog).'
           : language === 'es'
-          ? 'Puedo orientarte en MindWeave: tienda store.html, biblioteca gratuita library.html, Prompt Lab en prompt-lab.html y blog blog.html.'
+          ? 'Puedo orientarte en MindWeave: [tienda](/store), [biblioteca gratuita](/library), [Prompt Lab](/prompt-lab) y [blog](/blog).'
           : language === 'fr'
-          ? 'Je peux vous orienter dans MindWeave : boutique store.html, bibliothèque gratuite library.html, Prompt Lab sur prompt-lab.html et blog blog.html.'
-          : 'I can point you around MindWeave: store.html, library.html, prompt-lab.html, and blog.html.'));
+          ? 'Je peux vous orienter dans MindWeave : [boutique](/store), [bibliothèque gratuite](/library), [Prompt Lab](/prompt-lab) et [blog](/blog).'
+          : 'I can point you around MindWeave: [Store](/store), [Free Library](/library), [Prompt Lab](/prompt-lab), and [Blog](/blog).'));
       pending.remove();
       history.push({ role: 'assistant', content: answer });
       saveHistory();

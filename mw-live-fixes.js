@@ -772,7 +772,11 @@
       b.addEventListener('click', () => {
         try { localStorage.setItem('mw_lang', code); } catch (e) { /* ignore */ }
         closeLangMenus(true);
-        location.reload();
+        try {
+          const u = new URL(location.href);
+          if (code === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
+          location.href = u.pathname + u.search + u.hash;
+        } catch (e) { location.reload(); }
       });
       bar.appendChild(b);
     });
@@ -1008,6 +1012,14 @@
       attributes: true, attributeFilter: ['data-lang']
     });
     syncLangMenuAria();
+    /* Capture phase: schedule the close before any page handler can
+       stopPropagation() the bubble click; the deferred close runs after
+       the page's own language handler, so the menu never stays open. */
+    document.addEventListener('click', (e) => {
+      if (e.target.closest && e.target.closest('.lang-option')) {
+        setTimeout(() => { closeLangMenus(true); applyLanguage(); }, 0);
+      }
+    }, true);
     document.addEventListener('click', (e) => {
       /* Bubble phase: the page's own .lang-option handler (which used to
          toggle the menu, reopening it when it was already closed) has

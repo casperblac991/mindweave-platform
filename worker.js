@@ -220,7 +220,10 @@ async function assistant(req, env) {
   const history = rawHistory
     .map(e => ({ role: e?.role === 'assistant' ? 'assistant' : 'user', content: e.content.trim() }))
     .filter(e => e.content);
-  const system = `You are the MindWeave assistant. Reply in language code ${language}. Be helpful, concise, truthful. MindWeave pages: /store (books via Gumroad, external checkout), /library (free downloads), /prompt-lab, /blog. Never invent prices, ratings, sales or availability; direct payment is paused, Gumroad handles book checkout.`;
+  const system = `You are the MindWeave assistant. Reply in language code ${language}. Be helpful, concise, truthful.
+Verified catalogue (the only prices you may state, exactly as shown in the store): Professional ChatGPT Prompt Bundle $19.99; AI Project Management Notion Template $29.99; Prompt Engineering Guide $14.99; MindWeave books on Gumroad from $2.99 to $7.49, final price shown on Gumroad at checkout. Never invent any other price, discount, rating, sales figure or availability; if asked about a price not listed here, say the current price is shown in the store.
+Direct payment is paused; Gumroad handles book checkout. Free: the library downloads and 10 free prompts.
+Link format: always Markdown with a readable label in the reply language, e.g. [Store](/store), [Free Library](/library), [Prompt Lab](/prompt-lab), [Blog](/blog), [Cart](/cart). Never output a bare path like /store and never a .html path.`;
   const out = await chat(env, system, history, message, 500);
   if (out) return json(req, { answer: out.answer, model: out.model, fallback: false, latencyMs: Date.now() - t0 });
   return json(req, {
@@ -534,6 +537,7 @@ async function pageWithMeta(kind, req, env) {
   }
   out = out.replace(/<html lang="[^"]*"( dir="[^"]*")?>/,
     '<html lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">');
+  out = out.replace(/<body data-lang="[^"]*">/, '<body data-lang="' + lang + '">');
   if (!entry && !out.includes('name="robots"')) {
     out = out.replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
   }
@@ -563,6 +567,7 @@ async function pageWithMeta(kind, req, env) {
     out = out.replace('<h1>منتجات MindWeave الرقمية</h1>', '<h1>' + esc(name) + '</h1>');
   }
   if (entry) out = withCoreLinks(out, lang);
+  out = withAssetVersion(out);
   return new Response(req.method === 'HEAD' ? null : out, {
     status: entry ? 200 : 404,
     headers: {
@@ -683,6 +688,16 @@ function withCoreLinks(html, lang) {
 const NOINDEX_PATHS = new Set(['/login', '/signup', '/cart', '/checkout',
   '/dashboard', '/ai-ops', '/auth-callback', '/live_index', '/original-blog',
   '/unsubscribe', '/confirm', '/404']);
+/* Final QA 2026-12-28: pages referenced mixed asset versions
+   (mw-live-fixes.js?v=20261224a on most pages, v=20261228c on a few), so
+   visitors could run stale menu/assistant code. Rewrite every known
+   asset version to the current one server-side, on every HTML page. */
+const ASSET_VERSION = '20261228d';
+function withAssetVersion(html) {
+  return html.replace(
+    /(mw-live-fixes\.(?:js|css)|ai-assistant\.js|config\.js|consent\.js|analytics\.js|assets\/article-template\.(?:js|css))\?v=[A-Za-z0-9]+/g,
+    '$1?v=' + ASSET_VERSION);
+}
 function redirect301(req, target) {
   return new Response(null, {
     status: 301,
@@ -750,7 +765,7 @@ async function staticPage(req, env, path) {
     out = out.replace('<span class="gradient" data-i18n="hero.title2">بالذكاء الاصطناعي</span>',
       '<span class="gradient" data-i18n="hero.title2">' + esc(hero[1]) + '</span>');
   }
-  out = withCoreLinks(out, lang);
+  out = withAssetVersion(withCoreLinks(out, lang));
   return new Response(req.method === 'HEAD' ? null : out, {
     status: 200,
     headers: {
@@ -766,6 +781,11 @@ async function noindexAsset(req, env) {
   const path = new URL(req.url).pathname;
   // /404 itself must not be a soft-200 duplicate of the error page.
   const status = path === '/404' ? 404 : r.status;
+  if ((r.headers.get('Content-Type') || '').includes('text/html') && req.method !== 'HEAD') {
+    headers.delete('Content-Length');
+    headers.delete('ETag');
+    return new Response(withAssetVersion(await r.text()), { status, headers });
+  }
   return new Response(req.method === 'HEAD' ? null : r.body,
     { status, headers });
 }

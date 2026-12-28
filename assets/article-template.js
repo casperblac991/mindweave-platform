@@ -17,8 +17,8 @@
     fr: { toc: 'Dans cet article', read: 'min de lecture', published: 'Publié le', by: 'Par', source: 'Source', sourceName: 'Blog MindWeave', team: 'Équipe MindWeave', whatsapp: 'WhatsApp', share: 'Partager', related: '📖 Articles associés', notFound: "L'article demandé est introuvable.", backBlog: 'Parcourir tous les articles du blog', heroAlt: "Image de l'article" }
   };
   function lang() {
-    var v = document.body && document.body.getAttribute('data-lang');
-    if (!L[v]) v = new URLSearchParams(location.search).get('lang');
+    var v = new URLSearchParams(location.search).get('lang');
+    if (!L[v]) v = document.body && document.body.getAttribute('data-lang');
     if (!L[v]) { try { v = localStorage.getItem('mw_lang'); } catch (e) {} }
     return L[v] ? v : 'ar';
   }
@@ -119,8 +119,7 @@
   function buildToc(lg) {
     var content = document.getElementById('articleContent');
     if (!content) return;
-    var old = document.getElementById('mwToc');
-    if (old) old.remove();
+    document.querySelectorAll('#mwToc, .mw-toc').forEach(function (old) { old.remove(); });
     var headings = content.querySelectorAll('h2, h3');
     if (headings.length < 2) return;
     var items = [];
@@ -231,7 +230,10 @@
     if (!titleEl) return;
     var lg = lang();
     var id = new URLSearchParams(location.search).get('id') || '';
-    var signature = id + '|' + lg + '|' + titleEl.textContent;
+    var headingsSig = Array.prototype.map.call(
+      document.querySelectorAll('#articleContent h2, #articleContent h3'),
+      function (h) { return h.textContent.trim(); }).join('~');
+    var signature = id + '|' + lg + '|' + titleEl.textContent + '|' + headingsSig;
     if (signature === lastSignature) return;
 
     var blog = (data && Array.isArray(data.blog)) ? data.blog : [];

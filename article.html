@@ -1108,7 +1108,9 @@ function getPostIdFromUrl() {
   return params.get('id');
 }
 
+let mwRenderSeq = 0;
 async function renderArticle() {
+  const seq = ++mwRenderSeq;
   const postId = getPostIdFromUrl();
   let post;
   
@@ -1216,12 +1218,17 @@ async function renderArticle() {
     return;
   }
   
+  if (seq !== mwRenderSeq) return; /* a newer language switch superseded this render */
   const pick = (obj) => (obj && typeof obj === 'object') ? (obj[currentLang] || obj.en || obj.ar || '') : (obj || '');
-  document.getElementById('articleCategory').textContent = pick(post.category);
-  document.getElementById('articleTitle').textContent = pick(post.title);
-  document.getElementById('articleDate').textContent = `📅 ${pick(post.date)}`;
-  document.getElementById('articleReadTime').textContent = `⏱️ ${pick(post.readTime)}`;
-  document.getElementById('articleIcon').textContent = post.icon;
+  /* Null-guard every write: the article-template hero builder replaces
+     .article-image innerHTML, removing #articleIcon; an unguarded write
+     threw on language switch and left the previous language's body/TOC. */
+  const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  setText('articleCategory', pick(post.category));
+  setText('articleTitle', pick(post.title));
+  setText('articleDate', `📅 ${pick(post.date)}`);
+  setText('articleReadTime', `⏱️ ${pick(post.readTime)}`);
+  setText('articleIcon', post.icon);
   /* Honest language notice for every path (incl. legacy numeric posts whose
      bodies exist only in ar/en): ES/FR readers see the English body, labelled. */
   let bodyHtml = pick(post.content);
@@ -1230,7 +1237,8 @@ async function renderArticle() {
       ? 'ℹ️ El cuerpo de este artículo aún no está traducido al español; se muestra en inglés.'
       : "ℹ️ Le corps de cet article n'est pas encore traduit en français ; il est affiché en anglais.") + '</p>' + bodyHtml;
   }
-  document.getElementById('articleContent').innerHTML = bodyHtml;
+  const articleContentEl = document.getElementById('articleContent');
+  if (articleContentEl) articleContentEl.innerHTML = bodyHtml;
   
   document.title = `${pick(post.title)} | MindWeave`;
   
@@ -1239,13 +1247,14 @@ async function renderArticle() {
   const metaDesc = post.excerpt ? pick(post.excerpt) : pick(post.title);
   const metaDescEl = document.getElementById('metaDescription');
   if (metaDescEl && metaDesc) metaDescEl.setAttribute('content', metaDesc);
-  document.getElementById('metaOgTitle').setAttribute('content', metaTitle);
-  document.getElementById('metaOgDesc').setAttribute('content', metaDesc);
-  document.getElementById('metaTwTitle').setAttribute('content', metaTitle);
-  document.getElementById('metaTwDesc').setAttribute('content', metaDesc);
+  ['metaOgTitle', 'metaOgDesc', 'metaTwTitle', 'metaTwDesc'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute('content', i % 2 ? metaDesc : metaTitle);
+  });
   
   const related = blogPosts.filter(p => p.id !== postId).slice(0, 3);
   const relatedGrid = document.getElementById('relatedGrid');
+  if (!relatedGrid) return;
   relatedGrid.innerHTML = related.map(p => `
     <div class="related-card" onclick="window.location.href='article.html?id=ai-${p.id}${currentLang==='ar'?'':'&lang='+currentLang}'">
       <div class="related-card-icon">${p.icon}</div>

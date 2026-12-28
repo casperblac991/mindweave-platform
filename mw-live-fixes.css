@@ -166,3 +166,14 @@ table{display:block;max-width:100%;overflow-x:auto}
 .mw-ai-message ul{margin:.3rem 0;padding-inline-start:1.2rem}
 .mw-ai-message hr{border:0;border-top:1px solid rgba(0,212,255,.3);margin:.5rem 0}
 .mw-ai-message blockquote{margin:.35rem 0;padding-inline-start:.7rem;border-inline-start:3px solid rgba(0,212,255,.5);opacity:.92}
+
+/* 2026-12-28 final QA: TOC is a <nav> inside <main>; the fixed-header rules
+   above (body nav height:64px!important etc.) collapsed it to 64px and its
+   contents overlapped the article at phone widths. Exempt it explicitly. */
+body nav.mw-toc{position:static!important;height:auto!important;min-height:0!important;display:block!important;flex-wrap:wrap!important;padding:1rem 1.25rem!important;max-width:100%}
+body nav.mw-toc ol{display:grid;gap:.35rem;margin:0;padding-inline-start:1.4rem}
+@media (max-width:640px){body nav.mw-toc{padding:.9rem 1rem!important}body nav.mw-toc ol{grid-template-columns:1fr!important}}
+/* Language dropdown must be fully closed (not just transparent) after select,
+   on every page template. */
+.lang-selector:not(.active) .lang-dropdown{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.lang-selector.active .lang-dropdown{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
