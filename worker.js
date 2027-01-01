@@ -756,7 +756,10 @@ async function staticPage(req, env, path) {
   out = out.replace('</head>', head + '</head>');
   out = out.replace(/<html lang="[^"]*"( dir="[^"]*")?>/,
     '<html lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">');
-  out = out.replace(/<body data-lang="[^"]*">/, '<body data-lang="' + lang + '">');
+  out = out.replace(/<body\b([^>]*)>/, (_match, attrs) => {
+    const cleanAttrs = attrs.replace(/\sdata-lang="[^"]*"/, '');
+    return '<body' + cleanAttrs + ' data-lang="' + lang + '">';
+  });
   if (path === '/' && lang !== 'ar') {
     const hero = {
       en: ['Weave Minds', 'With AI'],
@@ -767,6 +770,28 @@ async function staticPage(req, env, path) {
       '<span data-i18n="hero.title1">' + esc(hero[0]) + '</span>');
     out = out.replace('<span class="gradient" data-i18n="hero.title2">بالذكاء الاصطناعي</span>',
       '<span class="gradient" data-i18n="hero.title2">' + esc(hero[1]) + '</span>');
+  }
+  const staticIntro = {
+    '/store': {
+      en: ['Digital Product Store', 'Practical AI tools and prompts to help you work faster.'],
+      es: ['Tienda de productos digitales', 'Herramientas y prompts prácticos de IA para acelerar tu trabajo.'],
+    },
+    '/blog': {
+      en: ['MindWeave Blog', 'The latest AI articles and tutorials.'],
+      es: ['Blog de MindWeave', 'Los artículos y tutoriales más recientes sobre IA.'],
+      fr: ['Blog MindWeave', 'Les derniers articles et tutoriels sur l’intelligence artificielle.'],
+    },
+  }[path]?.[lang];
+  if (staticIntro) {
+    const [title, subtitle] = staticIntro;
+    const headingPattern = path === '/store'
+      ? /(<h1 id="pageTitle"[^>]*>)[\s\S]*?(<\/h1>)/
+      : /(<h1 data-i18n="blog\.title"[^>]*>)[\s\S]*?(<\/h1>)/;
+    const subtitlePattern = path === '/store'
+      ? /(<p id="pageSubtitle"[^>]*>)[\s\S]*?(<\/p>)/
+      : /(<p data-i18n="blog\.subtitle"[^>]*>)[\s\S]*?(<\/p>)/;
+    out = out.replace(headingPattern, (_match, open, close) => open + esc(title) + close);
+    out = out.replace(subtitlePattern, (_match, open, close) => open + esc(subtitle) + close);
   }
   out = withAssetVersion(withCoreLinks(out, lang));
   return new Response(req.method === 'HEAD' ? null : out, {
