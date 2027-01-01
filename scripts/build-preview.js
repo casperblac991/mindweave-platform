@@ -107,6 +107,7 @@ try {
   for (const product of data.products || []) {
     meta.products[String(product.id)] = {
       title: clip(product.name), desc: clip(product.description),
+      category: clip(product.category), image: product.image || '',
       langs: ['ar', 'en', 'es', 'fr'].filter(
         (lang) => product.name && typeof product.name === 'object' && product.name[lang]),
     };

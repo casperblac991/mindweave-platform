@@ -107,7 +107,8 @@
         "en": "Create a practical business plan for a new digital project, including audience analysis, value proposition, a 30-day marketing plan, and measurable KPIs.",
         "es": "Crea un plan de negocio práctico para un nuevo proyecto digital, con análisis de audiencia, propuesta de valor, plan de marketing de 30 días e indicadores.",
         "fr": "Créez un plan d’affaires pratique pour un nouveau projet numérique, avec analyse de l’audience, proposition de valeur, plan marketing de 30 jours et indicateurs."
-      }
+      },
+      "image": "/assets/product-1.svg"
     },
     {
       "id": 2,
@@ -177,7 +178,8 @@
         "en": "A weekly project board with goals, priorities, risks, and an end-of-week review.",
         "es": "Un tablero semanal con objetivos, prioridades, riesgos y revisión de fin de semana.",
         "fr": "Un tableau hebdomadaire avec objectifs, priorités, risques et revue de fin de semaine."
-      }
+      },
+      "image": "/assets/product-2.svg"
     },
     {
       "id": 3,
@@ -247,7 +249,8 @@
         "en": "Start by defining the desired outcome, then add context, constraints, and quality criteria before writing the final prompt.",
         "es": "Define primero el resultado deseado, añade contexto, límites y criterios de calidad antes de redactar el prompt.",
         "fr": "Définissez le résultat souhaité, puis ajoutez contexte, contraintes et critères de qualité avant le prompt final."
-      }
+      },
+      "image": "/assets/product-3.svg"
     }
   ],
   "blog": [

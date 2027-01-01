@@ -568,6 +568,21 @@ async function pageWithMeta(kind, req, env) {
     }
   } else {
     out = out.replace('<h1>منتجات MindWeave الرقمية</h1>', '<h1>' + esc(name) + '</h1>');
+    if (entry) {
+      const image = entry.image ? 'https://mindweave.store' + entry.image : 'https://mindweave.store/assets/og-image.png';
+      out = out.replace(/<meta property="og:image" content="[^"]*">/,
+        '<meta property="og:image" content="' + esc(image) + '">');
+      /* Product information only: direct payment is paused, so no Offer/
+         Merchant listing, shipping or return policy is claimed. No review
+         or rating is invented. */
+      const productLd = { '@context': 'https://schema.org', '@type': 'Product',
+        name, description: desc, image, sku: 'mindweave-product-' + id,
+        category: pick(entry.category, lang),
+        brand: { '@type': 'Brand', name: 'MindWeave' },
+        inLanguage: lang, url: canonical };
+      out = out.replace('</head>', '<script type="application/ld+json">'
+        + JSON.stringify(productLd).replace(/</g, '\\u003c') + '</script></head>');
+    }
   }
   if (entry) out = withCoreLinks(out, lang);
   out = withAssetVersion(out);

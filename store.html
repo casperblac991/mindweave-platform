@@ -276,7 +276,7 @@
         return `
           <div class="product-card" data-product-id="${p.id}">
             <div class="product-thumb">
-              ${p.emoji || '✨'}
+              ${p.image ? `<img src="${p.image}" alt="${name}" style="width:100%;height:100%;object-fit:cover;display:block">` : (p.emoji || '✨')}
               ${badge ? `<span class="product-badge">${badge}</span>` : ''}
             </div>
             <div class="product-body">
